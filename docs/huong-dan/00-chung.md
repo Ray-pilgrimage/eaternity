@@ -62,10 +62,12 @@ Cách bật:
    - **Restrict deletions** (cấm xóa `main`)
    - **Block force pushes** (cấm ghi đè lịch sử)
    - **Require a pull request before merging** → **Required approvals:** `1`
-5. Bấm **Create**.
+5. **Bypass list** → **Add bypass** → **Repository admin** → đổi chế độ thành **For pull requests only**.
+6. Bấm **Create**.
 
 Lưu ý:
-- Người mở PR không tự duyệt PR của chính mình được, nên luôn cần người thứ hai.
+- Người mở PR không tự duyệt PR của chính mình được, nên B và C luôn cần người thứ hai.
+- **Ngoại lệ cho A (chủ repo, trưởng nhóm):** nhờ bước 5, A vẫn phải mở PR nhưng được merge không chờ duyệt (tick ô **bypass rules** khi merge). A chỉ dùng cho thay đổi nhỏ về giao diện; PR đụng dữ liệu, công thức, Supabase hoặc bảo mật thì vẫn nhờ người duyệt. Mọi lần bỏ qua đều được GitHub ghi lại (**Settings** → **Rules** → **Insights**).
 - Tên các mục trên GitHub có thể khác chút theo thời gian; nếu không thấy, nhờ Claude Code hướng dẫn theo giao diện hiện tại.
 
 ### 3.4. Kết nối Vercel (sau khi A merge bộ khung web)
