@@ -147,7 +147,7 @@ Khi pitch luôn nói rõ: số dinh dưỡng là **ước tính**, app không th
 
 ## 4. Dùng thử app và ghi lỗi (từ 11/12)
 
-1. A gửi **link web chính** vào nhóm chat. Mở bằng điện thoại, không cần tài khoản.
+1. A gửi **link web chính** vào nhóm chat. Mở bằng **máy tính** (giao diện chính), thỉnh thoảng thử thêm trên điện thoại; không cần tài khoản.
 2. Mỗi ngày dùng thử như người dùng thật: nhập hồ sơ, ghi bữa ăn, xin gợi ý, chụp ảnh.
 3. Gặp lỗi: chụp màn hình và ghi vào Sheet lỗi chung (cùng mẫu cột với buổi người dùng thử). Ghi rõ **đã làm gì → mong đợi gì → thực tế ra gì**.
 4. Từ 15/12 đến 18/12: mỗi ngày mở link và thao tác một lần, giúp hệ thống không bị tạm dừng trước buổi demo.

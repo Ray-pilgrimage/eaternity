@@ -28,7 +28,7 @@
 
 ## Việc 3 (8–10/12): Dựng màn hình theo mẫu v2
 
-**Để làm gì:** biến ảnh `docs/interface/v2-dashboard-gon.jpg` thành web chạy được, bằng tiếng Việt, ưu tiên điện thoại.
+**Để làm gì:** biến ảnh `docs/interface/v2-dashboard-gon.jpg` thành web chạy được, bằng tiếng Việt, **ưu tiên máy tính**, vẫn dùng được trên điện thoại.
 
 Thứ tự đề xuất:
 
@@ -46,7 +46,8 @@ Quy tắc giao diện:
 - Dịch toàn bộ chữ sang tiếng Việt, gom vào `src/i18n/vi.ts` (ví dụ "Chào buổi sáng", "Còn lại 820 kcal").
 - Bỏ phần **giấc ngủ, vận động, "Near campus" bản đồ, Student budget mode** khỏi Tổng quan (để sau hoặc không làm).
 - Mọi chỗ có số dinh dưỡng phải có dòng *"Số liệu là ước tính, không thay thế tư vấn y tế."*
-- Thiết kế cho màn hình điện thoại trước (rộng khoảng 375 px), rồi mới chỉnh cho máy tính.
+- **Thiết kế cho máy tính trước** (rộng khoảng 1280–1440 px, menu bên trái), rồi kiểm tra lại trên điện thoại (khoảng 375 px, thanh điều hướng dưới). Khung chung đã tự đổi giữa hai kiểu ở mốc 1024 px; mỗi màn hình chỉ cần thêm class `lg:` cho bố cục nhiều cột.
+- Màn hình chụp ảnh: trên máy tính là nút **tải ảnh lên**, trên điện thoại là **mở máy ảnh**; cùng một ô chọn file (`<input type="file" accept="image/*">`).
 
 **Xem trên điện thoại khi đang làm:** chạy `npm run dev -- --host`, điện thoại và máy tính dùng chung wifi, mở địa chỉ `http://<IP máy tính>:5173` mà Terminal in ra.
 
