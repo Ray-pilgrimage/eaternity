@@ -1,6 +1,6 @@
 # Quyết định công nghệ EATERNITY
 
-> Trạng thái: **ĐỀ XUẤT, chờ nhóm duyệt qua Pull Request.** Khi PR được merge, phần "Công nghệ: CHƯA CHỐT" trong `CLAUDE.md` sẽ được cập nhật.
+> Trạng thái: **ĐÃ CHỐT** (PR #1 đã merge). Muốn đổi thì đề xuất qua Pull Request.
 > Hướng dẫn làm từng việc cho từng người: xem thư mục [`docs/huong-dan/`](huong-dan/).
 
 ## 1. Tóm tắt
@@ -53,12 +53,12 @@ Mọi màn hình có số dinh dưỡng phải hiện dòng: *"Số liệu là �
 
 Con số 2.100 kcal trong ảnh mockup chỉ là minh họa; app luôn tính theo công thức.
 
-## 5. Cấu trúc thư mục (sẽ tạo ở PR sau)
+## 5. Cấu trúc thư mục
 
 ```
 eaternity/
 ├── src/
-│   ├── pages/         Dashboard, NhatKy, GoiYMon, HoSo, WhatIf
+│   ├── pages/         TongQuan, NhatKy, GoiYMon, HoSo, WhatIf
 │   ├── components/    thẻ dinh dưỡng, thẻ món, thanh tiến độ, dòng "ước tính"
 │   ├── lib/           nutrition.ts (công thức), mealPicker.ts, supabase.ts
 │   └── i18n/vi.ts     toàn bộ chữ tiếng Việt ở một chỗ

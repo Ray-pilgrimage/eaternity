@@ -1,0 +1,31 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createBrowserRouter, RouterProvider } from 'react-router'
+import { Layout } from './components/Layout'
+import './index.css'
+import { GoiYMon } from './pages/GoiYMon'
+import { HoSo } from './pages/HoSo'
+import { KhongTimThay } from './pages/KhongTimThay'
+import { NhatKy } from './pages/NhatKy'
+import { TongQuan } from './pages/TongQuan'
+
+// Mỗi màn hình một đường dẫn. vercel.json chuyển mọi đường dẫn về index.html
+// để mở thẳng link con (ví dụ /nhat-ky) không bị lỗi 404.
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <TongQuan /> },
+      { path: '/nhat-ky', element: <NhatKy /> },
+      { path: '/goi-y-mon', element: <GoiYMon /> },
+      { path: '/ho-so', element: <HoSo /> },
+      { path: '*', element: <KhongTimThay /> },
+    ],
+  },
+])
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+)
