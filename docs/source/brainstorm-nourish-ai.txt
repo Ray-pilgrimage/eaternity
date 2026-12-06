@@ -1,0 +1,117 @@
+NOURISH AI
+
+Tagline: Don't just track what you eat. Let AI understand what your body
+needs.
+
+Concept tổng thể
+
+NOURISH AI là nền tảng chăm sóc dinh dưỡng và sức khỏe cá nhân dành cho
+sinh viên, ứng dụng AI để phân tích thể trạng, thói quen ăn uống, lượng
+nước, giấc ngủ và hoạt động thể chất.
+
+Thay vì chỉ ghi nhận những gì người dùng đã ăn, AI chủ động phân tích
+nhu cầu dinh dưỡng, đề xuất món ăn, xây dựng thực đơn và điều chỉnh kế
+hoạch dựa trên tình trạng thực tế của từng người.
+
+Target users: Sinh viên và người trẻ muốn cải thiện sức khỏe, duy trì
+chế độ ăn uống lành mạnh nhưng có ngân sách, thời gian và kiến thức dinh
+dưỡng hạn chế.
+
+Core Features
+
+  -----------------------------------------------------------------------
+  Feature         Chức năng
+  --------------- -------------------------------------------------------
+  AI Smart Meal   Đề xuất món ăn dựa trên ngân sách, khẩu vị, vị trí, nhu
+  Picker          cầu dinh dưỡng và lượng calories đã tiêu thụ trong
+                  ngày. Có thể phân tích menu từ ảnh chụp để chọn món phù
+                  hợp.
+
+  AI Food Scanner Chụp ảnh bữa ăn, AI nhận diện thực phẩm, ước tính khẩu
+                  phần, calories, protein, carbohydrates và fat, sau đó
+                  tự động cập nhật nhật ký ăn uống.
+
+  AI Nutrition    Xây dựng hồ sơ dinh dưỡng cá nhân dựa trên tuổi, chiều
+  Calculator      cao, cân nặng, mục tiêu sức khỏe, chế độ ăn và mức độ
+                  vận động. Tự động điều chỉnh gợi ý theo dữ liệu mới.
+
+  AI Hydration &  Theo dõi lượng nước uống, giấc ngủ, hoạt động thể chất
+  Health Tracker  và các thói quen sinh hoạt. Đưa ra lời nhắc uống nước
+                  và cải thiện thói quen phù hợp.
+
+  AI Budget       Xây dựng thực đơn theo ngân sách ngày/tuần, tối ưu chi
+  Nutrition       phí mua nguyên liệu, đề xuất thực phẩm thay thế và lập
+                  danh sách mua sắm.
+
+  AI Health       Phân tích lịch sử ăn uống và sinh hoạt để phát hiện các
+  Forecast        xu hướng chưa lành mạnh, đồng thời mô phỏng tác động có
+                  thể xảy ra khi thay đổi thói quen.
+  -----------------------------------------------------------------------
+
+Advanced & WOW Features
+
+  -----------------------------------------------------------------------
+  Feature        Điểm nổi bật
+  -------------- --------------------------------------------------------
+  Fridge Scanner Chụp ảnh tủ lạnh, AI nhận diện nguyên liệu và đề xuất
+                 món ăn phù hợp với nhu cầu dinh dưỡng.
+
+  Smart Canteen  Phân tích menu từ căn-tin và các quán ăn quanh trường,
+                 đề xuất món phù hợp với thể trạng và ngân sách.
+
+  Food Waste     Theo dõi nguyên liệu đã mua, dự đoán thực phẩm sắp hết
+  Predictor      hạn và đề xuất món ăn để hạn chế lãng phí.
+
+  What-if Health Cho phép người dùng mô phỏng những thay đổi trong chế độ
+  Simulation     ăn, chẳng hạn thay nước ngọt bằng nước lọc trong 30
+                 ngày, và xem tác động dinh dưỡng dự kiến.
+  -----------------------------------------------------------------------
+
+Deep AI Integration
+
+AI không hoạt động như những công cụ riêng lẻ mà kết nối dữ liệu giữa
+tất cả tính năng để tạo ra trải nghiệm cá nhân hóa.
+
+-   Computer Vision: Nhận diện món ăn, nguyên liệu và ước tính khẩu phần
+      qua hình ảnh.
+
+-   Machine Learning: Phân tích thói quen và cá nhân hóa đề xuất dinh
+      dưỡng.
+
+-   Generative AI: Tạo thực đơn, đề xuất món ăn và hỗ trợ tư vấn dinh
+      dưỡng.
+
+-   Predictive Analytics: Phân tích xu hướng và mô phỏng tác động của
+      những thay đổi trong lối sống.
+
+-   AI Agents: Tự động phối hợp việc theo dõi, lên thực đơn, nhắc nhở và
+      điều chỉnh kế hoạch.
+
+5. User Journey - Một ngày sử dụng NOURISH AI
+
+1.  Morning: AI ghi nhận giấc ngủ, cập nhật tình trạng sinh hoạt và nhắc
+      uống nước.
+
+2.  Breakfast: Chụp ảnh bữa sáng, AI nhận diện món ăn và cập nhật
+      calories.
+
+3.  Lunch: AI đề xuất món ăn phù hợp với ngân sách và lượng dinh dưỡng
+      đã tiêu thụ.
+
+4.  Afternoon: Theo dõi lượng nước uống và nhắc nhở theo thói quen.
+
+5.  Dinner: Đề xuất bữa tối để cân bằng chế độ dinh dưỡng trong ngày.
+
+6.  Night: Tổng kết calories, dinh dưỡng, lượng nước, vận động và đưa ra
+      gợi ý cải thiện cho ngày tiếp theo.
+
+Giá trị khác biệt của NOURISH AI:
+
+Không đơn thuần là một ứng dụng đếm calories hay theo dõi sức khỏe,
+NOURISH AI hướng đến trở thành một AI Personal Wellness Companion, giúp
+sinh viên hiểu nhu cầu dinh dưỡng, đưa ra quyết định ăn uống thông minh
+và xây dựng lối sống lành mạnh dựa trên điều kiện thực tế của bản thân.
+
+Lưu ý: Calories và khẩu phần nhận diện qua ảnh chỉ mang tính ước tính.
+Các phân tích và đề xuất của AI không thay thế chẩn đoán hoặc tư vấn y
+tế chuyên môn.
