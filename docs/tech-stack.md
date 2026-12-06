@@ -31,9 +31,9 @@
 |---|---|---|
 | Hồ sơ + mục tiêu | Công thức ở mục 4 | Không |
 | Nhật ký ăn, nước | Chọn món từ bảng `foods`, nhập số khẩu phần; bấm nhanh +250 ml nước | Không |
-| Smart Meal Picker | Lọc món theo ngân sách, chế độ ăn, khu vực ("Quanh FTU2" / "Tự nấu") → chấm điểm theo phần dinh dưỡng còn thiếu trong ngày → hiện 3–5 món kèm lý do | Không (có thể thêm AI viết lời giải thích nếu dư thời gian) |
+| Smart Meal Picker | Lọc món theo ngân sách, chế độ ăn, cách ăn ("Ăn ngoài" / "Tự nấu") → chấm điểm theo phần dinh dưỡng còn thiếu trong ngày → hiện 3–5 món kèm lý do | Không (có thể thêm AI viết lời giải thích nếu dư thời gian) |
 | Food Scanner | Chụp ảnh → hàm `scan-food` gửi Gemini → nhận tên món → khớp với bảng `foods` → **người dùng xác nhận hoặc sửa** → ghi vào nhật ký | Có |
-| Fridge Scanner (nếu làm) | Dùng lại hàm gọi Gemini, trả về danh sách nguyên liệu → gợi ý món trong bảng `foods` có các nguyên liệu đó | Có |
+| Fridge Scanner (nếu làm) | Dùng lại hàm gọi Gemini, trả về danh sách nguyên liệu → người dùng sửa → gợi ý món tự nấu trong bảng `foods` có đủ nguyên liệu (cột `nguyen_lieu`), kèm món chỉ thiếu 1 nguyên liệu | Có |
 | What-if (nếu làm) | Tính chênh lệch kcal/đường trước và sau trên dữ liệu nhật ký → biểu đồ | Không |
 
 Mọi màn hình có số dinh dưỡng phải hiện dòng: *"Số liệu là ước tính, không thay thế tư vấn y tế."*
@@ -75,12 +75,14 @@ eaternity/
 | Bảng | Cột chính | Ai được xem/sửa |
 |---|---|---|
 | `profiles` | tuổi, giới tính, chiều cao, cân nặng, mục tiêu, mức vận động, chế độ ăn, ngân sách/ngày, mục tiêu kcal/protein/carb/fat/nước | Chỉ chủ tài khoản |
-| `foods` | tên món, loại (món ăn/nguyên liệu), khẩu phần, kcal, protein, carb, fat, giá, quán, khu vực, nhãn, nguồn số liệu | Ai cũng xem; chỉ nhóm sửa (qua file seed) |
+| `foods` | tên món, loại (món ăn/nguyên liệu), khẩu phần, kcal, protein, carb, fat, giá, quán, cách ăn (ăn ngoài/tự nấu), nguyên liệu (với món tự nấu), nhãn, nguồn số liệu | Ai cũng xem; chỉ nhóm sửa (qua file seed) |
 | `meal_logs` | người dùng, ngày, bữa, món, số khẩu phần, cách nhập (tay/ảnh) | Chỉ chủ tài khoản |
 | `water_logs` | người dùng, thời điểm, ml | Chỉ chủ tài khoản |
 | `scans` | đường dẫn ảnh, món AI đoán, món người dùng chọn cuối cùng | Chỉ chủ tài khoản |
 
 Bảng `scans` dùng để đo **tỉ lệ AI nhận đúng**, một con số tốt cho phần pitch.
+
+**Phạm vi dữ liệu:** app dành cho sinh viên nói chung, không gắn với một trường. Giá món ăn ngoài được khảo sát tại khu vực nhóm học (Bình Thạnh, TP.HCM) và hiển thị là "giá tham khảo tại TP.HCM". Mở rộng theo từng trường (quán quanh trường, người dùng đóng góp) thuộc Smart Canteen, giai đoạn sau.
 
 ## 7. Giới hạn gói miễn phí (tra ngày 6/12/2026)
 

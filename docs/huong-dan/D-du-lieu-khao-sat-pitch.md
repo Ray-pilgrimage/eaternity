@@ -11,7 +11,7 @@ D ôm nhiều việc nhỏ, nên lịch dưới đây đã gộp những việc 
 | 7/12 | Tạo Sheet món, bắt đầu nhập; soạn khảo sát (khoảng 30 phút) | — |
 | 8/12 | **Đủ 30 món** (tối); gửi khảo sát | Báo C để soát dữ liệu |
 | 9/12 | **Đủ 50 món** (tối); chụp 10 ảnh món đầu tiên | 10 ảnh cho C |
-| 10/12 | Đi các quán quanh FTU2: **ghi giá thật + chụp ảnh món** (đủ 30 ảnh) | 30 ảnh cho C (tối 10/12) |
+| 10/12 | Đi các quán ăn gần trường: **ghi giá thật + chụp ảnh món** (đủ 30 ảnh) | 30 ảnh cho C (tối 10/12) |
 | 11/12 | Dùng thử app, ghi lỗi; tổng hợp khảo sát | — |
 | 12–13/12 | Sửa dữ liệu theo lỗi; mời người dùng thử; kiểm tra trích dẫn; khung pitch | Mời xong trước 13/12 |
 | 14/12 | **Tổ chức người dùng thử** | Danh sách lỗi cho A, B, C (tối) |
@@ -47,9 +47,10 @@ Quy tắc chung:
 | `protein_g` | Protein 1 phần (gam) | 28 |
 | `carb_g` | Carb 1 phần (gam) | 60 |
 | `fat_g` | Fat 1 phần (gam) | 12 |
-| `gia_vnd` | Giá, số nguyên, không dấu chấm | 38000 |
-| `quan` | Tên quán (để trống nếu tự nấu) | Cơm gà Bà Ba |
-| `khu_vuc` | `quanh_ftu2` hoặc `tu_nau` | quanh_ftu2 |
+| `gia_vnd` | Giá, số nguyên, không dấu chấm. Món tự nấu: chi phí nguyên liệu ước tính cho 1 phần | 38000 |
+| `quan` | Tên quán đã khảo sát giá (để trống nếu tự nấu). Chỉ để ghi nguồn giá, không hiện trên app | Cơm gà Bà Ba |
+| `khu_vuc` | `an_ngoai` (mua ở quán) hoặc `tu_nau` | an_ngoai |
+| `nguyen_lieu` | **Chỉ với món tự nấu:** các nguyên liệu, ghi **đúng** `ten_mon` của dòng nguyên liệu, cách nhau bằng `;`. Để trống với món ăn ngoài và với chính dòng nguyên liệu | Trứng gà;Cà chua;Cơm trắng |
 | `nhan` | Nhãn, cách nhau bằng dấu `;` | nhieu_dam;it_dau_mo |
 | `nguon` | Nguồn số dinh dưỡng | Bảng TPTP VN + tính theo nguyên liệu |
 | `ghi_chu` | Ghi chú thêm | Giá khảo sát 10/12 |
@@ -60,9 +61,10 @@ Nhãn chỉ dùng các giá trị: `chay`, `nhieu_dam`, `it_dau_mo`, `nhieu_rau`
 
 - **Dinh dưỡng:** *Bảng thành phần thực phẩm Việt Nam* (Viện Dinh dưỡng) cho từng nguyên liệu. Với món ăn: ước lượng mỗi nguyên liệu trong 1 phần nặng bao nhiêu gam rồi cộng lại. Ghi cách tính vào cột `nguon`.
 - **Tự kiểm tra nhanh:** 4 × protein + 4 × carb + 9 × fat phải **gần bằng** `kcal`. Ví dụ 4×28 + 4×60 + 9×12 = 460, gần 480 là ổn. Lệch nhiều thì xem lại số.
-- **Giá (10/12):** đi khảo sát thật các quán quanh FTU2 (khu đường D5, Bình Thạnh), ghi giá đang bán. Đây là điểm khác biệt khi pitch.
+- **Giá (10/12):** đi khảo sát thật các quán ăn gần trường (khu Bình Thạnh), ghi giá đang bán. App dành cho sinh viên nói chung, nên trên app giá này hiện là "giá tham khảo tại TP.HCM"; tên quán chỉ để ghi nguồn. Giá thật vẫn là điểm khác biệt khi pitch.
 - **Không** lấy số kcal và giá trong ảnh mẫu giao diện, vì đó là số minh họa.
-- Ưu tiên món sinh viên hay ăn: cơm tấm, cơm gà, bún thịt nướng, phở, hủ tiếu, bánh mì, cơm phần, mì gói, trà sữa, trứng, đậu hũ. Thêm các **nguyên liệu** hay có trong tủ lạnh (trứng, cà chua, rau muống, đậu hũ...) với `loai` = `nguyen_lieu`, dùng cho Fridge Scanner.
+- Ưu tiên món sinh viên hay ăn: cơm tấm, cơm gà, bún thịt nướng, phở, hủ tiếu, bánh mì, cơm phần, mì gói, trà sữa, trứng, đậu hũ. Thêm các **nguyên liệu** hay có trong tủ lạnh (trứng, cà chua, rau muống, đậu hũ, cơm trắng...) với `loai` = `nguyen_lieu`, dùng cho Fridge Scanner.
+- **Món tự nấu cho Fridge Scanner (trước 12/12, nếu nhóm chốt làm):** khoảng 10–15 món đơn giản sinh viên tự nấu được (trứng chiên cà chua, canh rau muống, mì nấu trứng...). Mỗi món điền cột `nguyen_lieu`. App chỉ gợi ý được món khi biết món đó cần nguyên liệu gì, nên thiếu cột này thì Fridge Scanner không chạy được.
 
 ### 1.3. Sau khi nhập
 
@@ -135,7 +137,7 @@ Số liệu nên có trong pitch, lấy từ người phụ trách:
 |---|---|
 | Kết quả khảo sát (kèm số người trả lời) | D tự tổng hợp |
 | Tỉ lệ Food Scanner nhận đúng | C |
-| Số món trong dữ liệu, giá thật quanh FTU2 | D tự tổng hợp |
+| Số món trong dữ liệu, giá thật khảo sát tại quán | D tự tổng hợp |
 | Lỗi tìm được và đã sửa sau buổi người dùng thử | D (danh sách lỗi) + A, B, C (đã sửa gì) |
 | Nguồn của công thức dinh dưỡng | C |
 

@@ -58,7 +58,7 @@ Lưu ý:
 ## Việc 4 (12–13/12, nếu nhóm chốt làm Fridge Scanner): Prompt Fridge Scanner
 
 Cách làm giống Việc 3, khác ở chỗ:
-- AI trả về **danh sách nguyên liệu** (trứng, cà chua, đậu hũ...), dùng đúng tên nguyên liệu có trong bảng món của D.
+- AI trả về **danh sách nguyên liệu** (trứng, cà chua, đậu hũ...), chỉ chọn trong danh sách các dòng có `loai` = `nguyen_lieu` của bảng món, đúng tên.
 - Thử trên 10 ảnh tủ lạnh/kệ bếp do D chụp. Đo: AI tìm đúng bao nhiêu nguyên liệu, nhận nhầm bao nhiêu.
 - Lưu vào `supabase/functions/scan-fridge/prompt.md`, mở PR cho B.
 
@@ -76,7 +76,9 @@ Cách làm giống Việc 3, khác ở chỗ:
 | Số hợp lệ, không âm | `kcal` = "480,5" hoặc -20 |
 | Giá trị nằm trong khoảng hợp lý | `kcal` 1 phần > 2.000, `gia_vnd` > 200.000 |
 | **kcal khớp với macro:** 4 × protein + 4 × carb + 9 × fat lệch so với `kcal` không quá 15% | Ghi 480 kcal nhưng macro chỉ ra 300 kcal |
-| `loai`, `khu_vuc`, `nhan` chỉ dùng giá trị đã thống nhất | `khu_vuc` = "gần trường" thay vì `quanh_ftu2` |
+| `loai`, `khu_vuc`, `nhan` chỉ dùng giá trị đã thống nhất | `khu_vuc` = "quán" thay vì `an_ngoai` |
+| Mỗi nguyên liệu trong cột `nguyen_lieu` phải có dòng riêng với `loai` = `nguyen_lieu` và đúng tên | Ghi "Trứng" nhưng dòng nguyên liệu tên "Trứng gà" |
+| Món `tu_nau` phải có `nguyen_lieu`; món `an_ngoai` và dòng nguyên liệu thì để trống | Món tự nấu thiếu nguyên liệu |
 | Không trùng tên món | "Cơm tấm" xuất hiện 2 lần |
 
 3. Kết quả in ra dễ đọc: số dòng, số lỗi, danh sách "dòng X – cột Y – lỗi gì", và một dòng tóm tắt (ví dụ "48/50 món hợp lệ, 2 món lệch kcal > 15%").

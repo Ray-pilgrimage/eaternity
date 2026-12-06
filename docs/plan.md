@@ -35,7 +35,7 @@ D làm hoàn toàn trên Google Sheets/Forms/Drive và trình duyệt điện th
 | 7/12 | Khung web, PR đầu tiên | Supabase, Gemini key, bảng database | Cài công cụ; công thức; script kiểm tra dữ liệu | Tạo Sheet món, nhập món; soạn khảo sát |
 | 8/12 | Hồ sơ; nối Vercel cùng chủ repo | Lưu hồ sơ; nạp 30 món | Công thức, script kiểm tra → PR; soát và đưa 30 món vào repo | **Đủ 30 món**; gửi khảo sát |
 | 9/12 | Tổng quan, Nhật ký, nước | Lưu nhật ký, nước | Prompt Food Scanner bản 1 (10 ảnh đầu); soát và đưa 50 món vào repo | **Đủ 50 món**; chụp 10 ảnh món |
-| 10/12 | Gợi ý món | Logic Meal Picker | Thử prompt trên 30 ảnh, chỉnh | Khảo sát giá quanh FTU2 + chụp đủ 30 ảnh |
+| 10/12 | Gợi ý món | Logic Meal Picker | Thử prompt trên 30 ảnh, chỉnh | Khảo sát giá quán ăn gần trường + chụp đủ 30 ảnh |
 | 11/12 | Màn hình chụp ảnh | Hàm `scan-food` dùng prompt của C | Đo tỉ lệ đúng trên link web | Dùng thử app, ghi lỗi; tổng hợp khảo sát |
 | 12–13/12 | What-if (nếu làm) | Fridge Scanner (nếu làm) | Prompt Fridge Scanner, thử 10 ảnh tủ lạnh | Sửa dữ liệu; mời người thử; kiểm tra trích dẫn; khung pitch |
 | 14/12 | Sửa lỗi giao diện | Sửa lỗi logic; tăng giới hạn đăng nhập | Sửa lỗi công thức/prompt | **Tổ chức người dùng thử** |

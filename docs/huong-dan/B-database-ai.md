@@ -99,7 +99,7 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 
 **Để làm gì:** chọn món gợi ý, đặt trong `src/lib/mealPicker.ts` để A gọi từ giao diện. (Công thức dinh dưỡng `nutrition.ts` do C làm; B duyệt PR của C.)
 
-`mealPicker.ts`: lọc món theo ngân sách, chế độ ăn, khu vực; chấm điểm theo phần dinh dưỡng còn thiếu trong ngày (lấy từ `nutrition.ts` của C và nhật ký); trả về 3–5 món kèm lý do. Nhờ Claude Code viết kèm **test tự động**, ví dụ: ngân sách 40.000 đ thì không món nào trong kết quả có giá trên 40.000 đ.
+`mealPicker.ts`: lọc món theo ngân sách, chế độ ăn, cách ăn (ăn ngoài / tự nấu); chấm điểm theo phần dinh dưỡng còn thiếu trong ngày (lấy từ `nutrition.ts` của C và nhật ký); trả về 3–5 món kèm lý do. Nhờ Claude Code viết kèm **test tự động**, ví dụ: ngân sách 40.000 đ thì không món nào trong kết quả có giá trên 40.000 đ.
 
 ## Việc 6 (8–9/12): Nạp dữ liệu món
 
@@ -124,7 +124,7 @@ Nếu Gemini báo lỗi 429: đã chạm giới hạn gói miễn phí, chờ v�
 
 ## Việc 8 (12–13/12, nếu nhóm chốt làm): Fridge Scanner
 
-Dùng lại cách làm của `scan-food` với prompt của C (`supabase/functions/scan-fridge/prompt.md`): Gemini trả danh sách nguyên liệu → người dùng sửa nếu sai → tìm món trong bảng `foods` có các nguyên liệu đó, ưu tiên món bù phần còn thiếu trong ngày.
+Dùng lại cách làm của `scan-food` với prompt của C (`supabase/functions/scan-fridge/prompt.md`): Gemini trả danh sách nguyên liệu → người dùng sửa nếu sai → tìm món tự nấu trong bảng `foods` có đủ nguyên liệu (so với cột `nguyen_lieu`), ưu tiên món bù phần còn thiếu trong ngày; liệt kê thêm món chỉ thiếu 1 nguyên liệu.
 
 ## Việc 9 (15–18/12): Giữ dữ liệu an toàn đến ngày nộp
 
