@@ -7,7 +7,7 @@
 
 | Thành phần | Chọn | Dùng để làm gì |
 |---|---|---|
-| Giao diện | **React + Vite + TypeScript + Tailwind CSS** | Dựng các màn hình theo mẫu v2, chạy trên trình duyệt điện thoại |
+| Giao diện | **React + Vite + TypeScript + Tailwind CSS** | Dựng các màn hình theo mẫu v2; ưu tiên màn hình máy tính (menu bên trái), vẫn dùng được trên điện thoại |
 | Database + lưu ảnh + hàm server | **Supabase** | Lưu hồ sơ, nhật ký ăn, nước, bảng món; lưu ảnh chụp; chạy hàm gọi AI để giấu API key |
 | Đăng nhập | **Đăng nhập ẩn danh của Supabase** | Mỗi trình duyệt tự có một tài khoản tạm, người dùng không phải nhập email |
 | AI đọc ảnh | **Gemini (bản Flash), gói miễn phí** | Food Scanner và Fridge Scanner |
@@ -32,7 +32,7 @@
 | Hồ sơ + mục tiêu | Công thức ở mục 4 | Không |
 | Nhật ký ăn, nước | Chọn món từ bảng `foods`, nhập số khẩu phần; bấm nhanh +250 ml nước | Không |
 | Smart Meal Picker | Lọc món theo ngân sách, chế độ ăn, cách ăn ("Ăn ngoài" / "Tự nấu") → chấm điểm theo phần dinh dưỡng còn thiếu trong ngày → hiện 3–5 món kèm lý do | Không (có thể thêm AI viết lời giải thích nếu dư thời gian) |
-| Food Scanner | Chụp ảnh → hàm `scan-food` gửi Gemini → nhận tên món → khớp với bảng `foods` → **người dùng xác nhận hoặc sửa** → ghi vào nhật ký | Có |
+| Food Scanner | Chụp ảnh (điện thoại) hoặc tải ảnh lên (máy tính) → hàm `scan-food` gửi Gemini → nhận tên món → khớp với bảng `foods` → **người dùng xác nhận hoặc sửa** → ghi vào nhật ký | Có |
 | Fridge Scanner (nếu làm) | Dùng lại hàm gọi Gemini, trả về danh sách nguyên liệu → người dùng sửa → gợi ý món tự nấu trong bảng `foods` có đủ nguyên liệu (cột `nguyen_lieu`), kèm món chỉ thiếu 1 nguyên liệu | Có |
 | What-if (nếu làm) | Tính chênh lệch kcal/đường trước và sau trên dữ liệu nhật ký → biểu đồ | Không |
 

@@ -47,98 +47,114 @@ export function HoSo() {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-bold">{t.title}</h1>
+        <h1 className="text-2xl font-bold lg:text-3xl">{t.title}</h1>
         <p className="mt-1 text-sm text-muted">{t.subtitle}</p>
       </div>
 
-      <form onSubmit={luu} noValidate className="flex flex-col gap-5 rounded-2xl bg-white p-4">
-        <Truong nhan={f.gioiTinh} loi={loi.gioiTinh}>
-          <NhomNut<GioiTinh>
-            ten="gioiTinh"
-            giaTri={nhap.gioiTinh}
-            luaChon={Object.entries(f.gioiTinhLuaChon) as [GioiTinh, string][]}
-            onChon={(v) => doi('gioiTinh', v)}
-          />
-        </Truong>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
+        <form onSubmit={luu} noValidate className="flex flex-col gap-5 rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+          <Truong nhan={f.gioiTinh} loi={loi.gioiTinh}>
+            <NhomNut<GioiTinh>
+              ten="gioiTinh"
+              giaTri={nhap.gioiTinh}
+              luaChon={Object.entries(f.gioiTinhLuaChon) as [GioiTinh, string][]}
+              onChon={(v) => doi('gioiTinh', v)}
+            />
+          </Truong>
 
-        <div className="grid grid-cols-3 gap-3">
-          <O nhan={f.tuoi} id="tuoi" loi={loi.tuoi} value={nhap.tuoi} onChange={(v) => doi('tuoi', v)} />
-          <O nhan={f.chieuCao} id="chieuCao" loi={loi.chieuCaoCm} value={nhap.chieuCaoCm} onChange={(v) => doi('chieuCaoCm', v)} />
-          <O nhan={f.canNang} id="canNang" loi={loi.canNangKg} value={nhap.canNangKg} onChange={(v) => doi('canNangKg', v)} thapPhan />
-        </div>
-
-        <Truong nhan={f.mucVanDong} loi={loi.mucVanDong}>
-          <div role="radiogroup" aria-label={f.mucVanDong} className="flex flex-col gap-2">
-            {(Object.entries(f.mucVanDongLuaChon) as [MucVanDong, { ten: string; moTa: string }][]).map(([k, v]) => (
-              <label
-                key={k}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 ${
-                  nhap.mucVanDong === k ? 'border-brand bg-brand-soft' : 'border-line'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="mucVanDong"
-                  value={k}
-                  checked={nhap.mucVanDong === k}
-                  onChange={() => doi('mucVanDong', k)}
-                  className="accent-brand"
-                />
-                <span>
-                  <span className="block text-sm font-semibold">{v.ten}</span>
-                  <span className="block text-xs text-muted">{v.moTa}</span>
-                </span>
-              </label>
-            ))}
+          <div className="grid grid-cols-3 gap-3">
+            <O nhan={f.tuoi} id="tuoi" loi={loi.tuoi} value={nhap.tuoi} onChange={(v) => doi('tuoi', v)} />
+            <O
+              nhan={f.chieuCao}
+              id="chieuCao"
+              loi={loi.chieuCaoCm}
+              value={nhap.chieuCaoCm}
+              onChange={(v) => doi('chieuCaoCm', v)}
+            />
+            <O
+              nhan={f.canNang}
+              id="canNang"
+              loi={loi.canNangKg}
+              value={nhap.canNangKg}
+              onChange={(v) => doi('canNangKg', v)}
+              thapPhan
+            />
           </div>
-        </Truong>
 
-        <Truong nhan={f.mucTieu} loi={loi.mucTieu}>
-          <NhomNut<MucTieu>
-            ten="mucTieu"
-            giaTri={nhap.mucTieu}
-            luaChon={Object.entries(f.mucTieuLuaChon) as [MucTieu, string][]}
-            onChon={(v) => doi('mucTieu', v)}
+          <Truong nhan={f.mucVanDong} loi={loi.mucVanDong}>
+            <div role="radiogroup" aria-label={f.mucVanDong} className="grid gap-2 sm:grid-cols-2">
+              {(Object.entries(f.mucVanDongLuaChon) as [MucVanDong, { ten: string; moTa: string }][]).map(([k, v]) => (
+                <label
+                  key={k}
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 ${
+                    nhap.mucVanDong === k ? 'border-brand bg-brand-soft' : 'border-line'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="mucVanDong"
+                    value={k}
+                    checked={nhap.mucVanDong === k}
+                    onChange={() => doi('mucVanDong', k)}
+                    className="accent-brand"
+                  />
+                  <span>
+                    <span className="block text-sm font-semibold">{v.ten}</span>
+                    <span className="block text-xs text-muted">{v.moTa}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </Truong>
+
+          <Truong nhan={f.mucTieu} loi={loi.mucTieu}>
+            <NhomNut<MucTieu>
+              ten="mucTieu"
+              giaTri={nhap.mucTieu}
+              luaChon={Object.entries(f.mucTieuLuaChon) as [MucTieu, string][]}
+              onChon={(v) => doi('mucTieu', v)}
+            />
+          </Truong>
+
+          <Truong nhan={f.cheDoAn}>
+            <NhomNut<CheDoAn>
+              ten="cheDoAn"
+              giaTri={nhap.cheDoAn}
+              luaChon={Object.entries(f.cheDoAnLuaChon) as [CheDoAn, string][]}
+              onChon={(v) => doi('cheDoAn', v)}
+            />
+          </Truong>
+
+          <O
+            nhan={f.nganSach}
+            id="nganSach"
+            loi={loi.nganSachNgay}
+            value={nhap.nganSachNgay}
+            onChange={(v) => doi('nganSachNgay', v)}
+            placeholder={f.nganSachGoiY}
           />
-        </Truong>
 
-        <Truong nhan={f.cheDoAn}>
-          <NhomNut<CheDoAn>
-            ten="cheDoAn"
-            giaTri={nhap.cheDoAn}
-            luaChon={Object.entries(f.cheDoAnLuaChon) as [CheDoAn, string][]}
-            onChon={(v) => doi('cheDoAn', v)}
-          />
-        </Truong>
+          <button
+            type="submit"
+            className="rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {f.luu}
+          </button>
+          <p role="status" className={`-mt-2 text-sm ${trangThai === 'conLoi' ? 'text-red-700' : 'text-brand'}`}>
+            {trangThai === 'daLuu' ? f.daLuu : trangThai === 'conLoi' ? f.conLoi : ''}
+          </p>
+        </form>
 
-        <O
-          nhan={f.nganSach}
-          id="nganSach"
-          loi={loi.nganSachNgay}
-          value={nhap.nganSachNgay}
-          onChange={(v) => doi('nganSachNgay', v)}
-          placeholder={f.nganSachGoiY}
-        />
-
-        <button
-          type="submit"
-          className="rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-        >
-          {f.luu}
-        </button>
-        <p role="status" className={`-mt-2 text-sm ${trangThai === 'conLoi' ? 'text-red-700' : 'text-brand'}`}>
-          {trangThai === 'daLuu' ? f.daLuu : trangThai === 'conLoi' ? f.conLoi : ''}
-        </p>
-      </form>
-
-      <section className="rounded-2xl bg-white p-4">
-        <h2 className="text-sm font-semibold">{f.mucTieuNgay}</h2>
-        <p className="mt-1 text-sm text-muted">{f.choCongThuc}</p>
-      </section>
-
-      <p className="rounded-xl bg-brand-soft p-3 text-sm">{t.outOfScope}</p>
-      <p className="text-xs text-muted">{f.luuTam}</p>
-      <EstimateNote />
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-10">
+          <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-5">
+            <h2 className="text-sm font-semibold">{f.mucTieuNgay}</h2>
+            <p className="mt-1 text-sm text-muted">{f.choCongThuc}</p>
+          </section>
+          <p className="rounded-xl bg-brand-soft p-3 text-sm">{t.outOfScope}</p>
+          <p className="text-xs text-muted">{f.luuTam}</p>
+          <EstimateNote />
+        </aside>
+      </div>
     </>
   )
 }
@@ -160,7 +176,7 @@ function NhomNut<T extends string>(props: {
   onChon: (v: T) => void
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
       {props.luaChon.map(([k, nhan]) => (
         <label
           key={k}

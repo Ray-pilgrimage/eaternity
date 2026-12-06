@@ -1,6 +1,6 @@
 # EATERNITY
 
-Web dinh dưỡng cho sinh viên, chạy trên trình duyệt điện thoại. Đọc `CLAUDE.md` và `docs/` trước khi làm.
+Web dinh dưỡng cho sinh viên, ưu tiên màn hình máy tính, vẫn dùng được trên điện thoại. Đọc `CLAUDE.md` và `docs/` trước khi làm.
 
 **Link web:** https://eaternity-tau.vercel.app (tự cập nhật mỗi khi merge vào `main`; mỗi PR có link xem thử riêng do bot Vercel bình luận).
 
