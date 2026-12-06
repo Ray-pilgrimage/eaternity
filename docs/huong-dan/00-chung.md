@@ -29,6 +29,8 @@ Không ai cần nhập thẻ thanh toán. Nếu dịch vụ nào đòi thẻ, d�
 | Claude Code | Trợ lý lập trình | `claude --version` |
 | Supabase CLI (chỉ B) | Tạo bảng, đưa hàm AI lên Supabase | `supabase --version` |
 
+Cài xong Git và Node.js, làm tiếp theo [01-cai-dat-may.md](01-cai-dat-may.md): tải code, chạy web lần đầu, cài trợ lý AI, cách xử lý lỗi thường gặp.
+
 D không cần cài gì: mọi việc của D làm trên trình duyệt.
 
 ## 3. Việc của chủ repo (làm ngày 7/12, khoảng 15 phút)
