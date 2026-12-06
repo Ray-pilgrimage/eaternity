@@ -1,7 +1,9 @@
 // Lựa chọn của người dùng trên màn hình Gợi ý món. Phần chọn món (lọc, chấm điểm)
 // nằm trong mealPicker.ts của B; file này chỉ giữ bữa, ngân sách, cách ăn.
 
-export type Bua = 'sang' | 'trua' | 'toi' | 'phu'
+import type { Bua } from '../types'
+
+export type { Bua }
 export type CachAn = 'tat_ca' | 'an_ngoai' | 'tu_nau'
 
 export type LuaChonGoiY = { bua: Bua; nganSach: number; cachAn: CachAn }
