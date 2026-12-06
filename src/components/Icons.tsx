@@ -1,21 +1,23 @@
-// Biểu tượng nét mảnh, dùng chung cho thanh điều hướng.
+// Biểu tượng hai tông màu (nền nhạt + viền đậm), mỗi mục một màu riêng cho dễ nhận ra.
 type IconProps = { className?: string }
 
 const base = {
   viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
+  'aria-hidden': true,
+  strokeWidth: 1.8,
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
-  'aria-hidden': true,
 }
 
 export function LeafIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      <path
+        d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+        fill="#BFE3AE"
+        stroke="#1E5B3A"
+      />
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" fill="none" stroke="#1E5B3A" />
     </svg>
   )
 }
@@ -23,7 +25,7 @@ export function LeafIcon({ className }: IconProps) {
 export function HomeIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" fill="#BFE3AE" stroke="#2E7D4F" />
     </svg>
   )
 }
@@ -31,8 +33,8 @@ export function HomeIcon({ className }: IconProps) {
 export function DiaryIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2Z" />
-      <path d="M9 8h6M9 12h6M9 16h3" />
+      <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#FFD9A8" stroke="#D9822B" />
+      <path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="#D9822B" />
     </svg>
   )
 }
@@ -40,8 +42,8 @@ export function DiaryIcon({ className }: IconProps) {
 export function SparkIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z" />
-      <path d="M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7Z" />
+      <path d="M11 3l2.2 5.8L19 11l-5.8 2.2L11 19l-2.2-5.8L3 11l5.8-2.2Z" fill="#E2D2FA" stroke="#7B4CC2" />
+      <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z" fill="#F6C945" stroke="none" />
     </svg>
   )
 }
@@ -49,8 +51,8 @@ export function SparkIcon({ className }: IconProps) {
 export function UserIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+      <circle cx="12" cy="8" r="4" fill="#CFE4F6" stroke="#2F7BBF" />
+      <path d="M4 21c0-4 4-6 8-6s8 2 8 6Z" fill="#CFE4F6" stroke="#2F7BBF" />
     </svg>
   )
 }

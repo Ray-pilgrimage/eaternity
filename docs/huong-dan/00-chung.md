@@ -103,7 +103,7 @@ Các bước:
 
 ## 5. Khi duyệt PR của người khác, kiểm tra gì
 
-- [ ] Mở link xem thử của Vercel trên điện thoại: màn hình có vỡ không?
+- [ ] Mở link xem thử của Vercel trên **máy tính**, rồi trên điện thoại: màn hình có vỡ không?
 - [ ] Chữ trên giao diện là tiếng Việt chưa?
 - [ ] Màn hình có số liệu dinh dưỡng có dòng "ước tính" chưa?
 - [ ] Trong danh sách file thay đổi **không có** file `.env` hay đoạn nào giống API key.

@@ -15,5 +15,6 @@
 }
 
 body {
-  @apply bg-cream text-ink font-sans antialiased;
+  @apply text-ink font-sans antialiased;
+  background: linear-gradient(160deg, #f1f6ea 0%, #f7f5ee 45%, #eef4e6 100%) fixed;
 }

@@ -1,5 +1,5 @@
 # Kế hoạch EATERNITY
-Hoàn thiện 15/12, nộp 18/12. Web hiển thị tốt trên điện thoại, giao diện tiếng Việt.
+Hoàn thiện 15/12, nộp 18/12. Giao diện **ưu tiên máy tính** (chiếu khi pitch, người dùng thử trên laptop), vẫn dùng được trên điện thoại; giao diện tiếng Việt.
 Công nghệ và cách làm: xem `docs/tech-stack.md`. Hướng dẫn từng người: `docs/huong-dan/`.
 
 ## Vai trò
@@ -23,7 +23,7 @@ D làm hoàn toàn trên Google Sheets/Forms/Drive và trình duyệt điện th
 | 10/12 | Gợi ý món đúng ngân sách | 3–5 món, không món nào vượt ngân sách |
 | 11/12 | Food Scanner chạy trên link web | C có tỉ lệ nhận đúng trên 30 ảnh |
 | **Tối 11/12** | **Quyết định tính năng nâng cao** | Theo bảng ở mục 9 trong `tech-stack.md` |
-| 13/12 | Tính năng nâng cao chạy được (nếu làm) | Demo được trên điện thoại |
+| 13/12 | Tính năng nâng cao chạy được (nếu làm) | Demo được trên link web |
 | 14/12 | Người dùng thử | Có danh sách lỗi |
 | 15/12 | **Chốt bản hoàn thiện, ngừng thêm tính năng** | Backup dữ liệu xong |
 | 18/12 | Nộp | Link web, pitch, video |
