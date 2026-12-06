@@ -57,6 +57,7 @@ Một số trang hướng dẫn cũ gọi 2 khóa này là `anon` và `service_r
 
 Ghi nhớ:
 - Gói miễn phí có giới hạn số lần gọi theo phút và theo ngày; xem trong AI Studio, mục giới hạn (rate limit).
+- **Không chia sẻ key cho C.** C thử prompt trên giao diện web của AI Studio bằng tài khoản Google của C, không cần key.
 - Dữ liệu gửi qua gói miễn phí có thể được Google dùng để cải thiện sản phẩm. Nhắc người dùng thử không chụp ảnh có mặt người hoặc giấy tờ.
 
 ## Việc 3: Lưu API key an toàn
@@ -94,23 +95,18 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 
 **Vì sao RLS quan trọng:** publishable key nằm công khai trong trang web. Nếu một bảng quên bật RLS, bất kỳ ai cũng có thể đọc hoặc xóa dữ liệu của người khác.
 
-## Việc 5 (8–10/12): Logic tính toán
+## Việc 5 (10/12): Logic Meal Picker
 
-**Để làm gì:** công thức mục tiêu dinh dưỡng và cách chọn món, đặt trong `src/lib/` để A gọi từ giao diện.
+**Để làm gì:** chọn món gợi ý, đặt trong `src/lib/mealPicker.ts` để A gọi từ giao diện. (Công thức dinh dưỡng `nutrition.ts` do C làm; B duyệt PR của C.)
 
-| File | Nội dung |
-|---|---|
-| `nutrition.ts` | BMR, TDEE, mục tiêu kcal/macro/nước, cảnh báo ngưỡng an toàn (mục 4 trong `docs/tech-stack.md`) |
-| `mealPicker.ts` | Lọc món theo ngân sách, chế độ ăn, khu vực; chấm điểm theo phần còn thiếu trong ngày; trả về 3–5 món và lý do |
-
-Nhờ Claude Code viết kèm **test tự động** với vài ví dụ tính tay, ví dụ: nam 20 tuổi, 170 cm, 60 kg → BMR = 10×60 + 6,25×170 − 5×20 + 5 = **1.567,5 kcal**. Test giúp phát hiện công thức sai trước khi lên giao diện.
+`mealPicker.ts`: lọc món theo ngân sách, chế độ ăn, khu vực; chấm điểm theo phần dinh dưỡng còn thiếu trong ngày (lấy từ `nutrition.ts` của C và nhật ký); trả về 3–5 món kèm lý do. Nhờ Claude Code viết kèm **test tự động**, ví dụ: ngân sách 40.000 đ thì không món nào trong kết quả có giá trên 40.000 đ.
 
 ## Việc 6 (8–9/12): Nạp dữ liệu món
 
 **Để làm gì:** đưa bảng món C nhập trên Google Sheets vào database.
 
-1. C xuất Google Sheet ra CSV và mở PR thêm file `supabase/seed/foods.csv` (xem file của C).
-2. B duyệt PR: kiểm tra cột đúng mẫu, số không bị lỗi định dạng (dấu phẩy/chấm).
+1. D nhập món trên Google Sheet. C xuất ra CSV, chạy script kiểm tra dữ liệu, rồi mở PR thêm file `supabase/seed/foods.csv` (xem hướng dẫn của C).
+2. B duyệt PR: xem dòng tóm tắt của script kiểm tra trong mô tả PR.
 3. Nạp vào project dev bằng **Table Editor** → bảng `foods` → **Import data from CSV**, hoặc nhờ Claude Code viết script nạp.
 4. Khi dữ liệu ổn, nạp vào prod.
 
@@ -119,15 +115,16 @@ Nhờ Claude Code viết kèm **test tự động** với vài ví dụ tính ta
 **Để làm gì:** nhận ảnh từ trang web, gửi Gemini, trả về món đoán được để người dùng xác nhận.
 
 1. Nhánh `feat/scan-food`. Nhờ Claude Code:
-   > Tạo Supabase Edge Function `scan-food`: nhận ảnh, đọc `GEMINI_API_KEY` từ secret, gửi Gemini (bản Flash có gói miễn phí) kèm danh sách tên món trong bảng `foods`, yêu cầu trả JSON gồm tối đa 3 món đoán và độ tự tin. Chỉ người đã đăng nhập (kể cả ẩn danh) được gọi. Ghi kết quả vào bảng `scans`.
-2. Đưa hàm lên dev: `supabase functions deploy scan-food`.
-3. Cùng C thử 30 ảnh, C ghi kết quả. Tối 11/12 cả nhóm quyết định theo mục 9 trong `docs/tech-stack.md`.
+   > Tạo Supabase Edge Function `scan-food`: nhận ảnh, đọc `GEMINI_API_KEY` từ secret, gửi Gemini (bản Flash có gói miễn phí) theo prompt trong `supabase/functions/scan-food/prompt.md` kèm danh sách tên món trong bảng `foods`, nhận JSON gồm tối đa 3 món đoán và độ tự tin. Chỉ người đã đăng nhập (kể cả ẩn danh) được gọi. Ghi kết quả vào bảng `scans`.
+2. Prompt do C viết và đã thử trên AI Studio; B không tự sửa prompt, cần đổi thì báo C.
+3. Đưa hàm lên dev: `supabase functions deploy scan-food`.
+4. C thử lại 30 ảnh qua app thật và báo tỉ lệ đúng. Tối 11/12 cả nhóm quyết định theo mục 9 trong `docs/tech-stack.md`.
 
 Nếu Gemini báo lỗi 429: đã chạm giới hạn gói miễn phí, chờ vài phút rồi thử lại; khi thử 30 ảnh, chụp cách nhau vài giây.
 
 ## Việc 8 (12–13/12, nếu nhóm chốt làm): Fridge Scanner
 
-Dùng lại cách làm của `scan-food`: Gemini trả danh sách nguyên liệu → người dùng sửa nếu sai → tìm món trong bảng `foods` có các nguyên liệu đó, ưu tiên món bù phần còn thiếu trong ngày.
+Dùng lại cách làm của `scan-food` với prompt của C (`supabase/functions/scan-fridge/prompt.md`): Gemini trả danh sách nguyên liệu → người dùng sửa nếu sai → tìm món trong bảng `foods` có các nguyên liệu đó, ưu tiên món bù phần còn thiếu trong ngày.
 
 ## Việc 9 (15–18/12): Giữ dữ liệu an toàn đến ngày nộp
 

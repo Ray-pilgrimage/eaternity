@@ -38,7 +38,7 @@
 
 Mọi màn hình có số dinh dưỡng phải hiện dòng: *"Số liệu là ước tính, không thay thế tư vấn y tế."*
 
-## 4. Công thức dinh dưỡng (đề xuất, C tìm nguồn để xác nhận)
+## 4. Công thức dinh dưỡng (đề xuất, C tìm nguồn để xác nhận và viết thành code)
 
 | Bước | Công thức |
 |---|---|
