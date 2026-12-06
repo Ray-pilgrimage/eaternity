@@ -1,15 +1,49 @@
 # Kế hoạch EATERNITY
 Hoàn thiện 15/12, nộp 18/12. Web hiển thị tốt trên điện thoại, giao diện tiếng Việt.
-Vai trò: A (Pro): giao diện, deploy. B (Pro): database, logic, AI. C (không Pro): dữ liệu món, khảo sát, kiểm thử, pitch.
+Công nghệ và cách làm: xem `docs/tech-stack.md`. Hướng dẫn từng người: `docs/huong-dan/`.
 
-| Ngày | Việc | Mốc |
+## Vai trò
+
+| Người | Vai trò | Làm trong repo? | Công cụ AI |
+|---|---|---|---|
+| A | Giao diện, deploy, What-if | Có | Claude Code (Claude Pro) |
+| B | Database, Meal Picker, hàm gọi AI, Fridge Scanner | Có | Claude Code (Claude Pro) |
+| C | Prompt và đánh giá AI (Food/Fridge Scanner), công thức dinh dưỡng, script kiểm tra dữ liệu món | Có | Google AI Studio, công cụ AI miễn phí |
+| D | Dữ liệu món, khảo sát, người dùng thử, ảnh thử AI, trích dẫn, pitch | Không | — |
+
+D làm hoàn toàn trên Google Sheets/Forms/Drive và trình duyệt điện thoại; C là người đưa dữ liệu của D vào repo. Việc của D nhiều nhưng đơn giản; lịch chi tiết ở `docs/huong-dan/D-du-lieu-khao-sat-pitch.md`.
+
+## Mốc chung
+
+| Ngày | Mốc | Cách kiểm tra |
 |---|---|---|
-| 6/12 | Repo, đọc tài liệu | Chốt phạm vi, vai trò |
-| 7-8/12 | Khung web, hồ sơ, database, BMR/TDEE, 30 món | Tính được mục tiêu |
-| 9/12 | Dashboard, Food Diary, nước, đủ 50 món | Ghi được bữa ăn |
-| 10/12 | Smart Meal Picker | Gợi ý đúng ngân sách |
-| 11/12 | Food Scanner, thử 30 ảnh | Giữ hoặc đơn giản hóa |
-| 12-13/12 | What-if (A), Fridge Scanner (B) | Chạy được |
-| 14/12 | Ghép, sửa lỗi, người dùng thử | Danh sách lỗi cuối |
-| 15/12 | Chốt bản hoàn thiện | Ngừng thêm tính năng |
-| 16-18/12 | Sửa lỗi, pitch, video | Nộp 18/12 |
+| 6/12 | Chốt phạm vi, vai trò, công nghệ | PR tài liệu được duyệt |
+| 8/12 | Tính được mục tiêu dinh dưỡng; có 30 món | Nhập hồ sơ trên link web ra đúng số kcal |
+| 9/12 | Ghi được bữa ăn và nước; có 50 món | Ghi 3 bữa, số trên Tổng quan cập nhật |
+| 10/12 | Gợi ý món đúng ngân sách | 3–5 món, không món nào vượt ngân sách |
+| 11/12 | Food Scanner chạy trên link web | C có tỉ lệ nhận đúng trên 30 ảnh |
+| **Tối 11/12** | **Quyết định tính năng nâng cao** | Theo bảng ở mục 9 trong `tech-stack.md` |
+| 13/12 | Tính năng nâng cao chạy được (nếu làm) | Demo được trên điện thoại |
+| 14/12 | Người dùng thử | Có danh sách lỗi |
+| 15/12 | **Chốt bản hoàn thiện, ngừng thêm tính năng** | Backup dữ liệu xong |
+| 18/12 | Nộp | Link web, pitch, video |
+
+## Lịch từng người
+
+| Ngày | A | B | C | D |
+|---|---|---|---|---|
+| 7/12 | Khung web, PR đầu tiên | Supabase, Gemini key, bảng database | Cài công cụ; công thức; script kiểm tra dữ liệu | Tạo Sheet món, nhập món; soạn khảo sát |
+| 8/12 | Hồ sơ; nối Vercel cùng chủ repo | Lưu hồ sơ; nạp 30 món | Công thức, script kiểm tra → PR; soát và đưa 30 món vào repo | **Đủ 30 món**; gửi khảo sát |
+| 9/12 | Tổng quan, Nhật ký, nước | Lưu nhật ký, nước | Prompt Food Scanner bản 1 (10 ảnh đầu); soát và đưa 50 món vào repo | **Đủ 50 món**; chụp 10 ảnh món |
+| 10/12 | Gợi ý món | Logic Meal Picker | Thử prompt trên 30 ảnh, chỉnh | Khảo sát giá quán ăn gần trường + chụp đủ 30 ảnh |
+| 11/12 | Màn hình chụp ảnh | Hàm `scan-food` dùng prompt của C | Đo tỉ lệ đúng trên link web | Dùng thử app, ghi lỗi; tổng hợp khảo sát |
+| 12–13/12 | What-if (nếu làm) | Fridge Scanner (nếu làm) | Prompt Fridge Scanner, thử 10 ảnh tủ lạnh | Sửa dữ liệu; mời người thử; kiểm tra trích dẫn; khung pitch |
+| 14/12 | Sửa lỗi giao diện | Sửa lỗi logic; tăng giới hạn đăng nhập | Sửa lỗi công thức/prompt | **Tổ chức người dùng thử** |
+| 15/12 | Chốt | Chốt, backup dữ liệu | Chốt | Chốt bảng món, danh sách lỗi |
+| 16–18/12 | Sửa lỗi; quay demo app | Giữ Supabase hoạt động | Sửa lỗi; số liệu AI cho pitch | **Pitch, video, nộp** |
+
+## Quy tắc khi trễ hạn
+
+- Dữ liệu món là việc gấp nhất: thiếu 30 món vào tối 8/12 thì D dừng mọi việc khác để nhập, C hỗ trợ nhập cùng.
+- Phần lõi chưa xong vào tối 11/12 thì không làm tính năng nâng cao.
+- Sau 15/12 chỉ sửa lỗi, không thêm tính năng.
