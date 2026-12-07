@@ -27,12 +27,21 @@ describe('kiemTraHoSo', () => {
     expect(hoSo).toMatchObject({ tuoi: 20, chieuCaoCm: 170, canNangKg: 60.5, nganSachNgay: 100000 })
   })
 
-  it('form trống báo đủ 7 lỗi', () => {
+  it('form trống báo đủ 6 lỗi (ngân sách không bắt buộc)', () => {
     const { hoSo, loi } = kiemTraHoSo(hoSoTrong)
     expect(hoSo).toBeNull()
-    expect(Object.keys(loi).sort()).toEqual(
-      ['canNangKg', 'chieuCaoCm', 'gioiTinh', 'mucTieu', 'mucVanDong', 'nganSachNgay', 'tuoi'].sort(),
-    )
+    expect(Object.keys(loi).sort()).toEqual(['canNangKg', 'chieuCaoCm', 'gioiTinh', 'mucTieu', 'mucVanDong', 'tuoi'].sort())
+  })
+
+  it('bỏ trống ngân sách vẫn hợp lệ, và không có trường nganSachNgay', () => {
+    const { hoSo } = kiemTraHoSo({ ...hopLe, nganSachNgay: '' })
+    expect(hoSo).not.toBeNull()
+    expect(hoSo).not.toHaveProperty('nganSachNgay')
+    expect(kiemTraHoSo(sangNhap(hoSo!)).hoSo).toEqual(hoSo)
+  })
+
+  it('có nhập ngân sách thì vẫn kiểm khoảng', () => {
+    expect(kiemTraHoSo({ ...hopLe, nganSachNgay: '5.000' }).loi.nganSachNgay).toBeDefined()
   })
 
   it('chặn số ngoài khoảng (gõ nhầm 600 kg)', () => {

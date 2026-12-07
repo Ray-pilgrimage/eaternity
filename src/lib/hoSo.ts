@@ -1,22 +1,9 @@
 // Hồ sơ người dùng: kiểu dữ liệu, kiểm tra hợp lệ, lưu tạm trên trình duyệt.
-// Tên giá trị (giam_can, it, chay...) dùng chung với bảng `profiles` của B
-// và công thức `nutrition.ts` của C, nên đổi tên thì báo cả hai.
 
-export type GioiTinh = 'nam' | 'nu'
-export type MucVanDong = 'it' | 'nhe' | 'vua' | 'nhieu' | 'rat_nhieu'
-export type MucTieu = 'giam_can' | 'giu_can' | 'tang_can' | 'tang_co'
-export type CheDoAn = 'binh_thuong' | 'chay'
+import type { CheDoAn, GioiTinh, HoSo, MucTieu, MucVanDong } from '../types'
 
-export type HoSo = {
-  gioiTinh: GioiTinh
-  tuoi: number
-  chieuCaoCm: number
-  canNangKg: number
-  mucVanDong: MucVanDong
-  mucTieu: MucTieu
-  cheDoAn: CheDoAn
-  nganSachNgay: number // VND
-}
+// Kiểu nằm trong src/types.ts; xuất lại ở đây để code cũ import từ file này vẫn chạy.
+export type { CheDoAn, GioiTinh, HoSo, MucTieu, MucVanDong }
 
 // Dữ liệu đang gõ trong form: số để dạng chữ cho tới khi bấm Lưu.
 export type HoSoNhap = {
@@ -95,7 +82,9 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
   if (lNang) loi.canNangKg = lNang
   if (!nhap.mucVanDong) loi.mucVanDong = 'Chọn mức vận động'
   if (!nhap.mucTieu) loi.mucTieu = 'Chọn mục tiêu'
-  const lTien = kiemTraKhoang(nganSachNgay, gioiHan.nganSachNgay, 'ngân sách', ' đ', true)
+  // Ngân sách không bắt buộc: bản v2 bỏ ngân sách, bản v1 vẫn nhập được.
+  const coNganSach = nhap.nganSachNgay.trim() !== ''
+  const lTien = coNganSach && kiemTraKhoang(nganSachNgay, gioiHan.nganSachNgay, 'ngân sách', ' đ', true)
   if (lTien) loi.nganSachNgay = lTien
 
   if (Object.keys(loi).length > 0) return { hoSo: null, loi }
@@ -108,7 +97,7 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
       mucVanDong: nhap.mucVanDong as MucVanDong,
       mucTieu: nhap.mucTieu as MucTieu,
       cheDoAn: nhap.cheDoAn,
-      nganSachNgay,
+      ...(coNganSach && { nganSachNgay }),
     },
     loi,
   }
@@ -120,17 +109,17 @@ export function sangNhap(hoSo: HoSo): HoSoNhap {
     tuoi: String(hoSo.tuoi),
     chieuCaoCm: String(hoSo.chieuCaoCm),
     canNangKg: String(hoSo.canNangKg).replace('.', ','),
-    nganSachNgay: hoSo.nganSachNgay.toLocaleString('vi-VN'),
+    nganSachNgay: hoSo.nganSachNgay?.toLocaleString('vi-VN') ?? '',
   }
 }
 
-// Lưu tạm trên trình duyệt. Khi B xong bảng `profiles`, thay 2 hàm này
-// bằng đọc/ghi Supabase; giao diện không phải sửa.
-const KHOA = 'eaternity.hoSo'
+// Lưu tạm trên trình duyệt. Lớp dữ liệu (src/data/khoTam.ts) dùng chung khóa và hàm đọc này.
+// Khi B xong bảng `profiles`, màn hình chuyển sang dùng `kho` trong src/data.
+export const KHOA_HO_SO = 'eaternity.hoSo'
 
-export function docHoSoDaLuu(): HoSo | null {
+/** Đọc hồ sơ đã lưu (chuỗi JSON); dữ liệu hỏng hoặc không hợp lệ trả về null. */
+export function docHoSoTuChuoi(raw: string | null): HoSo | null {
   try {
-    const raw = localStorage.getItem(KHOA)
     if (!raw) return null
     const { hoSo } = kiemTraHoSo(sangNhap(JSON.parse(raw) as HoSo))
     return hoSo
@@ -139,6 +128,10 @@ export function docHoSoDaLuu(): HoSo | null {
   }
 }
 
+export function docHoSoDaLuu(): HoSo | null {
+  return docHoSoTuChuoi(localStorage.getItem(KHOA_HO_SO))
+}
+
 export function luuHoSo(hoSo: HoSo): void {
-  localStorage.setItem(KHOA, JSON.stringify(hoSo))
+  localStorage.setItem(KHOA_HO_SO, JSON.stringify(hoSo))
 }

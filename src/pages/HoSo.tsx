@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { EstimateNote } from '../components/EstimateNote'
+import { TheMucTieu } from '../components/TheMucTieu'
 import {
   docHoSoDaLuu,
   hoSoTrong,
@@ -14,6 +15,7 @@ import {
   type MucVanDong,
 } from '../lib/hoSo'
 import { vi } from '../i18n/vi'
+import { tinhMucTieu } from '../lib/nutrition'
 
 const t = vi.pages.hoSo
 const f = t.form
@@ -31,6 +33,9 @@ export function HoSo() {
     setLoi((cu) => ({ ...cu, [k]: undefined }))
     setTrangThai('')
   }
+
+  // Mục tiêu cập nhật ngay khi gõ, chỉ khi cả form hợp lệ.
+  const xemTruoc = kiemTraHoSo(nhap).hoSo
 
   function luu(e: React.FormEvent) {
     e.preventDefault()
@@ -146,10 +151,7 @@ export function HoSo() {
         </form>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-10">
-          <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-5">
-            <h2 className="text-sm font-semibold">{f.mucTieuNgay}</h2>
-            <p className="mt-1 text-sm text-muted">{f.choCongThuc}</p>
-          </section>
+          <TheMucTieu kq={xemTruoc ? tinhMucTieu(xemTruoc) : null} />
           <p className="rounded-xl bg-brand-soft p-3 text-sm">{t.outOfScope}</p>
           <p className="text-xs text-muted">{f.luuTam}</p>
           <EstimateNote />
