@@ -1,5 +1,7 @@
 # Hướng dẫn cho B – Database, logic, AI
 
+> **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+
 Đọc [00-chung.md](00-chung.md) trước. B giữ các "chìa khóa" của dự án, nên đọc kỹ phần 3 về API key.
 
 ## Bắt đầu từ đâu (cập nhật 7/12)

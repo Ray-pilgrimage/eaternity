@@ -1,4 +1,7 @@
 # Kế hoạch EATERNITY
+
+> **Cập nhật 7/12:** nhóm đã chốt v2 (Kho thông minh, không ngân sách). Lịch từ 8/12 và phần thay đổi của từng người: [huong-dan/v2-cap-nhat.md](huong-dan/v2-cap-nhat.md).
+
 Hoàn thiện 15/12, nộp 18/12. Giao diện **ưu tiên máy tính** (chiếu khi pitch, người dùng thử trên laptop), vẫn dùng được trên điện thoại; giao diện tiếng Việt.
 Công nghệ và cách làm: xem `docs/tech-stack.md`. Hướng dẫn từng người: `docs/huong-dan/`.
 

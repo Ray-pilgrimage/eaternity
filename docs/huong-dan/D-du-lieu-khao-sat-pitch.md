@@ -1,5 +1,7 @@
 # Hướng dẫn cho D – Dữ liệu món, khảo sát, người dùng thử, pitch
 
+> **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+
 D **không cần GitHub, không cần cài phần mềm, không cần biết code.** Mọi việc làm trên Google Sheets, Google Forms, Google Drive và trình duyệt điện thoại.
 
 ## Lịch của D
