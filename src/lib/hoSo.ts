@@ -82,7 +82,9 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
   if (lNang) loi.canNangKg = lNang
   if (!nhap.mucVanDong) loi.mucVanDong = 'Chọn mức vận động'
   if (!nhap.mucTieu) loi.mucTieu = 'Chọn mục tiêu'
-  const lTien = kiemTraKhoang(nganSachNgay, gioiHan.nganSachNgay, 'ngân sách', ' đ', true)
+  // Ngân sách không bắt buộc: bản v2 bỏ ngân sách, bản v1 vẫn nhập được.
+  const coNganSach = nhap.nganSachNgay.trim() !== ''
+  const lTien = coNganSach && kiemTraKhoang(nganSachNgay, gioiHan.nganSachNgay, 'ngân sách', ' đ', true)
   if (lTien) loi.nganSachNgay = lTien
 
   if (Object.keys(loi).length > 0) return { hoSo: null, loi }
@@ -95,7 +97,7 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
       mucVanDong: nhap.mucVanDong as MucVanDong,
       mucTieu: nhap.mucTieu as MucTieu,
       cheDoAn: nhap.cheDoAn,
-      nganSachNgay,
+      ...(coNganSach && { nganSachNgay }),
     },
     loi,
   }
