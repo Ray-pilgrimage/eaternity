@@ -1,0 +1,12 @@
+// Giao diện gọi AI: màn hình chỉ gọi qua đây, không gọi thẳng Supabase hay Gemini.
+// Bản hiện tại (aiGia.ts) trả kết quả giả để dựng giao diện. Khi B xong hàm `scan-food`
+// (việc 7 của B), thêm aiSupabase.ts làm đúng giao diện `AI` này rồi đổi một dòng trong index.ts.
+
+import type { KetQuaAI, MonAIDoan } from '../types'
+
+export type AI = {
+  /** true khi đang dùng bản giả: màn hình hiện nhãn "AI giả lập" để không ai tưởng là thật. */
+  laGia: boolean
+  /** Gửi ảnh (đã thu nhỏ), nhận tối đa 3 món đoán, xếp theo độ tự tin giảm dần. */
+  nhanDienMon(anh: Blob): Promise<KetQuaAI<MonAIDoan[]>>
+}

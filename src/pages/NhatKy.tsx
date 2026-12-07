@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
 import { EstimateNote } from '../components/EstimateNote'
 import { Modal } from '../components/Modal'
@@ -135,7 +136,12 @@ export function NhatKy() {
               <ChiSo nhan="Fat" giaTri={tong.fatG} mau="bg-[#FBE5DF]" />
             </dl>
           </section>
-          <p className="text-xs text-muted">{t.sapCoAnh}</p>
+          <Link
+            to="/chup-anh"
+            className="rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-brand-strong"
+          >
+            {t.chupAnh}
+          </Link>
           <p className="text-xs text-muted">{t.duLieuMau}</p>
           <p className="text-xs text-muted">{t.luuTam}</p>
           <EstimateNote />

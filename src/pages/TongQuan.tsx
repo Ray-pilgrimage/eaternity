@@ -64,9 +64,12 @@ export function TongQuan() {
               <p className="mt-1 text-sm text-muted">{t.diaMoTa}</p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
-                  to="/nhat-ky"
+                  to="/chup-anh"
                   className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong"
                 >
+                  {t.chupMon}
+                </Link>
+                <Link to="/nhat-ky" className="text-sm font-medium text-brand underline">
                   {t.ghiTay}
                 </Link>
               </div>
