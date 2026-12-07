@@ -18,7 +18,7 @@ export function Modal(props: { open: boolean; onClose: () => void; title: string
       onClose={props.onClose}
       onClick={(e) => e.target === ref.current && props.onClose()}
       aria-labelledby="modal-title"
-      className="m-auto w-[min(92vw,28rem)] rounded-2xl bg-white p-0 text-ink shadow-xl backdrop:bg-ink/40"
+      className="m-auto w-[min(92vw,28rem)] rounded-2xl bg-raised p-0 text-ink shadow-pop backdrop:bg-ink/40"
     >
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center justify-between">

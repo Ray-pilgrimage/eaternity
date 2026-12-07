@@ -57,7 +57,7 @@ export function HoSo() {
       </div>
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
-        <form onSubmit={luu} noValidate className="flex flex-col gap-5 rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+        <form onSubmit={luu} noValidate className="flex flex-col gap-5 rounded-2xl bg-paper-2 p-4 lg:p-6">
           <Truong nhan={f.gioiTinh} loi={loi.gioiTinh}>
             <NhomNut<GioiTinh>
               ten="gioiTinh"
@@ -92,7 +92,7 @@ export function HoSo() {
                 <label
                   key={k}
                   className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 ${
-                    nhap.mucVanDong === k ? 'border-brand bg-brand-soft' : 'border-line'
+                    nhap.mucVanDong === k ? 'border-brand bg-brand-soft' : 'border-line bg-raised'
                   }`}
                 >
                   <input
@@ -141,18 +141,18 @@ export function HoSo() {
 
           <button
             type="submit"
-            className="rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="rounded-xl bg-brand px-4 py-3 font-semibold text-brand-ink hover:bg-brand-strong"
           >
             {f.luu}
           </button>
-          <p role="status" className={`-mt-2 text-sm ${trangThai === 'conLoi' ? 'text-red-700' : 'text-brand'}`}>
+          <p role="status" className={`-mt-2 text-sm ${trangThai === 'conLoi' ? 'text-error' : 'text-brand'}`}>
             {trangThai === 'daLuu' ? f.daLuu : trangThai === 'conLoi' ? f.conLoi : ''}
           </p>
         </form>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-10">
           <TheMucTieu kq={xemTruoc ? tinhMucTieu(xemTruoc) : null} />
-          <p className="rounded-xl bg-brand-soft p-3 text-sm">{t.outOfScope}</p>
+          <p className="rounded-xl bg-warn-soft p-3 text-sm">{t.outOfScope}</p>
           <p className="text-xs text-muted">{f.luuTam}</p>
           <EstimateNote />
         </aside>
@@ -166,7 +166,7 @@ function Truong({ nhan, loi, children }: { nhan: string; loi?: string; children:
     <fieldset>
       <legend className="mb-2 text-sm font-semibold">{nhan}</legend>
       {children}
-      {loi && <p className="mt-1 text-xs text-red-700">{loi}</p>}
+      {loi && <p className="mt-1 text-xs text-error">{loi}</p>}
     </fieldset>
   )
 }
@@ -182,8 +182,8 @@ function NhomNut<T extends string>(props: {
       {props.luaChon.map(([k, nhan]) => (
         <label
           key={k}
-          className={`cursor-pointer rounded-xl border px-3 py-2.5 text-center text-sm font-medium has-focus-visible:outline-2 has-focus-visible:outline-brand ${
-            props.giaTri === k ? 'border-brand bg-brand text-white' : 'border-line'
+          className={`cursor-pointer rounded-xl border px-3 py-2.5 text-center text-sm font-semibold has-focus-visible:outline-2 has-focus-visible:outline-focus ${
+            props.giaTri === k ? 'border-brand bg-brand text-brand-ink' : 'border-line bg-raised'
           }`}
         >
           <input
@@ -223,12 +223,12 @@ function O(props: {
         onChange={(e) => props.onChange(e.target.value)}
         aria-invalid={Boolean(props.loi)}
         aria-describedby={props.loi ? `${props.id}-loi` : undefined}
-        className={`w-full rounded-xl border bg-cream px-3 py-2.5 text-base outline-none focus:border-brand ${
-          props.loi ? 'border-red-600' : 'border-line'
+        className={`w-full rounded-xl border bg-raised px-3 py-2.5 text-base focus-visible:-outline-offset-2 ${
+          props.loi ? 'border-error' : 'border-field-edge'
         }`}
       />
       {props.loi && (
-        <p id={`${props.id}-loi`} className="mt-1 text-xs text-red-700">
+        <p id={`${props.id}-loi`} className="mt-1 text-xs text-error">
           {props.loi}
         </p>
       )}

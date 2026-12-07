@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { EstimateNote } from '../components/EstimateNote'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
+import { ChevronDownIcon } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { homNay, kho } from '../data'
 import { vi } from '../i18n/vi'
@@ -97,12 +98,12 @@ export function GoiYMon() {
           onClick={() => setMoHop('nganSach')}
           nhan={t.nganSach}
           giaTri={tien(chon.nganSach)}
-          mau="bg-[#FFF0C9]"
+          mau="bg-brand-soft"
           icon={
             <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
-              <rect x="3" y="6" width="18" height="14" rx="3" fill="#E0A23A" />
-              <path d="M5 6l9-3 2 3" fill="#F6C945" />
-              <circle cx="16.5" cy="13" r="1.6" fill="#fff" />
+              <rect x="3" y="6" width="18" height="14" rx="3" className="fill-carb" />
+              <path d="M5 6l9-3 2 3" className="fill-carb-soft" />
+              <circle cx="16.5" cy="13" r="1.6" className="fill-raised" />
             </svg>
           }
         />
@@ -112,8 +113,8 @@ export function GoiYMon() {
         {(Object.entries(t.cachAnLuaChon) as [CachAn, string][]).map(([k, nhan]) => (
           <label
             key={k}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium has-focus-visible:outline-2 has-focus-visible:outline-brand ${
-              chon.cachAn === k ? 'border-brand bg-brand text-white' : 'border-line bg-white'
+            className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold has-focus-visible:outline-2 has-focus-visible:outline-focus ${
+              chon.cachAn === k ? 'border-brand bg-brand text-brand-ink' : 'border-line bg-raised hover:bg-cream'
             }`}
           >
             <input
@@ -128,14 +129,14 @@ export function GoiYMon() {
         ))}
       </div>
 
-      <section className="rounded-2xl bg-white p-4 shadow-sm lg:max-w-3xl lg:p-6">
-        <h2 className="text-sm font-semibold">{t.ketQua}</h2>
+      <section className="pt-2 lg:max-w-3xl">
+        <h2 className="text-lg font-bold">{t.ketQua}</h2>
         <p className="mt-1 text-sm">
-          {t.dangTim} <b>{bua.ten.toLowerCase()}</b> · tối đa <b>{tien(chon.nganSach)}</b> ·{' '}
+          {t.dangTim} <b>{bua.ten.toLowerCase()}</b>, tối đa <b>{tien(chon.nganSach)}</b>,{' '}
           <b>{t.cachAnLuaChon[chon.cachAn].toLowerCase()}</b>
         </p>
         {loiTai && (
-          <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
+          <p role="alert" className="mt-3 rounded-xl bg-error-soft px-3 py-2 text-sm text-error">
             {t.loi}
           </p>
         )}
@@ -196,7 +197,7 @@ export function GoiYMon() {
               onClick={() => chonNganSach(n)}
               aria-pressed={chon.nganSach === n}
               className={`rounded-full border px-4 py-2 text-sm font-semibold ${
-                chon.nganSach === n ? 'border-brand bg-brand text-white' : 'border-line hover:bg-cream'
+                chon.nganSach === n ? 'border-brand bg-brand text-brand-ink' : 'border-line hover:bg-cream'
               }`}
             >
               {tien(n)}
@@ -219,16 +220,16 @@ export function GoiYMon() {
               }}
               aria-invalid={Boolean(loi)}
               aria-describedby={loi ? 'soKhac-loi' : undefined}
-              className={`min-w-0 flex-1 rounded-xl border bg-cream px-3 py-2.5 outline-none focus:border-brand ${
-                loi ? 'border-red-600' : 'border-line'
+              className={`min-w-0 flex-1 rounded-xl border bg-raised px-3 py-2.5 focus-visible:-outline-offset-2 ${
+                loi ? 'border-error' : 'border-field-edge'
               }`}
             />
-            <button type="submit" className="rounded-xl bg-brand px-4 font-semibold text-white hover:bg-brand-strong">
+            <button type="submit" className="rounded-xl bg-brand px-4 font-semibold text-brand-ink hover:bg-brand-strong">
               {t.xong}
             </button>
           </div>
           {loi && (
-            <p id="soKhac-loi" className="text-xs text-red-700">
+            <p id="soKhac-loi" className="text-xs text-error">
               {loi}
             </p>
           )}
@@ -240,19 +241,20 @@ export function GoiYMon() {
 
 function TheMon({ mon, lyDo }: MonGoiY) {
   return (
-    <li className="flex flex-col gap-2 rounded-xl border border-line p-3">
+    <li className="flex flex-col gap-2 rounded-2xl bg-paper-2 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-bold">{mon.ten}</p>
-          <p className="text-xs text-muted">
-            {mon.khauPhan} · {t.cachAnLuaChon[mon.khuVuc]}
-            {mon.laUocTinh && ` · ${vi.pages.nhatKy.monUocTinh}`}
+          <p className="flex flex-wrap gap-x-3 text-xs text-muted">
+            <span>{mon.khauPhan}</span>
+            <span>{t.cachAnLuaChon[mon.khuVuc]}</span>
+            {mon.laUocTinh && <span>{vi.pages.nhatKy.monUocTinh}</span>}
           </p>
         </div>
         <span className="shrink-0 font-bold text-brand">{tien(mon.giaVnd)}</span>
       </div>
       <p className="text-sm">
-        ≈ {mon.kcal.toLocaleString('vi-VN')} kcal · {mon.proteinG} g protein
+        ≈ {mon.kcal.toLocaleString('vi-VN')} kcal, {mon.proteinG} g protein
       </p>
       <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted">
         {lyDo.map((l) => (
@@ -269,14 +271,14 @@ function NutLon(props: { onClick: () => void; nhan: string; giaTri: string; icon
       type="button"
       onClick={props.onClick}
       aria-haspopup="dialog"
-      className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 text-left shadow-sm transition hover:border-brand hover:shadow-md"
+      className="flex items-center gap-3 rounded-2xl border border-line bg-raised p-4 text-left transition-colors hover:border-brand hover:bg-cream"
     >
       <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${props.mau}`}>{props.icon}</span>
       <span className="flex flex-1 flex-col">
         <span className="text-xs text-muted">{props.nhan}</span>
         <span className="text-lg font-bold">{props.giaTri}</span>
       </span>
-      <span className="text-xs font-medium text-brand">{vi.pages.goiYMon.bamDeDoi} ▾</span>
+      <span className="flex items-center gap-1 text-xs font-semibold text-brand">{vi.pages.goiYMon.bamDeDoi}<ChevronDownIcon className="size-4" /></span>
     </button>
   )
 }

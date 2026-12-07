@@ -115,7 +115,7 @@ export function Decor() {
         <circle cx="283.2" cy="207.8" r="5.0" fill="#F7B7C5" />
         <circle cx="290.0" cy="210.0" r="3.4" fill="#F6C945" />
       </svg>
-      <svg width="300" height="220" viewBox="0 0 300 220" className="absolute bottom-0 left-64 opacity-80">
+      <svg width="300" height="220" viewBox="0 0 300 220" className="absolute bottom-0 left-64 hidden opacity-80 min-[1920px]:block">
         <path d="M0 220Q61 179 170 90" stroke="#5E9E58" strokeWidth={2} fill="none" strokeLinecap="round" />
         <path
           transform="translate(21.7 205.0) rotate(-85)"

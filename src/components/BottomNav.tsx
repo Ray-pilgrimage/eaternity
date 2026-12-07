@@ -6,24 +6,24 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Điều hướng chính"
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-raised lg:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-4">
-        {navItems.map(({ to, label, Icon, activeBg }) => (
+        {navItems.map(({ to, label, Icon }) => (
           <li key={to}>
             <NavLink
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex min-h-16 flex-col items-center justify-center gap-1 text-xs ${
-                  isActive ? 'font-bold text-ink' : 'font-medium text-muted'
+                `flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold ${
+                  isActive ? 'text-brand' : 'text-muted'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <span
-                    className={`flex h-7 w-10 items-center justify-center rounded-full ${isActive ? activeBg : ''}`}
+                    className={`flex h-7 w-10 items-center justify-center rounded-full ${isActive ? 'bg-brand-soft' : ''}`}
                   >
                     <Icon className="size-5" />
                   </span>

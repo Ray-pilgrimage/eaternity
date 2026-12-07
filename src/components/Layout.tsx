@@ -13,9 +13,9 @@ export function Layout() {
       <Decor />
       <Sidebar />
       <div className="min-w-0 flex-1 pb-20 lg:pb-0">
-        <header className="sticky top-0 z-10 border-b border-line bg-cream/95 backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-10 border-b border-line bg-paper lg:static lg:hidden">
           <div className="mx-auto flex h-14 max-w-md items-center gap-2 px-4">
-            <LeafIcon className="size-6" />
+            <LeafIcon className="size-6 text-brand" />
             <span className="text-lg font-bold text-brand">{vi.appName}</span>
           </div>
         </header>
