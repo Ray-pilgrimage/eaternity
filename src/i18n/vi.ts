@@ -80,8 +80,20 @@ export const vi = {
       cachAn: 'Cách ăn',
       cachAnLuaChon: { tat_ca: 'Tất cả', an_ngoai: 'Ăn ngoài', tu_nau: 'Tự nấu' },
       ketQua: 'Món gợi ý',
-      choMealPicker: 'Danh sách 3–5 món sẽ hiện ở đây khi ghép phần chọn món (mealPicker.ts) và bảng món.',
       dangTim: 'Đang tìm món cho',
+      dangTai: 'Đang tìm món…',
+      loi: 'Không đọc được dữ liệu. Thử tải lại trang.',
+      khongCoMon: 'Không có món nào hợp với lựa chọn này. Thử tăng ngân sách hoặc chọn "Tất cả".',
+      chuaCoHoSo: 'Chưa có hồ sơ nên đang ưu tiên món nhiều protein.',
+      taoHoSo: 'Nhập hồ sơ để gợi ý theo phần còn thiếu hôm nay',
+      lyDo: {
+        protein: (g: number, thieu: number) => `Bổ sung ${g} g protein, hôm nay bạn còn thiếu ${thieu} g`,
+        vuaKcal: 'Lượng kcal vừa với bữa này',
+        vuotKcal: 'Ăn món này sẽ vượt mục tiêu kcal hôm nay',
+        nhieuProtein: 'Nhiều protein',
+        nganSach: (gia: number, max: number) =>
+          `${gia.toLocaleString('vi-VN')} đ, trong ngân sách ${max.toLocaleString('vi-VN')} đ`,
+      },
       giaThamKhao: 'Giá tham khảo tại TP.HCM.',
     },
     hoSo: {

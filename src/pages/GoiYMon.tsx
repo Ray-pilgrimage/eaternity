@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { EstimateNote } from '../components/EstimateNote'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
 import { Modal } from '../components/Modal'
+import { homNay, kho } from '../data'
 import { vi } from '../i18n/vi'
 import { docSoTien } from '../lib/hoSo'
 import {
@@ -13,11 +15,35 @@ import {
   type CachAn,
   type LuaChonGoiY,
 } from '../lib/goiYMon'
+import { chonMon, type DauVaoGoiY, type MonGoiY } from '../lib/mealPicker'
+import { tongDinhDuong } from '../lib/nhatKy'
+import { conLai, tinhMucTieu } from '../lib/nutrition'
 
 const t = vi.pages.goiYMon
 const tien = (n: number) => n.toLocaleString('vi-VN') + ' đ'
 
 export function GoiYMon() {
+  // Món, chế độ ăn và phần còn thiếu hôm nay: đọc một lần khi mở màn hình.
+  const [dl, setDl] = useState<Omit<DauVaoGoiY, 'luaChon'> | null>(null)
+  const [loiTai, setLoiTai] = useState(false)
+
+  useEffect(() => {
+    let huy = false
+    Promise.all([kho.danhSachMon(), kho.docHoSo(), kho.nhatKyTheoNgay(homNay())])
+      .then(([mon, hoSo, nhatKy]) => {
+        if (huy) return
+        setDl({
+          mon,
+          cheDoAn: hoSo?.cheDoAn ?? 'binh_thuong',
+          conLai: hoSo && conLai(tinhMucTieu(hoSo).mucTieu, tongDinhDuong(nhatKy)),
+        })
+      })
+      .catch(() => !huy && setLoiTai(true))
+    return () => {
+      huy = true
+    }
+  }, [])
+
   const [chon, setChon] = useState<LuaChonGoiY>(() => {
     const bua = buaTheoGio(new Date().getHours())
     return { bua, nganSach: nganSachMacDinh[bua], cachAn: 'tat_ca' }
@@ -50,6 +76,7 @@ export function GoiYMon() {
   }
 
   const bua = t.buaLuaChon[chon.bua]
+  const goiY = dl && chonMon({ ...dl, luaChon: chon })
 
   return (
     <>
@@ -107,10 +134,35 @@ export function GoiYMon() {
           {t.dangTim} <b>{bua.ten.toLowerCase()}</b> · tối đa <b>{tien(chon.nganSach)}</b> ·{' '}
           <b>{t.cachAnLuaChon[chon.cachAn].toLowerCase()}</b>
         </p>
-        <p className="mt-2 text-sm text-muted">{t.choMealPicker}</p>
+        {loiTai && (
+          <p role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
+            {t.loi}
+          </p>
+        )}
+        {!dl && !loiTai && <p className="mt-3 text-sm text-muted">{t.dangTai}</p>}
+        {dl && !dl.conLai && (
+          <p className="mt-3 rounded-xl bg-brand-soft p-3 text-sm">
+            {t.chuaCoHoSo}{' '}
+            <Link to="/ho-so" className="font-semibold text-brand underline">
+              {t.taoHoSo}
+            </Link>
+          </p>
+        )}
+        {goiY &&
+          (goiY.length === 0 ? (
+            <p className="mt-3 text-sm">{t.khongCoMon}</p>
+          ) : (
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2" aria-live="polite">
+              {goiY.map((g) => (
+                <TheMon key={g.mon.id} {...g} />
+              ))}
+            </ol>
+          ))}
       </section>
 
-      <p className="text-xs text-muted">{t.giaThamKhao}</p>
+      <p className="text-xs text-muted">
+        {t.giaThamKhao} {vi.pages.nhatKy.duLieuMau}
+      </p>
       <EstimateNote />
 
       <Modal open={moHop === 'bua'} onClose={dong} title={t.chonBua}>
@@ -183,6 +235,31 @@ export function GoiYMon() {
         </form>
       </Modal>
     </>
+  )
+}
+
+function TheMon({ mon, lyDo }: MonGoiY) {
+  return (
+    <li className="flex flex-col gap-2 rounded-xl border border-line p-3">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="font-bold">{mon.ten}</p>
+          <p className="text-xs text-muted">
+            {mon.khauPhan} · {t.cachAnLuaChon[mon.khuVuc]}
+            {mon.laUocTinh && ` · ${vi.pages.nhatKy.monUocTinh}`}
+          </p>
+        </div>
+        <span className="shrink-0 font-bold text-brand">{tien(mon.giaVnd)}</span>
+      </div>
+      <p className="text-sm">
+        ≈ {mon.kcal.toLocaleString('vi-VN')} kcal · {mon.proteinG} g protein
+      </p>
+      <ul className="list-disc space-y-0.5 pl-5 text-xs text-muted">
+        {lyDo.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+    </li>
   )
 }
 
