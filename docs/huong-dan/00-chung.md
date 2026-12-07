@@ -19,6 +19,8 @@ A đã làm trước các màn hình chạy bằng **dữ liệu tạm trên tr�
 
 **Cách duyệt một PR trên GitHub:** mở link PR → tab **Files changed** → đọc → bấm **Review changes** → chọn **Approve** (đồng ý) hoặc **Request changes** (cần sửa, ghi lý do) → **Submit review**. Có câu hỏi thì bấm dấu **+** cạnh dòng code để bình luận ngay dòng đó.
 
+**Hỏi AI "giờ làm gì":** trợ lý AI không tự biết nhóm đang ở đâu. Đính kèm file này cùng file của vai trò mình (B: Claude Code tự đọc được repo, chỉ cần nói "đọc `docs/huong-dan/00-chung.md` và `B-database-ai.md`"; C: xem mục "Cách hỏi trợ lý AI" trong file của C), rồi nói mình là ai và đang ở việc nào.
+
 **Chưa làm, chờ nhóm chốt v1 hay v2 (9/12):** Gợi ý món, ngân sách, Kho / Lên món / Đi chợ.
 
 ## 1. Tạo tài khoản gì, để làm gì

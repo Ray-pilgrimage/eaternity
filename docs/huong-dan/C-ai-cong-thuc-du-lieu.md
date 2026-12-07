@@ -18,6 +18,36 @@ C cũng là người đưa dữ liệu món của D vào repo (Việc 6).
 
 C **không dùng Gemini API key của B**. Thử prompt trong giao diện web của AI Studio thì không cần key. Nếu sau này cần chạy hàm trên máy, nhờ B, không xin key qua tin nhắn.
 
+### Lấy code về máy (chỉ làm lần đầu, sau khi A mời vào repo)
+
+1. Mở email, bấm **Accept invitation** của repo `npunnie/eaternity`.
+2. Mở VS Code → **Terminal** → **New Terminal**, gõ từng lệnh:
+   ```bash
+   git clone https://github.com/npunnie/eaternity
+   ```
+   ```bash
+   cd eaternity
+   ```
+   ```bash
+   npm install
+   ```
+   ```bash
+   npm test
+   ```
+   Thấy dòng `Tests … passed` là máy đã chạy được code của nhóm.
+3. Trong VS Code: **File** → **Open Folder** → chọn thư mục `eaternity`. Từ giờ trợ lý AI trong VS Code đọc được mọi file của repo.
+
+### Cách hỏi trợ lý AI (Copilot / Gemini Code Assist)
+
+Trợ lý trong VS Code **không tự mở link GitHub** và không biết nhóm đang làm gì. Phải đưa file hướng dẫn cho nó:
+
+1. Mở khung chat của trợ lý trong VS Code.
+2. Đính kèm 2 file: `docs/huong-dan/00-chung.md` và file này (`docs/huong-dan/C-ai-cong-thuc-du-lieu.md`). Copilot: gõ `#` rồi chọn file. Gemini Code Assist: gõ `@` rồi chọn file.
+3. Dán câu mở đầu:
+   > Tôi là C trong nhóm EATERNITY. Đọc 2 file hướng dẫn tôi đính kèm. Tôi đang làm Việc ___. Hướng dẫn tôi từng bước một, mỗi lần một lệnh, chờ tôi báo kết quả rồi mới sang bước tiếp. Không sửa file ngoài phạm vi việc này.
+
+Gói miễn phí giới hạn số câu chat mỗi tháng: hỏi gộp, dán nguyên thông báo lỗi thay vì hỏi nhiều lần. Hết lượt thì dán file hướng dẫn vào Gemini hoặc ChatGPT bản web, cách hỏi giống hệt.
+
 ## Việc 2 (7–8/12): Công thức dinh dưỡng
 
 **Để làm gì:** tính mục tiêu kcal, protein, carb, fat, nước cho từng người. Mọi màn hình số liệu đều dựa vào file này, nên phải đúng.
