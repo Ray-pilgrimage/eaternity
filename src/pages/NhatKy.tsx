@@ -90,9 +90,9 @@ export function NhatKy() {
                   {buaGiaoDien[b].icon}
                 </span>
                 <div className="flex-1">
-                  <h2 className="font-bold">{tenBua[b].ten}</h2>
+                  <h2 className="text-lg font-bold">{tenBua[b].ten}</h2>
                   {theoBua && (
-                    <p className="text-xs text-muted">
+                    <p className="mt-1 text-xs text-muted">
                       {theoBua[b].length > 0
                         ? `${t.soMon(theoBua[b].length)}, ${tongDinhDuong(theoBua[b]).kcal} kcal`
                         : t.chuaGhi}

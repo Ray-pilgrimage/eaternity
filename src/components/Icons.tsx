@@ -47,6 +47,14 @@ export function SparkIcon({ className }: IconProps) {
   )
 }
 
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <svg {...base} aria-hidden="true" className={className}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
 export function UserIcon({ className }: IconProps) {
   return (
     <svg {...base} aria-hidden="true" className={className}>

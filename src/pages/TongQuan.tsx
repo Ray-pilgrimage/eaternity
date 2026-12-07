@@ -133,7 +133,7 @@ function VongKcal({ daAn, mucTieu }: { daAn: number; mucTieu: number }) {
   return (
     <div className="relative size-40">
       <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r={r} fill="none" className="stroke-paper-3" strokeWidth="10" />
+        <circle cx="60" cy="60" r={r} fill="none" className="stroke-accent-2-soft" strokeWidth="10" />
         <circle
           cx="60"
           cy="60"
@@ -165,7 +165,7 @@ function Thanh(props: { nhan: string; da: number; muc: number; mau: string }) {
         </span>
       </div>
       <div
-        className="mt-1.5 h-2 rounded-full bg-paper-3"
+        className="mt-1.5 h-2 rounded-full bg-accent-2-soft"
         role="progressbar"
         aria-label={props.nhan}
         aria-valuemin={0}
@@ -198,7 +198,7 @@ function TheNuoc(props: { nuoc: NuocUong[]; mucTieuMl: number | null; onThem: ()
         {muc ? t.nuocMucTieu(so(da), so(muc)) : `${so(da)} ml`}
       </p>
       {muc && (
-        <div className="mt-1.5 h-2 rounded-full bg-paper-3">
+        <div className="mt-1.5 h-2 rounded-full bg-accent-2-soft">
           <div className="h-full rounded-full bg-water" style={{ width: `${tiLe * 100}%` }} />
         </div>
       )}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { EstimateNote } from '../components/EstimateNote'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
+import { ChevronDownIcon } from '../components/Icons'
 import { Modal } from '../components/Modal'
 import { homNay, kho } from '../data'
 import { vi } from '../i18n/vi'
@@ -128,8 +129,8 @@ export function GoiYMon() {
         ))}
       </div>
 
-      <section className="lg:max-w-3xl">
-        <h2 className="text-sm font-semibold">{t.ketQua}</h2>
+      <section className="pt-2 lg:max-w-3xl">
+        <h2 className="text-lg font-bold">{t.ketQua}</h2>
         <p className="mt-1 text-sm">
           {t.dangTim} <b>{bua.ten.toLowerCase()}</b>, tối đa <b>{tien(chon.nganSach)}</b>,{' '}
           <b>{t.cachAnLuaChon[chon.cachAn].toLowerCase()}</b>
@@ -270,14 +271,14 @@ function NutLon(props: { onClick: () => void; nhan: string; giaTri: string; icon
       type="button"
       onClick={props.onClick}
       aria-haspopup="dialog"
-      className="flex items-center gap-3 rounded-2xl bg-paper-2 p-4 text-left transition-colors hover:bg-paper-3"
+      className="flex items-center gap-3 rounded-2xl border border-line bg-raised p-4 text-left transition-colors hover:border-brand hover:bg-cream"
     >
       <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${props.mau}`}>{props.icon}</span>
       <span className="flex flex-1 flex-col">
         <span className="text-xs text-muted">{props.nhan}</span>
         <span className="text-lg font-bold">{props.giaTri}</span>
       </span>
-      <span className="text-xs font-semibold text-brand">{vi.pages.goiYMon.bamDeDoi}</span>
+      <span className="flex items-center gap-1 text-xs font-semibold text-brand">{vi.pages.goiYMon.bamDeDoi}<ChevronDownIcon className="size-4" /></span>
     </button>
   )
 }

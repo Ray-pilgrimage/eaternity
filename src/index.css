@@ -1,7 +1,8 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: brand · redesign: restyle
  * paper: oklch(98.5% 0.012 125) · accent: oklch(42.2% 0.084 156) · display: Be Vietnam Pro · body: Be Vietnam Pro
  * nav: kept (menu trái trên máy tính, thanh dưới trên điện thoại) · signature: vòng kcal màu lá non ở Tổng quan · states: loading, empty, error, full
- * axes: light/grotesk-sans/chromatic-green · posture: committed (họ giấy xanh non phủ thẻ và menu; #1E5B3A chỉ cho nút chính và mục đang chọn) · contrast: pass · v2.0.0 */
+ * axes: light/grotesk-sans/chromatic-green · posture: committed (họ giấy xanh non phủ thẻ và menu; #1E5B3A chỉ cho nút chính và mục đang chọn) · contrast: pass
+ * finish-review: subagent · 6 findings · 5 resolved 1 unresolved · gap: cành lá dưới trái nằm sau chú thích nhỏ khi cuộn, chờ chủ app chọn cách dời · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, bố cục giữ nguyên theo v2 nên chỉ khác ở hệ màu và bề mặt; dồn khác biệt vào thẻ xanh non không viền không bóng thay cho thẻ trắng đổ bóng */
 /* Hallmark · waive 80 · Decor.tsx: aria-hidden, pointer-events-none, chỉ hiện từ 1024px, nằm sau nội dung · chủ app yêu cầu giữ cành lá xanh trang trí góc màn hình */
 /* Hallmark · waive 39b · GoiYMon.tsx NutLon: hai ô chọn bữa và ngân sách cao 80px, có icon và giá trị · là ô chọn chính của màn hình, giữ theo bố cục v2 */

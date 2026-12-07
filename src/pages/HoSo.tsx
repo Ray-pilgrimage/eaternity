@@ -152,7 +152,7 @@ export function HoSo() {
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-10">
           <TheMucTieu kq={xemTruoc ? tinhMucTieu(xemTruoc) : null} />
-          <p className="rounded-xl bg-brand-soft p-3 text-sm">{t.outOfScope}</p>
+          <p className="rounded-xl bg-warn-soft p-3 text-sm">{t.outOfScope}</p>
           <p className="text-xs text-muted">{f.luuTam}</p>
           <EstimateNote />
         </aside>
