@@ -1,5 +1,7 @@
 # Hướng dẫn cho A – Giao diện và deploy
 
+> **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+
 Đọc [00-chung.md](00-chung.md) trước. Mọi việc dưới đây làm trên nhánh riêng và mở PR.
 
 ## Việc 1 (7/12): Tạo khung web
@@ -32,13 +34,13 @@
 
 Thứ tự đề xuất:
 
-| Ngày | Màn hình | Phần trong ảnh v2 |
-|---|---|---|
-| 8/12 | Hồ sơ (form nhập tuổi, chiều cao, cân nặng, mục tiêu, vận động, chế độ ăn, ngân sách) | Không có trong ảnh, làm đơn giản |
-| 9/12 | Tổng quan | "Your daily nutrition", "Today's habits" (chỉ phần nước) |
-| 9/12 | Nhật ký | Thêm món bằng tay, xóa món |
-| 10/12 | Gợi ý món | "What should you eat next?" |
-| 11/12 | Chụp ảnh | "What's on your plate?" |
+| Ngày | Màn hình | Phần trong ảnh v2 | Tình trạng (7/12) |
+|---|---|---|---|
+| 8/12 | Hồ sơ (form nhập tuổi, chiều cao, cân nặng, mục tiêu, vận động, chế độ ăn, ngân sách) | Không có trong ảnh, làm đơn giản | Đã merge; thẻ mục tiêu ở PR [#8](https://github.com/npunnie/eaternity/pull/8) |
+| 9/12 | Tổng quan | "Your daily nutrition", "Today's habits" (chỉ phần nước) | PR [#9](https://github.com/npunnie/eaternity/pull/9) |
+| 9/12 | Nhật ký | Thêm món bằng tay, xóa món | PR [#7](https://github.com/npunnie/eaternity/pull/7) |
+| 10/12 | Gợi ý món | "What should you eat next?" | Chờ chốt v1/v2 (9/12) |
+| 11/12 | Chụp ảnh | "What's on your plate?" | PR [#10](https://github.com/npunnie/eaternity/pull/10), AI giả lập chờ `scan-food` của B |
 
 Cách làm với Claude Code: đưa ảnh v2 và mô tả màn hình, yêu cầu làm **từng phần nhỏ một**, chạy thử sau mỗi phần.
 

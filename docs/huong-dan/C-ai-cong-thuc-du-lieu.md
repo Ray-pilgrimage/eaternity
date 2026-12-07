@@ -1,5 +1,7 @@
 # Hướng dẫn cho C – Prompt AI và công thức dinh dưỡng
 
+> **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+
 Đọc [00-chung.md](00-chung.md) trước. C có ba việc chính:
 1. **Prompt và đánh giá AI:** viết câu lệnh cho Gemini để nhận diện món ăn (Food Scanner) và nguyên liệu (Fridge Scanner), đo độ chính xác.
 2. **Công thức dinh dưỡng:** file `src/lib/nutrition.ts` và test tự động.
@@ -18,15 +20,71 @@ C cũng là người đưa dữ liệu món của D vào repo (Việc 6).
 
 C **không dùng Gemini API key của B**. Thử prompt trong giao diện web của AI Studio thì không cần key. Nếu sau này cần chạy hàm trên máy, nhờ B, không xin key qua tin nhắn.
 
+### Lấy code về máy (chỉ làm lần đầu, sau khi A mời vào repo)
+
+1. Mở email, bấm **Accept invitation** của repo `npunnie/eaternity`.
+2. Mở VS Code → **Terminal** → **New Terminal**, gõ từng lệnh:
+   ```bash
+   git clone https://github.com/npunnie/eaternity
+   ```
+   ```bash
+   cd eaternity
+   ```
+   ```bash
+   npm install
+   ```
+   ```bash
+   npm test
+   ```
+   Thấy dòng `Tests … passed` là máy đã chạy được code của nhóm.
+3. Trong VS Code: **File** → **Open Folder** → chọn thư mục `eaternity`. Từ giờ trợ lý AI trong VS Code đọc được mọi file của repo.
+
+### Cách hỏi trợ lý AI (Copilot / Gemini Code Assist)
+
+Trợ lý trong VS Code **không tự mở link GitHub** và không biết nhóm đang làm gì. Phải đưa file hướng dẫn cho nó:
+
+1. Mở khung chat của trợ lý trong VS Code.
+2. Đính kèm 2 file: `docs/huong-dan/00-chung.md` và file này (`docs/huong-dan/C-ai-cong-thuc-du-lieu.md`). Copilot: gõ `#` rồi chọn file. Gemini Code Assist: gõ `@` rồi chọn file.
+3. Dán câu mở đầu:
+   > Tôi là C trong nhóm EATERNITY. Đọc 2 file hướng dẫn tôi đính kèm. Tôi đang làm Việc ___. Hướng dẫn tôi từng bước một, mỗi lần một lệnh, chờ tôi báo kết quả rồi mới sang bước tiếp. Không sửa file ngoài phạm vi việc này.
+
+Gói miễn phí giới hạn số câu chat mỗi tháng: hỏi gộp, dán nguyên thông báo lỗi thay vì hỏi nhiều lần. Hết lượt thì dán file hướng dẫn vào Gemini hoặc ChatGPT bản web, cách hỏi giống hệt.
+
 ## Việc 2 (7–8/12): Công thức dinh dưỡng
 
 **Để làm gì:** tính mục tiêu kcal, protein, carb, fat, nước cho từng người. Mọi màn hình số liệu đều dựa vào file này, nên phải đúng.
 
-1. Nhánh `feat/cong-thuc`.
-2. Tạo `src/lib/nutrition.ts` theo bảng công thức ở mục 4 trong `docs/tech-stack.md`: BMR, TDEE, mục tiêu kcal, protein, fat, carb, nước, cảnh báo ngưỡng an toàn.
-3. Viết **test tự động** với ví dụ tính tay. Ví dụ: nam, 20 tuổi, 170 cm, 60 kg → BMR = 10×60 + 6,25×170 − 5×20 + 5 = **1.567,5 kcal**. Nên có ít nhất 5 ví dụ: nam, nữ, ít vận động, vận động nhiều, mục tiêu quá thấp (phải ra cảnh báo).
-4. Tìm nguồn cho các hệ số (Mifflin-St Jeor, hệ số vận động, protein g/kg, nước ml/kg) và ghi vào đầu file, để D dùng khi pitch.
-5. Mở PR, nhờ B duyệt.
+**Cập nhật 7/12:** A đã viết **bản tạm** `src/lib/nutrition.ts` kèm 8 test, đúng bảng công thức ở mục 4 trong `docs/tech-stack.md`, ở PR [#8](https://github.com/npunnie/eaternity/pull/8) (nhánh `feat/muc-tieu-ngay`). C **không viết lại từ đầu**; việc của C là kiểm tra, điền nguồn, chốt số và duyệt.
+
+1. Lấy nhánh về máy (Terminal, trong thư mục repo):
+   ```bash
+   git fetch origin
+   ```
+   ```bash
+   git checkout feat/muc-tieu-ngay
+   ```
+2. Mở `src/lib/nutrition.ts` và `src/lib/nutrition.test.ts`. Tự tính tay lại 2 ví dụ trong test (ví dụ nam, 20 tuổi, 170 cm, 60 kg → BMR = 10×60 + 6,25×170 − 5×20 + 5 = **1.567,5 kcal**) xem có khớp không.
+3. **Chốt 3 chỗ ghi `CHỜ C`** trong file (mô tả PR #8 giải thích từng chỗ):
+   - Giảm cân trừ bao nhiêu kcal (tài liệu ghi 300–500, đang tạm 400).
+   - Nước bao nhiêu ml/kg (tài liệu ghi 30–35, đang tạm 33).
+   - Khi mục tiêu thấp hơn BMR: chỉ cảnh báo, hay giữ ở mức BMR như bản tạm. Lưu ý: người ít vận động chọn giảm cân **gần như luôn** rơi vào trường hợp này.
+4. **Tìm nguồn** cho Mifflin-St Jeor, hệ số vận động, protein g/kg, nước ml/kg; ghi vào mấy dòng `Nguồn (C điền)` ở đầu file, để D dùng khi pitch.
+5. Sửa số nếu cần, sửa test cho khớp, rồi chạy:
+   ```bash
+   npm test
+   ```
+   Câu hỏi cho Copilot / Gemini Code Assist nếu cần: *"Đổi giảm cân thành −500 kcal trong `src/lib/nutrition.ts` và sửa test trong `nutrition.test.ts` cho khớp, giải thích từng thay đổi."*
+6. Đẩy lên đúng nhánh đó (không tạo nhánh mới):
+   ```bash
+   git add src/lib/nutrition.ts src/lib/nutrition.test.ts
+   ```
+   ```bash
+   git commit -m "Điền nguồn và chốt hệ số công thức dinh dưỡng"
+   ```
+   ```bash
+   git push
+   ```
+7. Vào PR [#8](https://github.com/npunnie/eaternity/pull/8) → **Files changed** → **Review changes** → **Approve** → **Submit review**. Nếu không sửa gì mà chỉ góp ý thì chọn **Comment** và ghi ý kiến.
 
 **Quy tắc:** file này chỉ chứa phép tính, không gọi database hay giao diện. Nhờ vậy A và B dùng được ngay, và test chạy không cần mạng.
 
