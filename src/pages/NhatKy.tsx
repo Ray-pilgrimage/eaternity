@@ -61,7 +61,7 @@ export function NhatKy() {
           <h1 className="text-2xl font-bold lg:text-3xl">{t.title}</h1>
           <p className="mt-1 text-sm text-muted">{t.subtitle}</p>
         </div>
-        <div className="flex items-center gap-1 rounded-full border border-line bg-white p-1 shadow-sm">
+        <div className="flex items-center gap-1 rounded-full border border-line bg-raised p-1">
           <NutTron nhan={t.ngayTruoc} onClick={() => doiNgay(-1)}>
             ‹
           </NutTron>
@@ -76,7 +76,7 @@ export function NhatKy() {
       </div>
 
       {loi && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p role="alert" className="rounded-xl bg-error-soft px-4 py-3 text-sm text-error">
           {loi}
         </p>
       )}
@@ -84,7 +84,7 @@ export function NhatKy() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
         <div className="flex flex-col gap-3">
           {thuTuBua.map((b) => (
-            <section key={b} className="rounded-2xl bg-white p-4 shadow-sm lg:p-5">
+            <section key={b} className="rounded-2xl bg-paper-2 p-4 lg:p-5">
               <div className="flex items-center gap-3">
                 <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${buaGiaoDien[b].mau}`}>
                   {buaGiaoDien[b].icon}
@@ -94,7 +94,7 @@ export function NhatKy() {
                   {theoBua && (
                     <p className="text-xs text-muted">
                       {theoBua[b].length > 0
-                        ? `${t.soMon(theoBua[b].length)} · ${tongDinhDuong(theoBua[b]).kcal} kcal`
+                        ? `${t.soMon(theoBua[b].length)}, ${tongDinhDuong(theoBua[b]).kcal} kcal`
                         : t.chuaGhi}
                     </p>
                   )}
@@ -123,7 +123,7 @@ export function NhatKy() {
         </div>
 
         <aside className="flex flex-col gap-3 lg:sticky lg:top-10">
-          <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-5">
+          <section className="rounded-2xl bg-paper-2 p-4 lg:p-5">
             <h2 className="text-sm font-semibold">{t.tongNgay}</h2>
             <p className="mt-2">
               <span className="text-3xl font-bold">{tong.kcal.toLocaleString('vi-VN')}</span>{' '}
@@ -131,8 +131,8 @@ export function NhatKy() {
             </p>
             <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
               <ChiSo nhan="Protein" giaTri={tong.proteinG} mau="bg-brand-soft" />
-              <ChiSo nhan="Carb" giaTri={tong.carbG} mau="bg-[#FCEFD6]" />
-              <ChiSo nhan="Fat" giaTri={tong.fatG} mau="bg-[#FBE5DF]" />
+              <ChiSo nhan="Carb" giaTri={tong.carbG} mau="bg-carb-soft" />
+              <ChiSo nhan="Fat" giaTri={tong.fatG} mau="bg-fat-soft" />
             </dl>
           </section>
           <p className="text-xs text-muted">{t.sapCoAnh}</p>
@@ -162,10 +162,13 @@ function DongMon({ d, onXoa }: { d: NhatKyCoMon; onXoa: () => void }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">
           {d.mon.ten}
-          {d.mon.laUocTinh && <span className="ml-2 text-xs font-medium text-brand">{t.monUocTinh}</span>}
+          {d.mon.laUocTinh && <span className="ml-2 text-xs font-semibold text-brand">{t.monUocTinh}</span>}
         </p>
-        <p className="text-xs text-muted">
-          {moTaKhauPhan(d.soKhauPhan, d.mon.khauPhan)} · P {dd.proteinG} g · C {dd.carbG} g · F {dd.fatG} g
+        <p className="flex flex-wrap gap-x-3 text-xs text-muted">
+          <span>{moTaKhauPhan(d.soKhauPhan, d.mon.khauPhan)}</span>
+          <span>P {dd.proteinG} g</span>
+          <span>C {dd.carbG} g</span>
+          <span>F {dd.fatG} g</span>
         </p>
       </div>
       <span className="text-sm font-semibold whitespace-nowrap">{dd.kcal} kcal</span>
@@ -174,7 +177,7 @@ function DongMon({ d, onXoa }: { d: NhatKyCoMon; onXoa: () => void }) {
         onClick={onXoa}
         aria-label={t.xoaMon(d.mon.ten)}
         title={t.xoa}
-        className="flex size-8 items-center justify-center rounded-full text-lg text-muted hover:bg-red-50 hover:text-red-700"
+        className="flex size-8 items-center justify-center rounded-full text-lg text-muted hover:bg-error-soft hover:text-error"
       >
         ×
       </button>
@@ -239,7 +242,7 @@ function HopThemMon(props: { bua: Bua | null; ngay: Ngay; onDong: () => void; on
               value={tuKhoa}
               placeholder={t.timMonGoiY}
               onChange={(e) => setTuKhoa(e.target.value)}
-              className="rounded-xl border border-line bg-cream px-3 py-2.5 outline-none focus:border-brand"
+              className="rounded-xl border border-field-edge bg-raised px-3 py-2.5 focus-visible:-outline-offset-2"
             />
           </div>
           <ul className="-mx-1 flex max-h-80 flex-col overflow-y-auto">
@@ -253,7 +256,7 @@ function HopThemMon(props: { bua: Bua | null; ngay: Ngay; onDong: () => void; on
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold">
                       {m.ten}
-                      {m.laUocTinh && <span className="ml-2 text-xs font-medium text-brand">{t.monUocTinh}</span>}
+                      {m.laUocTinh && <span className="ml-2 text-xs font-semibold text-brand">{t.monUocTinh}</span>}
                     </span>
                     <span className="text-xs text-muted">{m.khauPhan}</span>
                   </span>
@@ -268,10 +271,10 @@ function HopThemMon(props: { bua: Bua | null; ngay: Ngay; onDong: () => void; on
         </>
       ) : (
         <>
-          <div className="rounded-xl bg-cream p-3">
+          <div className="rounded-xl bg-paper-2 p-3">
             <p className="font-semibold">{mon.ten}</p>
             <p className="text-sm text-muted">
-              {moTaKhauPhan(soKhauPhan, mon.khauPhan)} · {Math.round(mon.kcal * soKhauPhan)} kcal
+              {moTaKhauPhan(soKhauPhan, mon.khauPhan)}, {Math.round(mon.kcal * soKhauPhan)} kcal
             </p>
           </div>
           <fieldset>
@@ -284,7 +287,7 @@ function HopThemMon(props: { bua: Bua | null; ngay: Ngay; onDong: () => void; on
                   onClick={() => setSoKhauPhan(k)}
                   aria-pressed={soKhauPhan === k}
                   className={`rounded-full border px-4 py-2 text-sm font-semibold ${
-                    soKhauPhan === k ? 'border-brand bg-brand text-white' : 'border-line hover:bg-cream'
+                    soKhauPhan === k ? 'border-brand bg-brand text-brand-ink' : 'border-line hover:bg-cream'
                   }`}
                 >
                   {k.toLocaleString('vi-VN')}
@@ -293,19 +296,19 @@ function HopThemMon(props: { bua: Bua | null; ngay: Ngay; onDong: () => void; on
             </div>
           </fieldset>
           {loi && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm text-error">
               {loi}
             </p>
           )}
           <div className="flex items-center justify-between gap-2">
-            <button type="button" onClick={() => setMon(null)} className="text-sm font-medium text-brand">
+            <button type="button" onClick={() => setMon(null)} className="text-sm font-semibold text-brand">
               {t.chonMonKhac}
             </button>
             <button
               type="button"
               onClick={luu}
               disabled={dangLuu}
-              className="rounded-xl bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
+              className="rounded-xl bg-brand px-4 py-2.5 font-semibold text-brand-ink hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-55"
             >
               {t.luu}
             </button>
@@ -325,7 +328,7 @@ function NutTron(props: { nhan: string; onClick: () => void; tat?: boolean; chil
       disabled={props.tat}
       aria-label={props.nhan}
       title={props.nhan}
-      className="flex size-9 items-center justify-center rounded-full text-xl hover:bg-cream disabled:opacity-30 disabled:hover:bg-transparent"
+      className="flex size-9 items-center justify-center rounded-full text-xl hover:bg-cream disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
     >
       {props.children}
     </button>

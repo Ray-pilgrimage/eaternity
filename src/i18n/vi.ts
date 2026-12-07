@@ -52,7 +52,7 @@ export const vi = {
       monUocTinh: '✦ AI ước tính',
       moiPhan: 'mỗi phần',
       soKhauPhan: 'Số khẩu phần',
-      chonMonKhac: '← Chọn món khác',
+      chonMonKhac: 'Chọn món khác',
       luu: 'Lưu vào nhật ký',
       sapCoAnh: 'Chụp ảnh để ghi món sẽ có khi ghép hàm AI của B.',
       duLieuMau: 'Danh sách món đang là dữ liệu mẫu, chưa kiểm nguồn.',

@@ -48,7 +48,7 @@ export function TongQuan() {
       </div>
 
       {loi && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p role="alert" className="rounded-xl bg-error-soft px-4 py-3 text-sm text-error">
           {loi}
         </p>
       )}
@@ -59,13 +59,13 @@ export function TongQuan() {
           <TheDinhDuong muc={dl.muc} daAn={dl.daAn} />
 
           <div className="flex flex-col gap-4 lg:gap-6">
-            <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+            <section className="rounded-2xl bg-paper-2 p-4 lg:p-6">
               <h2 className="text-lg font-bold">{t.dia}</h2>
               <p className="mt-1 text-sm text-muted">{t.diaMoTa}</p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
                   to="/nhat-ky"
-                  className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong"
+                  className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-strong"
                 >
                   {t.ghiTay}
                 </Link>
@@ -85,7 +85,7 @@ export function TongQuan() {
 function TheDinhDuong({ muc, daAn }: { muc: KetQuaMucTieu | null; daAn: DinhDuong }) {
   if (!muc) {
     return (
-      <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+      <section className="rounded-2xl bg-paper-2 p-4 lg:p-6">
         <h2 className="text-lg font-bold">{t.dinhDuong}</h2>
         <p className="mt-2">
           <span className="text-3xl font-bold">{so(daAn.kcal)}</span> <span className="text-sm text-muted">kcal</span>
@@ -93,7 +93,7 @@ function TheDinhDuong({ muc, daAn }: { muc: KetQuaMucTieu | null; daAn: DinhDuon
         <p className="mt-3 text-sm text-muted">{t.chuaCoHoSo}</p>
         <Link
           to="/ho-so"
-          className="mt-3 inline-block rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-strong"
+          className="mt-3 inline-block rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-strong"
         >
           {t.taoHoSo}
         </Link>
@@ -104,19 +104,19 @@ function TheDinhDuong({ muc, daAn }: { muc: KetQuaMucTieu | null; daAn: DinhDuon
   const m = muc.mucTieu
   const con = m.kcal - daAn.kcal
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+    <section className="rounded-2xl bg-paper-2 p-4 lg:p-6">
       <h2 className="text-lg font-bold">{t.dinhDuong}</h2>
       <div className="mt-4 flex flex-col items-center gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col items-center gap-3">
           <VongKcal daAn={daAn.kcal} mucTieu={m.kcal} />
           <span
-            className={`rounded-full px-3 py-1 text-sm font-semibold ${con >= 0 ? 'bg-brand-soft text-brand' : 'bg-[#FBE5DF] text-[#9A3B25]'}`}
+            className={`rounded-full px-3 py-1 text-sm font-semibold ${con >= 0 ? 'bg-brand-soft text-brand' : 'bg-fat-soft text-over-ink'}`}
           >
             {con >= 0 ? t.con(so(con)) : t.vuot(so(-con))}
           </span>
         </div>
         <div className="flex w-full flex-1 flex-col gap-4">
-          <Thanh nhan="Protein" da={daAn.proteinG} muc={m.proteinG} mau="bg-brand" />
+          <Thanh nhan="Protein" da={daAn.proteinG} muc={m.proteinG} mau="bg-accent-2" />
           <Thanh nhan="Carb" da={daAn.carbG} muc={m.carbG} mau="bg-carb" />
           <Thanh nhan="Fat" da={daAn.fatG} muc={m.fatG} mau="bg-fat" />
           <p className="text-xs text-muted">{t.theoNhatKy}</p>
@@ -133,13 +133,13 @@ function VongKcal({ daAn, mucTieu }: { daAn: number; mucTieu: number }) {
   return (
     <div className="relative size-40">
       <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r={r} fill="none" stroke="#E9EFE4" strokeWidth="10" />
+        <circle cx="60" cy="60" r={r} fill="none" className="stroke-paper-3" strokeWidth="10" />
         <circle
           cx="60"
           cy="60"
           r={r}
           fill="none"
-          stroke={daAn > mucTieu ? '#E08A74' : '#1E5B3A'}
+          className={daAn > mucTieu ? 'stroke-fat' : 'stroke-accent-2'}
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={chuVi}
@@ -165,7 +165,7 @@ function Thanh(props: { nhan: string; da: number; muc: number; mau: string }) {
         </span>
       </div>
       <div
-        className="mt-1.5 h-2 rounded-full bg-[#EEEDE6]"
+        className="mt-1.5 h-2 rounded-full bg-paper-3"
         role="progressbar"
         aria-label={props.nhan}
         aria-valuemin={0}
@@ -183,7 +183,7 @@ function TheNuoc(props: { nuoc: NuocUong[]; mucTieuMl: number | null; onThem: ()
   const muc = props.mucTieuMl
   const tiLe = muc ? Math.min(da / muc, 1) : 0
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+    <section className="rounded-2xl bg-paper-2 p-4 lg:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-bold">{t.nuoc}</h2>
         <button
@@ -198,12 +198,12 @@ function TheNuoc(props: { nuoc: NuocUong[]; mucTieuMl: number | null; onThem: ()
         {muc ? t.nuocMucTieu(so(da), so(muc)) : `${so(da)} ml`}
       </p>
       {muc && (
-        <div className="mt-1.5 h-2 rounded-full bg-[#EEEDE6]">
-          <div className="h-full rounded-full bg-[#4BA3D9]" style={{ width: `${tiLe * 100}%` }} />
+        <div className="mt-1.5 h-2 rounded-full bg-paper-3">
+          <div className="h-full rounded-full bg-water" style={{ width: `${tiLe * 100}%` }} />
         </div>
       )}
       {props.nuoc.length > 0 && (
-        <button type="button" onClick={props.onBo} className="mt-3 text-xs font-medium text-muted underline">
+        <button type="button" onClick={props.onBo} className="mt-3 text-xs font-semibold text-muted underline hover:text-ink">
           {t.hoanTac}
         </button>
       )}

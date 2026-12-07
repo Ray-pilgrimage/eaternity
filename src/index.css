@@ -1,20 +1,29 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: brand · redesign: restyle
+ * paper: oklch(98.5% 0.012 125) · accent: oklch(42.2% 0.084 156) · display: Be Vietnam Pro · body: Be Vietnam Pro
+ * nav: kept (menu trái trên máy tính, thanh dưới trên điện thoại) · signature: vòng kcal màu lá non ở Tổng quan · states: loading, empty, error, full
+ * axes: light/grotesk-sans/chromatic-green · posture: committed (họ giấy xanh non phủ thẻ và menu; #1E5B3A chỉ cho nút chính và mục đang chọn) · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, bố cục giữ nguyên theo v2 nên chỉ khác ở hệ màu và bề mặt; dồn khác biệt vào thẻ xanh non không viền không bóng thay cho thẻ trắng đổ bóng */
+/* Hallmark · waive 80 · Decor.tsx: aria-hidden, pointer-events-none, chỉ hiện từ 1024px, nằm sau nội dung · chủ app yêu cầu giữ cành lá xanh trang trí góc màn hình */
+/* Hallmark · waive 39b · GoiYMon.tsx NutLon: hai ô chọn bữa và ngân sách cao 80px, có icon và giá trị · là ô chọn chính của màn hình, giữ theo bố cục v2 */
+/* Hallmark · dismissed F1 · dấu nháy thẳng là thuộc tính JSX (ten="gioiTinh"), không phải chữ hiển thị */
 @import 'tailwindcss';
+@import './tokens.css';
+@import './base.css' layer(base);
 
-/* Màu và font theo mẫu giao diện v2 (docs/interface/v2-dashboard-gon.jpg) */
+/* Tên màu cũ của dự án trỏ về token mới, để class đang dùng (bg-brand, text-muted…) vẫn chạy */
 @theme {
-  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
-  --color-brand: #1e5b3a;
-  --color-brand-strong: #123b25;
-  --color-brand-soft: #e4efdf;
-  --color-cream: #f7f5ee;
-  --color-ink: #1f2a22;
-  --color-muted: #5a6a5e;
-  --color-line: #e2e0d6;
-  --color-carb: #e0a23a;
-  --color-fat: #e08a74;
+  --font-sans: var(--font-body);
+  --color-brand: var(--color-accent);
+  --color-brand-strong: var(--color-accent-strong);
+  --color-brand-soft: var(--color-paper-3);
+  --color-brand-ink: var(--color-accent-ink);
+  --color-cream: var(--color-hover);
+  --color-line: var(--color-rule);
 }
 
-body {
-  @apply text-ink font-sans antialiased;
-  background: linear-gradient(160deg, #f1f6ea 0%, #f7f5ee 45%, #eef4e6 100%) fixed;
+/* Bấm giữ: nút lún 1px, không có chuyển động nên không cần bản giảm chuyển động */
+@layer base {
+  :where(button, a):active:not(:disabled) {
+    transform: translateY(1px);
+  }
 }
