@@ -2,6 +2,30 @@
 
 Đọc [00-chung.md](00-chung.md) trước. B giữ các "chìa khóa" của dự án, nên đọc kỹ phần 3 về API key.
 
+## Bắt đầu từ đâu (cập nhật 7/12)
+
+A đã làm sẵn phần giao diện chạy bằng **dữ liệu tạm** (lưu trên trình duyệt) và **AI giả lập**. Màn hình chỉ lấy dữ liệu qua 2 "ổ cắm" trong `src/data/`; việc của B là làm bản thật cho 2 ổ cắm đó, **không phải sửa màn hình**.
+
+| Ổ cắm | Bản tạm (đã có) | B làm bản thật | Đổi ở đâu |
+|---|---|---|---|
+| `Kho` trong `src/data/kho.ts`: hồ sơ, món, nhật ký, nước | `khoTam.ts` | `khoSupabase.ts`, sau Việc 4 | 1 dòng `kho` trong `src/data/index.ts` |
+| `AI` trong `src/data/ai.ts`: nhận diện món từ ảnh | `aiGia.ts` | `aiSupabase.ts`, sau Việc 7 | 1 dòng `ai` trong `src/data/index.ts` |
+
+**Thứ tự làm:**
+
+1. Làm Việc 1–3 bên dưới (Supabase, Gemini key, cất key) như cũ.
+2. **Duyệt PR theo thứ tự** trong [00-chung.md mục 0](00-chung.md): [#6](https://github.com/npunnie/eaternity/pull/6) → [#7](https://github.com/npunnie/eaternity/pull/7) → [#9](https://github.com/npunnie/eaternity/pull/9) → [#10](https://github.com/npunnie/eaternity/pull/10). Riêng [#8](https://github.com/npunnie/eaternity/pull/8) do C duyệt.
+   - Với **#6**, đọc kỹ `src/types.ts`: mỗi kiểu ứng với một bảng, tên cột database ghi trong chú thích (ví dụ `chieuCaoCm // chieu_cao_cm`). Muốn đổi tên hay thêm cột thì ghi bình luận trong PR #6 để A sửa **trước khi** B tạo bảng.
+3. **Việc 4 (tạo bảng):** bám theo `src/types.ts`. Câu nhờ Claude Code:
+   > Đọc `src/types.ts` và `docs/tech-stack.md` mục 6. Tạo migration Supabase cho các bảng `profiles`, `foods`, `user_foods`, `meal_logs`, `water_logs`, `scans`, tên cột đúng như chú thích snake_case trong `src/types.ts`. Bật RLS cho mọi bảng.
+4. **Sau Việc 4:** làm `khoSupabase.ts`. Câu nhờ Claude Code:
+   > Đọc `src/data/kho.ts`, `src/data/khoTam.ts` và `src/lib/supabase.ts`. Viết `src/data/khoSupabase.ts` làm đúng giao diện `Kho`, đọc ghi các bảng Supabase, đổi tên cột snake_case sang camelCase. Rồi sửa dòng `kho` trong `src/data/index.ts`: dùng Supabase khi đã cấu hình, ngược lại dùng `taoKhoTam`. Không sửa file nào trong `src/pages`.
+   Kiểm tra: chạy `npm run dev`, ghi 2 món ở Nhật ký, mở **Table Editor** thấy 2 dòng trong `meal_logs`.
+5. **Việc 5 (Meal Picker):** công thức mục tiêu đã có bản tạm ở PR [#8](https://github.com/npunnie/eaternity/pull/8) (`tinhMucTieu`, `conLai` trong `src/lib/nutrition.ts`); tổng đã ăn trong ngày dùng `tongDinhDuong` trong `src/lib/nhatKy.ts`. **Chờ nhóm chốt v1/v2 ngày 9/12** rồi mới làm: v1 lọc theo ngân sách, v2 lọc theo đồ trong Kho.
+6. **Sau Việc 7 (`scan-food`):** làm `aiSupabase.ts`. Trang web đã thu nhỏ ảnh còn JPEG cạnh dài 1024 px trước khi gửi. Câu nhờ Claude Code:
+   > Đọc `src/data/ai.ts`, `src/data/aiGia.ts` và kiểu `MonAIDoan`, `KetQuaAI` trong `src/types.ts`. Viết `src/data/aiSupabase.ts` gọi Edge Function `scan-food` (gửi ảnh JPEG), trả về `KetQuaAI<MonAIDoan[]>`; mọi lỗi (hết lượt, mất mạng, JSON sai) trả `{ ok: false, thongBao }` bằng tiếng Việt, không ném lỗi. `laGia` là `false`. Rồi sửa dòng `ai` trong `src/data/index.ts`.
+   Kiểm tra: màn hình **Chụp ảnh** không còn banner vàng "giả lập", chụp 1 món thật ra đúng tên.
+
 ## Việc 1 (7/12): Tạo Supabase
 
 **Supabase là gì:** dịch vụ cho sẵn database (Postgres), đăng nhập, nơi lưu ảnh và chỗ chạy hàm nhỏ trên server. Nhóm không phải tự viết và thuê server.
@@ -97,7 +121,7 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 
 ## Việc 5 (10/12): Logic Meal Picker
 
-**Để làm gì:** chọn món gợi ý, đặt trong `src/lib/mealPicker.ts` để A gọi từ giao diện. (Công thức dinh dưỡng `nutrition.ts` do C làm; B duyệt PR của C.)
+**Để làm gì:** chọn món gợi ý, đặt trong `src/lib/mealPicker.ts` để A gọi từ giao diện. (Công thức `nutrition.ts`: A viết bản tạm ở PR [#8](https://github.com/npunnie/eaternity/pull/8), C kiểm nguồn và duyệt.)
 
 `mealPicker.ts`: lọc món theo ngân sách, chế độ ăn, cách ăn (ăn ngoài / tự nấu); chấm điểm theo phần dinh dưỡng còn thiếu trong ngày (lấy từ `nutrition.ts` của C và nhật ký); trả về 3–5 món kèm lý do. Nhờ Claude Code viết kèm **test tự động**, ví dụ: ngân sách 40.000 đ thì không món nào trong kết quả có giá trên 40.000 đ.
 

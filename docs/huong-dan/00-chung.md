@@ -5,6 +5,22 @@
 
 Lịch chi tiết từng người: [`docs/plan.md`](../plan.md).
 
+## 0. Đang ở đâu, bắt đầu từ PR nào (cập nhật 7/12)
+
+A đã làm trước các màn hình chạy bằng **dữ liệu tạm trên trình duyệt** và **AI giả lập**, để B và C không phải chờ nhau. Có 5 PR đang chờ duyệt. Các PR **nối tiếp nhau**, nên phải duyệt và merge **đúng thứ tự** dưới đây: merge PR trước thì GitHub tự chuyển PR sau về `main`.
+
+| Thứ tự | PR | Nội dung | Ai duyệt | Duyệt xem gì |
+|---|---|---|---|---|
+| 1 | [#6](https://github.com/npunnie/eaternity/pull/6) | Kiểu dữ liệu chung (`src/types.ts`), lớp dữ liệu tạm, món mẫu | **B** | Tên và kiểu từng trường có khớp bảng B sắp tạo không (mục 6 `docs/tech-stack.md`) |
+| 2 | [#7](https://github.com/npunnie/eaternity/pull/7) | Màn hình Nhật ký | B | Mục 5 bên dưới |
+| 3 | [#8](https://github.com/npunnie/eaternity/pull/8) | Công thức mục tiêu `nutrition.ts` (bản tạm) | **C** | Xem [hướng dẫn của C](C-ai-cong-thuc-du-lieu.md), Việc 2 |
+| 4 | [#9](https://github.com/npunnie/eaternity/pull/9) | Màn hình Tổng quan | B hoặc C | Mục 5 bên dưới |
+| 5 | [#10](https://github.com/npunnie/eaternity/pull/10) | Màn hình Chụp ảnh (AI giả lập) | B | Chỗ cắm hàm `scan-food` (hướng dẫn của B, mục "Bắt đầu từ đâu") |
+
+**Cách duyệt một PR trên GitHub:** mở link PR → tab **Files changed** → đọc → bấm **Review changes** → chọn **Approve** (đồng ý) hoặc **Request changes** (cần sửa, ghi lý do) → **Submit review**. Có câu hỏi thì bấm dấu **+** cạnh dòng code để bình luận ngay dòng đó.
+
+**Chưa làm, chờ nhóm chốt v1 hay v2 (9/12):** Gợi ý món, ngân sách, Kho / Lên món / Đi chợ.
+
 ## 1. Tạo tài khoản gì, để làm gì
 
 | Tài khoản / công cụ | Ai tạo | Để làm gì | Chi phí |

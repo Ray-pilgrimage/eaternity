@@ -22,11 +22,37 @@ C **không dùng Gemini API key của B**. Thử prompt trong giao diện web c�
 
 **Để làm gì:** tính mục tiêu kcal, protein, carb, fat, nước cho từng người. Mọi màn hình số liệu đều dựa vào file này, nên phải đúng.
 
-1. Nhánh `feat/cong-thuc`.
-2. Tạo `src/lib/nutrition.ts` theo bảng công thức ở mục 4 trong `docs/tech-stack.md`: BMR, TDEE, mục tiêu kcal, protein, fat, carb, nước, cảnh báo ngưỡng an toàn.
-3. Viết **test tự động** với ví dụ tính tay. Ví dụ: nam, 20 tuổi, 170 cm, 60 kg → BMR = 10×60 + 6,25×170 − 5×20 + 5 = **1.567,5 kcal**. Nên có ít nhất 5 ví dụ: nam, nữ, ít vận động, vận động nhiều, mục tiêu quá thấp (phải ra cảnh báo).
-4. Tìm nguồn cho các hệ số (Mifflin-St Jeor, hệ số vận động, protein g/kg, nước ml/kg) và ghi vào đầu file, để D dùng khi pitch.
-5. Mở PR, nhờ B duyệt.
+**Cập nhật 7/12:** A đã viết **bản tạm** `src/lib/nutrition.ts` kèm 8 test, đúng bảng công thức ở mục 4 trong `docs/tech-stack.md`, ở PR [#8](https://github.com/npunnie/eaternity/pull/8) (nhánh `feat/muc-tieu-ngay`). C **không viết lại từ đầu**; việc của C là kiểm tra, điền nguồn, chốt số và duyệt.
+
+1. Lấy nhánh về máy (Terminal, trong thư mục repo):
+   ```bash
+   git fetch origin
+   ```
+   ```bash
+   git checkout feat/muc-tieu-ngay
+   ```
+2. Mở `src/lib/nutrition.ts` và `src/lib/nutrition.test.ts`. Tự tính tay lại 2 ví dụ trong test (ví dụ nam, 20 tuổi, 170 cm, 60 kg → BMR = 10×60 + 6,25×170 − 5×20 + 5 = **1.567,5 kcal**) xem có khớp không.
+3. **Chốt 3 chỗ ghi `CHỜ C`** trong file (mô tả PR #8 giải thích từng chỗ):
+   - Giảm cân trừ bao nhiêu kcal (tài liệu ghi 300–500, đang tạm 400).
+   - Nước bao nhiêu ml/kg (tài liệu ghi 30–35, đang tạm 33).
+   - Khi mục tiêu thấp hơn BMR: chỉ cảnh báo, hay giữ ở mức BMR như bản tạm. Lưu ý: người ít vận động chọn giảm cân **gần như luôn** rơi vào trường hợp này.
+4. **Tìm nguồn** cho Mifflin-St Jeor, hệ số vận động, protein g/kg, nước ml/kg; ghi vào mấy dòng `Nguồn (C điền)` ở đầu file, để D dùng khi pitch.
+5. Sửa số nếu cần, sửa test cho khớp, rồi chạy:
+   ```bash
+   npm test
+   ```
+   Câu hỏi cho Copilot / Gemini Code Assist nếu cần: *"Đổi giảm cân thành −500 kcal trong `src/lib/nutrition.ts` và sửa test trong `nutrition.test.ts` cho khớp, giải thích từng thay đổi."*
+6. Đẩy lên đúng nhánh đó (không tạo nhánh mới):
+   ```bash
+   git add src/lib/nutrition.ts src/lib/nutrition.test.ts
+   ```
+   ```bash
+   git commit -m "Điền nguồn và chốt hệ số công thức dinh dưỡng"
+   ```
+   ```bash
+   git push
+   ```
+7. Vào PR [#8](https://github.com/npunnie/eaternity/pull/8) → **Files changed** → **Review changes** → **Approve** → **Submit review**. Nếu không sửa gì mà chỉ góp ý thì chọn **Comment** và ghi ý kiến.
 
 **Quy tắc:** file này chỉ chứa phép tính, không gọi database hay giao diện. Nhờ vậy A và B dùng được ngay, và test chạy không cần mạng.
 
