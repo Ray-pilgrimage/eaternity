@@ -1,34 +1,28 @@
 # Hướng dẫn cho B – Database, logic, AI
 
-> **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
->
-> **Cập nhật tối 7/12:** Việc 5 (Meal Picker) và logic Kho chuyển sang A; C viết prompt và kiểm JSON cho hàm AI; Web Push làm cuối. Supabase xong trưa 8/12, mốc kiểm tra tối 9/12. Xem mục cuối của [v2-cap-nhat.md](v2-cap-nhat.md).
-
 Đọc [00-chung.md](00-chung.md) trước. B giữ các "chìa khóa" của dự án, nên đọc kỹ phần 3 về API key.
+
+Đã chốt v2 (Kho thông minh, không ngân sách). File này gồm **toàn bộ việc của B**, đã gộp phần v2 (cập nhật 7/12): đọc từ trên xuống.
 
 ## Bắt đầu từ đâu (cập nhật 7/12)
 
-A đã làm sẵn phần giao diện chạy bằng **dữ liệu tạm** (lưu trên trình duyệt) và **AI giả lập**. Màn hình chỉ lấy dữ liệu qua 2 "ổ cắm" trong `src/data/`; việc của B là làm bản thật cho 2 ổ cắm đó, **không phải sửa màn hình**.
+A đã làm sẵn giao diện chạy bằng dữ liệu tạm (lưu trên trình duyệt) và AI giả lập. Màn hình chỉ lấy dữ liệu qua 2 "ổ cắm" trong thư mục `src/data/`; việc của B là làm bản thật cho 2 ổ cắm đó, **không phải sửa màn hình**.
 
-| Ổ cắm | Bản tạm (đã có) | B làm bản thật | Đổi ở đâu |
-|---|---|---|---|
-| `Kho` trong `src/data/kho.ts`: hồ sơ, món, nhật ký, nước | `khoTam.ts` | `khoSupabase.ts`, sau Việc 4 | 1 dòng `kho` trong `src/data/index.ts` |
-| `AI` trong `src/data/ai.ts`: nhận diện món từ ảnh | `aiGia.ts` | `aiSupabase.ts`, sau Việc 7 | 1 dòng `ai` trong `src/data/index.ts` |
+- **Dữ liệu** (`src/data/kho.ts`): hồ sơ, món, nhật ký, nước, Kho, thực đơn. Bản tạm: `khoTam.ts`. B làm `khoSupabase.ts` sau Việc 4.
+- **AI** (`src/data/ai.ts`): các hàm gọi AI. Bản tạm: `aiGia.ts`. B làm `aiSupabase.ts` sau Việc 7.
 
-**Thứ tự làm:**
+**Không còn là việc của B:** Meal Picker và logic Kho, Đi chợ. A viết các hàm này trong `src/lib/kho.ts`, `mealPicker.ts`, `diCho.ts`; B chỉ đưa dữ liệu từ bảng vào (Việc 6). C viết prompt và ví dụ JSON trả về cho các hàm AI; B lo phần chạy trên Supabase.
 
-1. Làm Việc 1–3 bên dưới (Supabase, Gemini key, cất key) như cũ.
-2. **Duyệt PR theo thứ tự** trong [00-chung.md mục 0](00-chung.md): [#6](https://github.com/npunnie/eaternity/pull/6) → [#7](https://github.com/npunnie/eaternity/pull/7) → [#9](https://github.com/npunnie/eaternity/pull/9) → [#10](https://github.com/npunnie/eaternity/pull/10). Riêng [#8](https://github.com/npunnie/eaternity/pull/8) do C duyệt.
-   - Với **#6**, đọc kỹ `src/types.ts`: mỗi kiểu ứng với một bảng, tên cột database ghi trong chú thích (ví dụ `chieuCaoCm // chieu_cao_cm`). Muốn đổi tên hay thêm cột thì ghi bình luận trong PR #6 để A sửa **trước khi** B tạo bảng.
-3. **Việc 4 (tạo bảng):** bám theo `src/types.ts`. Câu nhờ Claude Code:
-   > Đọc `src/types.ts` và `docs/tech-stack.md` mục 6. Tạo migration Supabase cho các bảng `profiles`, `foods`, `user_foods`, `meal_logs`, `water_logs`, `scans`, tên cột đúng như chú thích snake_case trong `src/types.ts`. Bật RLS cho mọi bảng.
-4. **Sau Việc 4:** làm `khoSupabase.ts`. Câu nhờ Claude Code:
-   > Đọc `src/data/kho.ts`, `src/data/khoTam.ts` và `src/lib/supabase.ts`. Viết `src/data/khoSupabase.ts` làm đúng giao diện `Kho`, đọc ghi các bảng Supabase, đổi tên cột snake_case sang camelCase. Rồi sửa dòng `kho` trong `src/data/index.ts`: dùng Supabase khi đã cấu hình, ngược lại dùng `taoKhoTam`. Không sửa file nào trong `src/pages`.
-   Kiểm tra: chạy `npm run dev`, ghi 2 món ở Nhật ký, mở **Table Editor** thấy 2 dòng trong `meal_logs`.
-5. **Việc 5 (Meal Picker):** công thức mục tiêu đã có bản tạm ở PR [#8](https://github.com/npunnie/eaternity/pull/8) (`tinhMucTieu`, `conLai` trong `src/lib/nutrition.ts`); tổng đã ăn trong ngày dùng `tongDinhDuong` trong `src/lib/nhatKy.ts`. **Chờ nhóm chốt v1/v2 ngày 9/12** rồi mới làm: v1 lọc theo ngân sách, v2 lọc theo đồ trong Kho.
-6. **Sau Việc 7 (`scan-food`):** làm `aiSupabase.ts`. Trang web đã thu nhỏ ảnh còn JPEG cạnh dài 1024 px trước khi gửi. Câu nhờ Claude Code:
-   > Đọc `src/data/ai.ts`, `src/data/aiGia.ts` và kiểu `MonAIDoan`, `KetQuaAI` trong `src/types.ts`. Viết `src/data/aiSupabase.ts` gọi Edge Function `scan-food` (gửi ảnh JPEG), trả về `KetQuaAI<MonAIDoan[]>`; mọi lỗi (hết lượt, mất mạng, JSON sai) trả `{ ok: false, thongBao }` bằng tiếng Việt, không ném lỗi. `laGia` là `false`. Rồi sửa dòng `ai` trong `src/data/index.ts`.
-   Kiểm tra: màn hình **Chụp ảnh** không còn banner vàng "giả lập", chụp 1 món thật ra đúng tên.
+### Lịch của B (các việc đánh số theo đúng thứ tự này, đọc hết đến Việc 10)
+
+- **Trưa 8/12:** xong Việc 1–3. Gửi A `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` qua tin nhắn riêng; `GEMINI_API_KEY` đã nằm trong Secrets.
+- **8–9/12:** Việc 4 (tạo bảng) và `khoSupabase.ts`, Việc 5 (nạp món).
+- **10/12:** Việc 6 (nối dữ liệu Kho, thực đơn), Việc 7 (`scan-food`).
+- **11/12:** Việc 8 (`uoc-tinh`, `goi-y-loc`). Tối 11/12 cả nhóm chọn phần nâng cao.
+- **12–13/12:** Việc 9 (phần nâng cao đã chọn). **14–18/12:** Việc 10 (sửa lỗi, chốt, giữ dữ liệu).
+- **Mốc kiểm tra tối 9/12:** chưa xong bảng và `khoSupabase.ts` thì cả nhóm bàn lại; bỏ phần nâng cao trước, không bỏ phần chính.
+
+Các PR #6, #7, #8, #9, #10 đã merge, B không cần duyệt lại.
 
 ## Việc 1 (7/12): Tạo Supabase
 
@@ -109,53 +103,90 @@ Cách lưu vào Supabase: project → **Edge Functions** → **Secrets** → **A
 
 Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key.
 
-## Việc 4 (7–8/12): Tạo bảng database
+## Việc 4 (8–9/12): Tạo bảng database
 
-**Để làm gì:** tạo chỗ lưu hồ sơ, món ăn, nhật ký, nước, ảnh quét theo mục 6 trong `docs/tech-stack.md`.
+**Để làm gì:** tạo chỗ lưu hồ sơ, món ăn, nhật ký, nước, ảnh quét, Kho và thực đơn.
 
-1. Cài Supabase CLI, đăng nhập: `supabase login`.
-2. Trong thư mục repo, trên nhánh `feat/database`, nhờ Claude Code:
-   > Tạo migration cho các bảng trong `docs/tech-stack.md` mục 6. Bật RLS cho mọi bảng: `profiles`, `meal_logs`, `water_logs`, `scans` chỉ chủ tài khoản đọc/ghi; `foods` ai cũng đọc, không ai ghi từ trang web.
-3. Liên kết với project dev: `supabase link --project-ref <mã project dev>` (mã nằm trong Project URL), nhập database password khi được hỏi.
-4. Đưa bảng lên dev: `supabase db push`.
-5. Kiểm tra trong **Table Editor**: các bảng đã có, cột **RLS** hiện đang bật.
-6. Mở PR. Sau khi được duyệt và merge, liên kết sang project prod và chạy `supabase db push` lần nữa.
+- Cài Supabase CLI, đăng nhập: `supabase login`.
+- Trong thư mục repo, trên nhánh `feat/database`, nhờ Claude Code: "Đọc `src/types.ts`, `docs/tech-stack.md` mục 6 và mục Việc 4 trong file này. Tạo migration Supabase cho các bảng trong danh sách, tên cột đúng như chú thích snake_case trong `src/types.ts`. Bật RLS cho mọi bảng."
+- Liên kết với project dev: `supabase link --project-ref <mã project dev>` (mã nằm trong Project URL), nhập database password khi được hỏi.
+- Đưa bảng lên dev: `supabase db push`.
+- Kiểm tra trong Table Editor: các bảng đã có, RLS đang bật.
+- Mở PR. Sau khi được duyệt và merge, liên kết sang project prod và chạy `supabase db push` lần nữa.
+
+### Danh sách bảng
+
+- **profiles, meal_logs, water_logs, scans:** chỉ chủ tài khoản đọc, ghi. `meal_logs` có cột `bua` (sang, trua, toi, phu). Không có cột ngân sách.
+- **foods:** ai cũng đọc, không ai ghi từ trang web. Chứa cả món ăn và nguyên liệu (`loai = nguyen_lieu`). Có thêm cột `nhom` và `so_ngay_bao_quan`; không có `gia_vnd`, `quan`. Không tạo bảng nguyên liệu riêng.
+- **user_foods:** chỉ chủ tài khoản. Món người dùng lưu từ ô chat ở nút + và món AI ước tính đã được xác nhận. Cột giống foods, thêm `la_uoc_tinh`.
+- **kho_lo:** chỉ chủ tài khoản. Mã nguyên liệu, số lượng, hạn dùng, nguồn nhập. Mỗi lần nhập là một lô; cùng món mua 2 lần là 2 lô. Hạn dùng = ngày nhập + `so_ngay_bao_quan`, người dùng sửa được. Không phân biệt ngăn mát, ngăn đông, kệ.
+- **Đồ luôn có:** dòng foods có `nhom = co_san` (gạo, gia vị, hành tỏi) coi như luôn có, không vào Kho và không vào Đi chợ. Không cần bảng riêng.
+- **recipes, recipe_ingredients:** công thức tự nấu (loại đạm, số phút, các bước, `nguon` là nhom hoặc ai) và nguyên liệu của từng công thức (mã + lượng). Ai cũng đọc.
+- **plan_items:** chỉ chủ tài khoản. Món, ngày, bữa. Món có thể là công thức tự nấu hoặc món ăn ngoài (id trong foods). Danh sách Đi chợ tính từ bảng này.
+
+`src/types.ts` chưa có các bảng và cột mới (kho_lo, recipes, plan_items, nhom, so_ngay_bao_quan) và còn cột cũ (gia_vnd, ngan_sach_ngay). Tạo bảng theo danh sách trên; A cập nhật `src/types.ts` khi viết logic Kho.
 
 **Vì sao RLS quan trọng:** publishable key nằm công khai trong trang web. Nếu một bảng quên bật RLS, bất kỳ ai cũng có thể đọc hoặc xóa dữ liệu của người khác.
 
-## Việc 5 (10/12): Logic Meal Picker
+**Sau Việc 4, làm `khoSupabase.ts`.** Nhờ Claude Code: "Đọc `src/data/kho.ts`, `src/data/khoTam.ts` và `src/lib/supabase.ts`. Viết `src/data/khoSupabase.ts` làm đúng interface Kho, đọc ghi các bảng Supabase, đổi tên cột snake_case sang camelCase. Rồi sửa dòng kho trong `src/data/index.ts`: dùng Supabase khi đã cấu hình, ngược lại dùng taoKhoTam. Không sửa file nào trong `src/pages`." Kiểm tra: chạy `npm run dev`, ghi 2 món ở Nhật ký, mở Table Editor thấy 2 dòng trong `meal_logs`.
 
-**Để làm gì:** chọn món gợi ý, đặt trong `src/lib/mealPicker.ts` để A gọi từ giao diện. (Công thức `nutrition.ts`: A viết bản tạm ở PR [#8](https://github.com/npunnie/eaternity/pull/8), C kiểm nguồn và duyệt.)
+## Việc 5 (9/12): Nạp dữ liệu món
 
-`mealPicker.ts`: lọc món theo ngân sách, chế độ ăn, cách ăn (ăn ngoài / tự nấu); chấm điểm theo phần dinh dưỡng còn thiếu trong ngày (lấy từ `nutrition.ts` của C và nhật ký); trả về 3–5 món kèm lý do. Nhờ Claude Code viết kèm **test tự động**, ví dụ: ngân sách 40.000 đ thì không món nào trong kết quả có giá trên 40.000 đ.
+**Để làm gì:** đưa bảng món D nhập trên Google Sheets vào database.
 
-## Việc 6 (8–9/12): Nạp dữ liệu món
+- D nhập món và nguyên liệu trên Google Sheet. C xuất ra CSV, chạy script kiểm tra dữ liệu, rồi mở PR thêm file `supabase/seed/foods.csv` (xem hướng dẫn của C).
+- B duyệt PR: xem dòng tóm tắt của script kiểm tra trong mô tả PR.
+- Nạp vào project dev bằng Table Editor → bảng foods → Import data from CSV, hoặc nhờ Claude Code viết script nạp.
+- Khi dữ liệu ổn, nạp vào prod.
 
-**Để làm gì:** đưa bảng món C nhập trên Google Sheets vào database.
+## Việc 6 (10/12): Nối dữ liệu Kho và thực đơn
 
-1. D nhập món trên Google Sheet. C xuất ra CSV, chạy script kiểm tra dữ liệu, rồi mở PR thêm file `supabase/seed/foods.csv` (xem hướng dẫn của C).
-2. B duyệt PR: xem dòng tóm tắt của script kiểm tra trong mô tả PR.
-3. Nạp vào project dev bằng **Table Editor** → bảng `foods` → **Import data from CSV**, hoặc nhờ Claude Code viết script nạp.
-4. Khi dữ liệu ổn, nạp vào prod.
+**Để làm gì:** A viết logic trong `src/lib/kho.ts`, `mealPicker.ts`, `diCho.ts`; các hàm chỉ nhận dữ liệu và trả kết quả, không gọi Supabase. B thêm vào `khoSupabase.ts` phần đọc ghi `kho_lo`, `plan_items`, `user_foods`, `recipes`, để các màn Kho, Gợi ý món, Lên món, Đi chợ chạy bằng dữ liệu thật.
 
-## Việc 7 (11/12): Hàm `scan-food`
+- Khi A mở PR logic, B xem các hàm cần dữ liệu dạng nào rồi viết phần đọc ghi tương ứng.
+- Trừ Kho khi nấu: ghi lại số lượng từng lô theo kết quả hàm của A (lô hết hạn sớm nhất dùng trước).
+- Kiểm tra: thêm 4 hộp sữa ở Kho, tải lại trang vẫn còn, Table Editor có dòng mới ở `kho_lo`. Lên một món cho ngày mai, có dòng mới ở `plan_items`.
+
+## Việc 7 (10/12): Hàm scan-food
 
 **Để làm gì:** nhận ảnh từ trang web, gửi Gemini, trả về món đoán được để người dùng xác nhận.
 
-1. Nhánh `feat/scan-food`. Nhờ Claude Code:
-   > Tạo Supabase Edge Function `scan-food`: nhận ảnh, đọc `GEMINI_API_KEY` từ secret, gửi Gemini (bản Flash có gói miễn phí) theo prompt trong `supabase/functions/scan-food/prompt.md` kèm danh sách tên món trong bảng `foods`, nhận JSON gồm tối đa 3 món đoán và độ tự tin. Chỉ người đã đăng nhập (kể cả ẩn danh) được gọi. Ghi kết quả vào bảng `scans`.
-2. Prompt do C viết và đã thử trên AI Studio; B không tự sửa prompt, cần đổi thì báo C.
-3. Đưa hàm lên dev: `supabase functions deploy scan-food`.
-4. C thử lại 30 ảnh qua app thật và báo tỉ lệ đúng. Tối 11/12 cả nhóm quyết định theo mục 9 trong `docs/tech-stack.md`.
+- Nhánh `feat/scan-food`. Nhờ Claude Code:
+  - Tạo Supabase Edge Function `scan-food`: nhận ảnh, đọc `GEMINI_API_KEY` từ secret, gửi Gemini (bản Flash có gói miễn phí) theo prompt trong `supabase/functions/scan-food/prompt.md` kèm danh sách tên món trong bảng foods, nhận JSON gồm tối đa 3 món đoán và độ tự tin. Chỉ người đã đăng nhập (kể cả ẩn danh) được gọi. Ghi kết quả vào bảng scans.
+  - Chuỗi model dùng chung: viết `supabase/functions/_shared/llm.ts`. Hàm thử lần lượt các model trong secret `LLM_CHAIN`, mỗi model chờ tối đa `LLM_TIMEOUT` giây. Gặp lỗi 429, 503, 404 hoặc hết giờ thì chuyển sang model kế; gặp 400, 401, 403 thì dừng ngay (lỗi do yêu cầu hoặc key, đổi model không giúp được). Hết cả chuỗi: trả thông báo "AI đang bận, hãy chọn món từ danh sách". Các hàm AI khác đều dùng chung file này.
+  - Kiểm tra JSON đầu ra: AI trả sai định dạng thì coi như lỗi, không ghi vào database.
+  - Cache theo hash ảnh: cùng một ảnh gửi lại thì trả kết quả đã lưu, không gọi Gemini lần nữa.
+  - Giới hạn lượt gọi theo tài khoản, ví dụ 20 lần/giờ (con số minh họa, B chọn con số thật), để một người không dùng hết hạn mức của cả nhóm.
+  - CORS: chỉ cho trang web của nhóm (localhost khi dev và link Vercel) gọi hàm.
+  - Món AI nhận ra nhưng không có trong bảng foods: hàm trả kèm kcal, protein, carb, fat ước tính và `la_uoc_tinh = true`. Khi người dùng xác nhận (có thể sửa số), lưu món đó vào user_foods để lần sau không phải gọi AI.
+- Prompt và ví dụ JSON trả về do C viết. B không tự sửa prompt, cần đổi thì báo C.
+- Đưa hàm lên dev: `supabase functions deploy scan-food`.
+- **Sau đó làm `aiSupabase.ts`.** Trang web đã thu nhỏ ảnh còn JPEG cạnh dài 1024 px trước khi gửi. Nhờ Claude Code: "Đọc `src/data/ai.ts`, `src/data/aiGia.ts` và kiểu MonAIDoan, KetQuaAI trong `src/types.ts`. Viết `src/data/aiSupabase.ts` gọi Edge Function `scan-food`, trả về `KetQuaAI<MonAIDoan[]>`; mọi lỗi (hết lượt, mất mạng, JSON sai) trả `{ ok: false, thongBao }` bằng tiếng Việt, không ném lỗi; laGia là false. Rồi sửa dòng ai trong `src/data/index.ts`." Kiểm tra: màn Chụp ảnh không còn banner vàng "giả lập", chụp 1 món thật ra đúng tên.
+- C thử lại 30 ảnh qua app thật và báo tỉ lệ đúng trước tối 11/12.
+- **Không bắt buộc:** các hàm AI lặp lại phần kiểm tra đăng nhập, CORS, giới hạn lượt và kiểm JSON. B có thể gộp thành 1 hàm `ai` nhận tham số task (scan-food, uoc-tinh, goi-y-loc…) để chỉ viết phần này một lần; C viết phần xử lý riêng của từng task.
 
-Nếu Gemini báo lỗi 429: đã chạm giới hạn gói miễn phí, chờ vài phút rồi thử lại; khi thử 30 ảnh, chụp cách nhau vài giây.
+Lỗi 429 nghĩa là model đang dùng đã hết lượt của gói miễn phí; chuỗi model sẽ tự chuyển sang model kế. Nếu cả chuỗi đều hết lượt thì chờ vài phút. Khi thử 30 ảnh, chụp cách nhau vài giây. Dev và prod dùng chung một key nên chung hạn mức: tránh test hàng loạt trên dev vào 14–15/12.
 
-## Việc 8 (12–13/12, nếu nhóm chốt làm): Fridge Scanner
+## Việc 8 (11/12): Hàm uoc-tinh và goi-y-loc
 
-Dùng lại cách làm của `scan-food` với prompt của C (`supabase/functions/scan-fridge/prompt.md`): Gemini trả danh sách nguyên liệu → người dùng sửa nếu sai → tìm món tự nấu trong bảng `foods` có đủ nguyên liệu (so với cột `nguyen_lieu`), ưu tiên món bù phần còn thiếu trong ngày; liệt kê thêm món chỉ thiếu 1 nguyên liệu.
+Làm giống `scan-food`: dùng `_shared/llm.ts`, kiểm tra JSON, giới hạn lượt gọi, CORS; chỉ người đã đăng nhập (kể cả ẩn danh) được gọi; Gemini key chỉ nằm trong Secrets. Prompt và ví dụ JSON do C viết.
 
-## Việc 9 (15–18/12): Giữ dữ liệu an toàn đến ngày nộp
+- **uoc-tinh:** nhận câu tự do nhiều phần, ví dụ "2 trứng chiên + 1 chén cơm"; trả danh sách phần, mỗi phần có tên, số lượng, kcal, protein, carb, fat, `la_uoc_tinh`. Trang web tra foods và user_foods trước, chỉ gửi AI phần không tìm thấy. Hàm này cũng nhận câu What-if.
+- **goi-y-loc** (nút ✦ AI gợi ý): nhận một câu như "muốn món nhiều đạm, ít béo", trả JSON bộ lọc gồm loai, phong_cach, dinh_duong, sap_xep, tu_kho, tim, hieu_la, tu_choi. Chặn câu hỏi y tế trước khi gọi AI. Lỗi thì trang web tự lọc bằng từ khóa.
+- Đưa lên dev: `supabase functions deploy uoc-tinh` và `supabase functions deploy goi-y-loc`.
 
-- **15/12:** xuất dữ liệu prod ra file: **Table Editor** → từng bảng → **Export** → CSV. Lưu vào Google Drive của nhóm, **không** commit (có thể chứa dữ liệu người dùng thử).
-- **15–18/12:** Supabase Free tạm dừng project nếu ít hoạt động khoảng 1 tuần. Mỗi ngày mở link demo và thao tác một lần. Trước buổi pitch, vào dashboard kiểm tra project đang chạy; nếu bị tạm dừng thì bấm khôi phục (mất vài phút).
+## Việc 9 (12–13/12, chọn tối 11/12): Phần nâng cao
+
+Chỉ làm khi phần chính đã chạy trên link web. Nguyên tắc: AI chỉ nhận diện hoặc chọn mã có sẵn; số dinh dưỡng và hạn dùng lấy từ bảng, không lấy từ AI. Mỗi hàm làm giống Việc 7, prompt của C.
+
+- **scan-kho** (nhập Kho bằng ảnh): một hàm, 3 chế độ: hóa đơn, ảnh đồ mới mua, kiểm kê tủ lạnh. Gemini chỉ được trả mã nguyên liệu có trong foods, số lượng, đơn vị, độ tự tin; dòng không phải thực phẩm trả null. AI không đọc hạn in trên bao bì. Chỉ ghi vào `kho_lo` sau khi người dùng xác nhận.
+- **scan-menu** (menu quán): nhận ảnh menu, trả danh sách món kèm giá in trên menu (chỉ để hiện). Món khớp foods dùng số của D, món lạ kèm số ước tính (`la_uoc_tinh = true`). Trang web xếp Nên chọn / Được / Không hợp bằng Meal Picker.
+- **tao-cong-thuc** (công thức AI): nhận nguyên liệu người dùng muốn nấu; AI trả tên món, mã nguyên liệu + lượng, các bước; app tự tính kcal từ foods. Lưu vào recipes (`nguon = ai`) để lần sau không gọi AI.
+- **Trợ lý chat:** làm sau cùng, chỉ khi xong phần chính; hướng dẫn riêng khi đến lúc.
+- **Nhắc hạn dùng bằng thông báo đẩy (Web Push):** làm cuối cùng, bỏ nếu không kịp. Edge Function `nhac-han-dung` chạy theo giờ bằng pg_cron, gửi thông báo nếu có đồ sắp hết hạn. Cần bảng `push_subscriptions` và cột nhắc hạn trong profiles. Khóa VAPID để trong Secrets như Gemini key, không đặt vào biến `VITE_`. Cảnh báo hạn dùng trong app vẫn có (A làm).
+
+## Việc 10 (14–18/12): Giữ dữ liệu an toàn đến ngày nộp
+
+- 15/12: xuất dữ liệu prod ra file: Table Editor → từng bảng → Export → CSV. Lưu vào Google Drive của nhóm, không commit (có thể chứa dữ liệu người dùng thử).
+- 15–18/12: Supabase Free tạm dừng project nếu ít hoạt động khoảng 1 tuần. Mỗi ngày mở link demo và thao tác một lần. Trước buổi pitch, vào dashboard kiểm tra project đang chạy; nếu bị tạm dừng thì bấm khôi phục (mất vài phút).
 - Trước 14/12 và buổi pitch: tăng giới hạn đăng nhập ẩn danh (mục 1.2).

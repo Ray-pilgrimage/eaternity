@@ -7,13 +7,13 @@ Lịch chi tiết từng người: [`docs/plan.md`](../plan.md).
 
 ## 0. Đang ở đâu, bắt đầu từ đâu (cập nhật 7/12)
 
-**Nhóm đã chốt v2 (Kho thông minh, không ngân sách).** Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước: file đó ghi trạng thái, lịch từ 8/12 và phần thay đổi của từng người. Chỗ nào khác các hướng dẫn cũ thì làm theo file đó.
+**Nhóm đã chốt v2 (Kho thông minh, không ngân sách).** A, B, C đọc file của mình từ trên xuống: phần v2 đã gộp vào, các việc đánh số theo thứ tự thời gian. D đọc thêm [v2-cap-nhat.md](v2-cap-nhat.md).
 
 PR [#6](https://github.com/npunnie/eaternity/pull/6) đến [#10](https://github.com/npunnie/eaternity/pull/10) đã vào `main` (qua [#14](https://github.com/npunnie/eaternity/pull/14)): Hồ sơ, Nhật ký, công thức mục tiêu (bản tạm), Tổng quan, Chụp ảnh (AI giả lập). Các màn hình chạy bằng **dữ liệu tạm trên trình duyệt** và **AI giả lập**, nên B và C không phải chờ nhau.
 
 **Cách duyệt một PR trên GitHub:** mở link PR → tab **Files changed** → đọc → bấm **Review changes** → chọn **Approve** (đồng ý) hoặc **Request changes** (cần sửa, ghi lý do) → **Submit review**. Có câu hỏi thì bấm dấu **+** cạnh dòng code để bình luận ngay dòng đó.
 
-**Hỏi AI "giờ làm gì":** trợ lý AI không tự biết nhóm đang ở đâu. Đính kèm file này, `v2-cap-nhat.md` và file của vai trò mình (B: Claude Code tự đọc được repo, chỉ cần nói "đọc `docs/huong-dan/00-chung.md`, `v2-cap-nhat.md` và `B-database-ai.md`"; C: xem mục "Cách hỏi trợ lý AI" trong file của C), rồi nói mình là ai và đang ở việc nào.
+**Hỏi AI "giờ làm gì":** trợ lý AI không tự biết nhóm đang ở đâu. Đính kèm file này và file của vai trò mình (B: Claude Code tự đọc được repo, chỉ cần nói "đọc `docs/huong-dan/00-chung.md` và `B-database-ai.md`"; C: xem mục "Cách hỏi trợ lý AI" trong file của C), rồi nói mình là ai và đang ở việc nào.
 
 ## 1. Tạo tài khoản gì, để làm gì
 
