@@ -1,6 +1,8 @@
 # Hướng dẫn cho B – Database, logic, AI
 
 > **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+>
+> **Cập nhật tối 7/12:** Việc 5 (Meal Picker) và logic Kho chuyển sang A; C viết prompt và kiểm JSON cho hàm AI; Web Push làm cuối. Supabase xong trưa 8/12, mốc kiểm tra tối 9/12. Xem mục cuối của [v2-cap-nhat.md](v2-cap-nhat.md).
 
 Đọc [00-chung.md](00-chung.md) trước. B giữ các "chìa khóa" của dự án, nên đọc kỹ phần 3 về API key.
 

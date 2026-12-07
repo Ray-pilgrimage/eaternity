@@ -1,6 +1,8 @@
 # Hướng dẫn cho A – Giao diện và deploy
 
 > **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+>
+> **Cập nhật tối 7/12:** A nhận thêm logic Kho, Meal Picker, Đi chợ (`src/lib/kho.ts`, `mealPicker.ts`, `diCho.ts`). Xem mục cuối của [v2-cap-nhat.md](v2-cap-nhat.md).
 
 Đọc [00-chung.md](00-chung.md) trước. Mọi việc dưới đây làm trên nhánh riêng và mở PR.
 

@@ -1,6 +1,8 @@
 # Hướng dẫn cho C – Prompt AI và công thức dinh dưỡng
 
 > **Cập nhật 7/12:** nhóm đã chốt v2. Đọc [v2-cap-nhat.md](v2-cap-nhat.md) trước; chỗ nào khác file này thì làm theo file đó.
+>
+> **Cập nhật tối 7/12:** C phụ B phần hàm AI: viết prompt.md và ví dụ JSON trả về cho scan-food, uoc-tinh, goi-y-loc. Xem mục cuối của [v2-cap-nhat.md](v2-cap-nhat.md).
 
 Đọc [00-chung.md](00-chung.md) trước. C có ba việc chính:
 1. **Prompt và đánh giá AI:** viết câu lệnh cho Gemini để nhận diện món ăn (Food Scanner) và nguyên liệu (Fridge Scanner), đo độ chính xác.

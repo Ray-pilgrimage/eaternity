@@ -15,9 +15,9 @@ Nhóm đã chốt v2 (Kho thông minh, không ngân sách): không làm việc r
 
 ### Lịch từ 8/12
 
-- 8/12. A: Nhật ký chia bữa, ô chat ở nút +. B: Supabase, Gemini key, các bảng. C: chốt công thức (PR mới), prompt ước tính nhiều phần. D: sửa Sheet theo phần mới ở tab D.
+- 8/12. A: Nhật ký chia bữa, ô chat ở nút +. B: Supabase (xong trưa 8/12), Gemini key, các bảng. C: chốt công thức (PR mới), prompt ước tính nhiều phần. D: sửa Sheet theo phần mới ở tab D.
 - 9/12. A: Gợi ý món và Bộ lọc. B: lớp dữ liệu Supabase, nạp món. C: script kiểm tra dữ liệu, Food Scanner trên 10 ảnh. D: 30 ảnh món.
-- 10/12. A: Kho và Đi chợ. B: logic Kho (trừ Kho, đủ hay thiếu đồ), Meal Picker. C: Food Scanner 30 ảnh, prompt AI gợi ý và 20 câu thử. D: sửa dữ liệu theo ghi chú của C.
+- 10/12. A: Kho và Đi chợ, logic kho.ts, mealPicker.ts, diCho.ts (chuyển từ B, xem mục cuối). B: nối các bảng vào logic đó. C: Food Scanner 30 ảnh, prompt AI gợi ý và 20 câu thử. D: sửa dữ liệu theo ghi chú của C.
 - 11/12. A: nối AI thật vào Chụp ảnh và ô chat. B: các hàm scan-food, uoc-tinh, goi-y-loc. C: đo tỉ lệ đúng trên link web. D: dùng thử, ghi lỗi. Tối 11/12: chọn phần AI nâng cao (hóa đơn, ảnh tủ lạnh, công thức AI, menu quán).
 - 12–13/12: làm phần nâng cao đã chọn. 14–15/12: sửa lỗi, chốt.
 
@@ -26,9 +26,10 @@ Nhóm đã chốt v2 (Kho thông minh, không ngân sách): không làm việc r
 Giao diện theo demo v2; màu sắc và trang trí còn có thể đổi.
 
 - Nhật ký: chia 4 bữa (sáng, trưa, tối, phụ), mỗi bữa có nút + Thêm. Calo 7 ngày nằm cuối trang, nút "Xem chi tiết" mở cửa sổ riêng.
-- Nút + là ô chat "Mình đã ăn gì?": gõ tự do như "2 trứng chiên + 1 chén cơm", ra kcal từng phần và tổng, rồi Ghi vào bữa hoặc Lưu vào danh sách món. Có chọn bữa, chụp ảnh, thêm nước, "Ăn lại".
-- Gợi ý món: hiện đủ món; chip Tất cả / Ăn ngoài / Tự nấu; ô "Nấu từ Kho"; nút Bộ lọc mở cửa sổ riêng (loại món, phong cách, dinh dưỡng, sắp xếp); nút ✦ AI gợi ý. Thẻ món có Ăn món này / Nấu món này / Thêm vào Đi chợ, Ghi đã ăn, Cách nấu. Phần này thay cho v2-4: không còn tab Lên món riêng.
-- Kho: 2 tab Đang có và Đi chợ. Không hiện đồ co_san (gạo, gia vị, hành tỏi).
+- Nút + là ô chat "Mình đã ăn gì?": gõ tự do như "2 trứng chiên + 1 chén cơm", ra kcal từng phần và tổng, rồi Ghi vào bữa hoặc Lưu vào danh sách món. Có chọn bữa, chụp ảnh, thêm nước. Không làm "Ăn lại". Khi AI quét món, khẩu phần có Nửa / 1 / 1,5 / 2 / 3 phần và ô nhập số (0,25 đến 20).
+- Gợi ý món: hiện đủ món; chip Tất cả / Ăn ngoài / Tự nấu; ô "Nấu từ Kho"; nút Bộ lọc mở cửa sổ riêng (loại món, phong cách, dinh dưỡng, sắp xếp); nút ✦ AI gợi ý. Bấm vào thẻ món (ở Gợi ý món, menu quán, Lên món) mở cửa sổ phóng to có kcal, % mục tiêu ngày, thanh protein/carb/fat, kcal còn lại sau khi ăn; nút Ăn món này / Nấu món này / Thêm vào Đi chợ nằm trong cửa sổ đó.
+- Lên món: 2 tab Tự nấu (công thức, như v2-4) và Ăn ngoài (ô tìm món, chọn ngày hôm nay/ngày mai và bữa, Thêm vào thực đơn). Món ăn ngoài trong thực đơn có nút Ăn thay cho Nấu.
+- Kho: 2 tab Đang có và Đi chợ. Không hiện đồ co_san (gạo, gia vị, hành tỏi). Thêm đồ bằng tay: chọn số lượng trước khi thêm (ví dụ 4 hộp sữa), hạn dùng tự điền.
 - Nhập kho và cảnh báo hạn dùng: giữ như v2-2, v2-3. Thông báo đẩy làm sau cùng, chỉ khi còn thời gian.
 - Thứ tự: Nhật ký và ô chat, Gợi ý món, Kho và Đi chợ, nối AI thật, rồi phần nâng cao.
 
@@ -53,7 +54,7 @@ Giao diện theo demo v2; màu sắc và trang trí còn có thể đổi.
 - uoc-tinh nhận câu tự do nhiều phần, ví dụ "2 trứng chiên + 1 chén cơm", trả danh sách phần, mỗi phần có tên, số lượng, kcal, protein, carb, fat, la_uoc_tinh. Trang web tra foods và user_foods trước, chỉ gửi AI phần không tìm thấy.
 - Hàm mới goi-y-loc cho nút ✦ AI gợi ý: nhận một câu như "muốn món nhiều đạm, ít béo", trả JSON bộ lọc gồm loai, phong_cach, dinh_duong, sap_xep, tu_kho, tim, hieu_la, tu_choi. Chặn câu hỏi y tế trước khi gọi AI. Prompt do C viết. Dùng chung _shared/llm.ts như các hàm khác; lỗi thì trang web tự lọc bằng từ khóa.
 - Không bắt buộc: các hàm AI đang lặp lại phần kiểm tra đăng nhập, CORS, giới hạn lượt và kiểm JSON. B có thể gộp thành 1 hàm nhận tham số task (scan-food, uoc-tinh, goi-y-loc…) để chỉ viết phần này một lần.
-- Thứ tự: bảng và kho.ts, scan-food và uoc-tinh, Meal Picker và Đi chợ, goi-y-loc, rồi phần nâng cao chốt tối 11/12.
+- Thứ tự: bảng và lớp dữ liệu, scan-food và uoc-tinh, goi-y-loc, rồi phần nâng cao chốt tối 11/12. Logic Kho, Meal Picker, Đi chợ do A viết (xem mục cuối).
 
 ## C: prompt, công thức, kiểm tra dữ liệu
 
@@ -75,3 +76,32 @@ Bảng món vẫn là một Sheet, nguyên liệu nhập chung với loai = nguy
 - Nhãn chỉ dùng: chay, nhieu_dam, it_dau_mo, nhieu_rau, nhieu_duong, do_uong, an_sang, mon_tay. Bỏ healthy, it_kcal, it_carb.
 - Tên trong cột nguyen_lieu phải giống hệt tên một dòng nguyên liệu.
 - Danh sách lỗi cụ thể theo từng tab của Sheet nằm ở Google Doc, tab "D · v2 – Kho thông minh", phần tô vàng cuối tab.
+
+## Cập nhật tối 7/12: giảm việc cho B
+
+B đang cài công cụ và tạo Supabase, dự kiến xong **trưa 8/12**. Để B tập trung vào Supabase, bảng và hàm AI, nhóm chia lại như sau.
+
+### 1. A viết logic Kho, Meal Picker, Đi chợ
+
+- A chuyển logic đã chạy trong demo sang `src/lib/kho.ts`, `src/lib/mealPicker.ts`, `src/lib/diCho.ts`, kèm test như các file `src/lib/*.test.ts` hiện có.
+- Các hàm chỉ nhận dữ liệu và trả kết quả, không gọi Supabase. B chỉ cần nối dữ liệu từ bảng vào.
+- Nội dung: trừ Kho theo lô hết hạn trước; món đủ đồ hay thiếu gì; chấm điểm Meal Picker (giữ trọng số v2-2, món đủ đồ xếp trước khi bật Nấu từ Kho); danh sách Đi chợ từ plan_items trừ đồ đang có và đồ co_san.
+- Việc 5 (Meal Picker) và phần logic Kho trong lịch của B chuyển sang A. C vẫn duyệt trọng số và viết test như cũ.
+
+### 2. C phụ B làm hàm AI
+
+- C viết phần prompt và kiểm JSON vào/ra cho hàm AI (scan-food, uoc-tinh, goi-y-loc): mỗi task một file `prompt.md` và một ví dụ JSON trả về.
+- B lo phần chạy trên Supabase: đăng nhập, giới hạn lượt, gọi Gemini bằng key trong Secrets. Nếu B gộp các hàm thành một hàm `ai` nhận tham số task thì C viết phần xử lý riêng của từng task trong đó.
+- Gemini key chỉ nằm trong Supabase Secrets. Không đặt thành biến `VITE_`, không commit.
+
+### 3. Cắt phạm vi
+
+- Thông báo đẩy (Web Push): làm cuối cùng, bỏ nếu không kịp. Cảnh báo hạn dùng trong app vẫn làm.
+- Trợ lý chat (trong demo): chỉ làm sau khi xong phần chính (Nhật ký, Gợi ý món, Kho, Đi chợ, AI thật).
+
+### Lịch B mới
+
+- Trưa 8/12: Supabase chạy, gửi A 2 giá trị `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY`; Gemini key đã lưu vào Secrets.
+- 8–9/12: tạo bảng (theo mục "B: database" ở trên), nạp dữ liệu món, lớp dữ liệu Supabase trong `src/data/`.
+- 10–11/12: scan-food, uoc-tinh, goi-y-loc (prompt của C).
+- **Mốc kiểm tra tối 9/12:** nếu B chưa xong bảng và lớp dữ liệu, cả nhóm bàn lại; bỏ bớt phần nâng cao trước, không bỏ phần chính.
