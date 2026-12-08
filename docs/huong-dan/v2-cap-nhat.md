@@ -54,7 +54,7 @@ Giao diện theo demo v2; màu sắc và trang trí còn có thể đổi.
 ### Hàm AI
 
 - uoc-tinh nhận câu tự do nhiều phần, ví dụ "2 trứng chiên + 1 chén cơm", trả danh sách phần, mỗi phần có tên, số lượng, kcal, protein, carb, fat, la_uoc_tinh. Trang web tra foods và user_foods trước, chỉ gửi AI phần không tìm thấy.
-- Hàm mới goi-y-loc cho nút ✦ AI gợi ý: nhận một câu như "muốn món nhiều đạm, ít béo", trả JSON bộ lọc gồm loai, phong_cach, dinh_duong, sap_xep, tu_kho, tim, hieu_la, tu_choi. Chặn câu hỏi y tế trước khi gọi AI. Prompt do C viết. Dùng chung _shared/llm.ts như các hàm khác; lỗi thì trang web tự lọc bằng từ khóa.
+- Hàm mới goi-y-loc cho nút ✦ AI gợi ý: nhận một câu như "muốn món nhiều đạm, ít béo", trả JSON bộ lọc gồm dang_mon, phong_cach, dinh_duong, sap_xep, tu_kho, tim, hieu_la, tu_choi. Chặn câu hỏi y tế trước khi gọi AI. Prompt do C viết. Dùng chung _shared/llm.ts như các hàm khác; lỗi thì trang web tự lọc bằng từ khóa.
 - Không bắt buộc: các hàm AI đang lặp lại phần kiểm tra đăng nhập, CORS, giới hạn lượt và kiểm JSON. B có thể gộp thành 1 hàm nhận tham số task (scan-food, uoc-tinh, goi-y-loc…) để chỉ viết phần này một lần.
 - Thứ tự: bảng và lớp dữ liệu, scan-food và uoc-tinh, goi-y-loc, rồi phần nâng cao chốt tối 11/12. Logic Kho, Meal Picker, Đi chợ do A viết (xem mục cuối).
 
@@ -62,7 +62,7 @@ Giao diện theo demo v2; màu sắc và trang trí còn có thể đổi.
 
 - Công thức (Việc 2 tab chính): PR #8 đã vào main với bản tạm. C chốt 3 chỗ "CHỜ C" và điền nguồn trên nhánh mới tạo từ main (ví dụ feat/chot-cong-thuc), rồi mở PR mới.
 - Prompt ước tính (Việc 9 tab chính): thêm câu nhiều phần và số lượng, ví dụ "2 trứng", "nửa tô bún bò + 1 ly trà sữa". Bộ thử: 20 câu nhiều phần và 20 tên món lạ. Đo: tách đúng bao nhiêu phần, kcal lệch bao nhiêu %.
-- Prompt AI gợi ý (mới, cho hàm goi-y-loc): trả JSON gồm loai (com, nuoc, banh, nhe, uong), phong_cach (viet, tay, healthy, ngot, chay), dinh_duong (dam, itkcal, itbeo), sap_xep (hop, kcal, dam), tu_kho (true hoặc false), tim (từ khóa tên món), hieu_la (câu ngắn: AI hiểu thế nào), tu_choi (lý do, nếu từ chối).
+- Prompt AI gợi ý (mới, cho hàm goi-y-loc): trả JSON gồm dang_mon (com, nuoc, banh, nhe, uong; không phải cột loai của bảng món), phong_cach (viet, tay, healthy, ngot, chay), dinh_duong (dam, itkcal, itbeo), sap_xep (hop, kcal, dam), tu_kho (true hoặc false), tim (từ khóa tên món), hieu_la (câu ngắn: AI hiểu thế nào), tu_choi (lý do, nếu từ chối).
 - 20 câu thử cho AI gợi ý: 12 câu bình thường, 4 câu khó hiểu (phải để trống bộ lọc, không đoán), 4 câu y tế hoặc ngoài chủ đề (phải trả tu_choi). Lưu vào supabase/functions/goi-y-loc/prompt.md, mở PR cho B.
 - Healthy không còn là nhãn: app tự tính từ số (không phải đồ uống, tối đa 500 kcal, fat tối đa 15 g, protein từ 15 g hoặc nhiều rau). C kiểm tra ngưỡng này có hợp lý không.
 - Script kiểm tra dữ liệu: thêm nhãn mon_tay; nhom chỉ nhận co_san hoặc để trống; dòng nguyên liệu (trừ co_san) phải có so_ngay_bao_quan; bỏ kiểm tra gia_vnd.
