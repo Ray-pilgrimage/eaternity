@@ -1,5 +1,7 @@
 # Cập nhật v2 (7/12)
 
+> **A, B, C không cần đọc file này nữa:** phần v2 đã gộp vào file riêng của từng người ([A](A-giao-dien-deploy.md), [B](B-database-ai.md), [C](C-ai-cong-thuc-du-lieu.md)). File này còn dùng cho D.
+
 Nhóm đã chốt **v2: Kho thông minh, không ngân sách**. File này ghi phần thay đổi so với các hướng dẫn cũ trong thư mục này; chỗ nào khác thì làm theo file này. Cùng nội dung có trong Google Doc của nhóm (phần tô vàng cuối các tab). Các mục v2-1 đến v2-5 nhắc tới bên dưới là mục trong tab "v2 – Kho thông minh" của Google Doc.
 
 Giao diện tham khảo: [demo v2](https://claude.ai/artifact/AVD4qdn3DBSVaDEPHqPgMT).
