@@ -187,6 +187,15 @@ export const vi = {
         canhBaoBMR:
           'Mức giảm cân chuẩn sẽ làm năng lượng xuống dưới mức cơ thể cần khi nghỉ (BMR), nên app giữ ở mức BMR. Muốn giảm nhanh hơn, hãy hỏi chuyên gia.',
         congThucTam: 'Công thức Mifflin-St Jeor, đang chờ nhóm kiểm nguồn.',
+        oKcal: 'Mục tiêu kcal mỗi ngày (sửa được)',
+        goiY: (kcal: string) => `Gợi ý ${kcal} kcal`,
+        veGoiY: 'Về mức gợi ý',
+        duoiBMR: (bmr: string) => `Thấp hơn mức năng lượng cơ bản (BMR ${bmr} kcal). Ăn dưới mức này lâu ngày có thể không an toàn.`,
+        hoiLaiTitle: 'Bạn chắc chứ?',
+        hoiLai: (kcal: string, bmr: string) =>
+          `Mục tiêu ${kcal} kcal thấp hơn mức năng lượng cơ bản của bạn (BMR ${bmr} kcal). Ăn dưới mức này lâu ngày có thể không an toàn.`,
+        chinhLai: 'Chỉnh lại',
+        vanGiu: 'Vẫn giữ',
         luuTam: 'Hồ sơ đang lưu trên trình duyệt này; đổi máy hoặc xóa dữ liệu trình duyệt sẽ mất.',
       },
     },

@@ -69,10 +69,7 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 
 - Tạo nhánh mới từ main: trong Terminal của VS Code, gõ lần lượt `git checkout main`, rồi `git pull`, rồi `git checkout -b feat/chot-cong-thuc`.
 - Mở `src/lib/nutrition.ts` và `src/lib/nutrition.test.ts`. Tự tính tay lại 2 ví dụ trong test (ví dụ nam, 20 tuổi, 170 cm, 60 kg → BMR = 10×60 + 6,25×170 − 5×20 + 5 = 1.567,5 kcal) xem có khớp không.
-- Chốt 3 chỗ ghi "CHỜ C" trong file:
-  - Giảm cân trừ bao nhiêu kcal (tài liệu ghi 300–500, đang tạm 400).
-  - Nước bao nhiêu ml/kg (tài liệu ghi 30–35, đang tạm 33).
-  - Khi mục tiêu thấp hơn BMR: chỉ cảnh báo, hay giữ ở mức BMR như bản tạm. Lưu ý: người ít vận động chọn giảm cân gần như luôn rơi vào trường hợp này.
+- 3 số đã được nhóm chốt ngày 8/12, C không cần chốt nữa: giảm cân −400 kcal; nước 33 ml/kg; mục tiêu tự động không xuống dưới BMR, người dùng tự sửa mục tiêu thấp hơn BMR thì ô báo đỏ và app hỏi lại trước khi lưu. C chỉ cần tìm nguồn cho các số này.
 - Tìm nguồn cho Mifflin-St Jeor, hệ số vận động, protein g/kg, nước ml/kg; ghi vào mấy dòng "Nguồn (C điền)" ở đầu file, để dùng khi pitch.
 - Kiểm tra ngưỡng "healthy": app tự tính món healthy từ số (không phải đồ uống, tối đa 500 kcal, fat tối đa 15 g, protein từ 15 g hoặc nhiều rau). Ngưỡng nào chưa hợp lý thì ghi vào mô tả PR.
 - Sửa số nếu cần, sửa test cho khớp, rồi chạy `npm test`. Có thể hỏi trợ lý: "Đổi giảm cân thành −500 kcal trong `src/lib/nutrition.ts` và sửa test trong `nutrition.test.ts` cho khớp, giải thích từng thay đổi."

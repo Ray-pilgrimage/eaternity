@@ -21,6 +21,8 @@ export const monMau: MonAn[] = [
   dong({ id: 'mau-xoi-ga', dangMon: 'com', ten: 'Xôi gà', khauPhan: '1 gói', khauPhanG: 250, kcal: 480, proteinG: 20, carbG: 70, fatG: 13, khuVuc: 'an_ngoai', nhan: ['an_sang'] }),
   dong({ id: 'mau-com-chay', dangMon: 'com', ten: 'Cơm chay thập cẩm', khauPhan: '1 dĩa', khauPhanG: 400, kcal: 520, proteinG: 16, carbG: 80, fatG: 14, khuVuc: 'an_ngoai', nhan: ['chay', 'nhieu_rau'] }),
   dong({ id: 'mau-tra-sua', dangMon: 'uong', ten: 'Trà sữa trân châu', khauPhan: '1 ly 500 ml', khauPhanG: 500, kcal: 350, proteinG: 3, carbG: 60, fatG: 10, khuVuc: 'an_ngoai', nhan: ['do_uong', 'nhieu_duong'] }),
+  dong({ id: 'mau-goi-ga', dangMon: 'nhe', ten: 'Gỏi gà xé phay', khauPhan: '1 dĩa', khauPhanG: 300, kcal: 320, proteinG: 30, carbG: 20, fatG: 10, khuVuc: 'an_ngoai', nhan: ['nhieu_dam', 'nhieu_rau', 'it_dau_mo'] }),
+  dong({ id: 'mau-com-ca-hap', dangMon: 'com', ten: 'Cơm cá basa hấp (ít cơm)', khauPhan: '1 phần', khauPhanG: 350, kcal: 390, proteinG: 28, carbG: 45, fatG: 9, khuVuc: 'an_ngoai', nhan: ['nhieu_dam', 'it_dau_mo'] }),
   dong({ id: 'mau-sua-chua', dangMon: 'nhe', ten: 'Sữa chua không đường', khauPhan: '1 hộp', khauPhanG: 100, kcal: 70, proteinG: 4, carbG: 6, fatG: 3, khuVuc: 'an_ngoai', nhan: ['an_sang'] }),
 
   // Tự nấu

@@ -54,6 +54,16 @@ describe('mục tiêu mỗi ngày', () => {
     expect(kq.daGiuMucBMR).toBe(true)
     expect(kq.mucTieu.kcal).toBe(1227)
   })
+  it('người dùng tự sửa mục tiêu: macro tính theo số mới, thấp hơn BMR thì báo', () => {
+    const nu = { ...nam20, gioiTinh: 'nu' as const, chieuCaoCm: 158, canNangKg: 50, mucVanDong: 'it' as const, mucTieu: 'giam_can' as const }
+    const kq = tinhMucTieu({ ...nu, kcalTuChon: 1100 })
+    expect(kq.mucTieu.kcal).toBe(1100)
+    expect(kq.kcalGoiY).toBe(1227)
+    expect(kq.duoiBMR).toBe(true)
+    expect(kq.mucTieu.fatG).toBe(31) // 25% × 1100 / 9
+    expect(tinhMucTieu({ ...nu, kcalTuChon: 1500 }).duoiBMR).toBe(false)
+    expect(tinhMucTieu(nu).duoiBMR).toBe(false)
+  })
   it('còn lại có thể âm khi ăn vượt', () => {
     expect(conLai({ kcal: 2000, proteinG: 70, carbG: 250, fatG: 60 }, { kcal: 2100, proteinG: 50, carbG: 300, fatG: 40 })).toEqual({
       kcal: -100,

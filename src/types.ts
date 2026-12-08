@@ -55,6 +55,8 @@ export type HoSo = {
   mucVanDong: MucVanDong // muc_van_dong
   mucTieu: MucTieu // muc_tieu
   cheDoAn: CheDoAn // che_do_an
+  /** Mục tiêu kcal người dùng tự sửa; null hoặc không có = theo gợi ý của công thức. */
+  kcalTuChon?: number | null // kcal_tu_chon
 }
 
 // ---------- Bảng foods (và user_foods) ----------

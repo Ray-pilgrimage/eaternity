@@ -9,6 +9,7 @@ const hopLe: HoSoNhap = {
   mucVanDong: 'vua',
   mucTieu: 'giu_can',
   cheDoAn: 'binh_thuong',
+  kcalTuChon: '',
 }
 
 describe('đọc số', () => {
@@ -35,6 +36,15 @@ describe('kiemTraHoSo', () => {
     const doc = kiemTraHoSo(sangNhap(cu)).hoSo
     expect(doc).toEqual(hoSo)
     expect(doc).not.toHaveProperty('nganSachNgay')
+  })
+
+  it('mục tiêu tự sửa: trống = theo gợi ý, số nguyên 800–5.000, lưu rồi đọc lại được', () => {
+    expect(kiemTraHoSo(hopLe).hoSo?.kcalTuChon).toBeNull()
+    const { hoSo } = kiemTraHoSo({ ...hopLe, kcalTuChon: '1100' })
+    expect(hoSo?.kcalTuChon).toBe(1100)
+    expect(kiemTraHoSo(sangNhap(hoSo!)).hoSo).toEqual(hoSo)
+    expect(kiemTraHoSo({ ...hopLe, kcalTuChon: '300' }).loi.kcalTuChon).toBeTruthy()
+    expect(kiemTraHoSo({ ...hopLe, kcalTuChon: 'abc' }).loi.kcalTuChon).toBeTruthy()
   })
 
   it('chặn số ngoài khoảng (gõ nhầm 600 kg)', () => {

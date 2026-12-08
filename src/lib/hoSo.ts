@@ -14,6 +14,8 @@ export type HoSoNhap = {
   mucVanDong: MucVanDong | ''
   mucTieu: MucTieu | ''
   cheDoAn: CheDoAn
+  /** Ô mục tiêu kcal; chuỗi rỗng = theo gợi ý. */
+  kcalTuChon: string
 }
 
 export type LoiHoSo = Partial<Record<keyof HoSo, string>>
@@ -26,6 +28,7 @@ export const hoSoTrong: HoSoNhap = {
   mucVanDong: '',
   mucTieu: '',
   cheDoAn: 'binh_thuong',
+  kcalTuChon: '',
 }
 
 // Khoảng hợp lệ: chặn gõ nhầm (170 kg thay vì 70 kg), không phải ngưỡng y khoa.
@@ -33,6 +36,7 @@ export const gioiHan = {
   tuoi: { min: 15, max: 60 },
   chieuCaoCm: { min: 120, max: 220 },
   canNangKg: { min: 30, max: 200 },
+  kcalTuChon: { min: 800, max: 5000 },
 } as const
 
 // "60,5" → 60.5 (người Việt hay gõ dấu phẩy thập phân)
@@ -72,6 +76,11 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
   if (lNang) loi.canNangKg = lNang
   if (!nhap.mucVanDong) loi.mucVanDong = 'Chọn mức vận động'
   if (!nhap.mucTieu) loi.mucTieu = 'Chọn mục tiêu'
+  const kcalTuChon = nhap.kcalTuChon.trim() === '' ? null : docSoThapPhan(nhap.kcalTuChon)
+  if (kcalTuChon !== null) {
+    const lKcal = kiemTraKhoang(kcalTuChon, gioiHan.kcalTuChon, 'mục tiêu', ' kcal', true)
+    if (lKcal) loi.kcalTuChon = lKcal
+  }
 
   if (Object.keys(loi).length > 0) return { hoSo: null, loi }
   return {
@@ -83,6 +92,7 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
       mucVanDong: nhap.mucVanDong as MucVanDong,
       mucTieu: nhap.mucTieu as MucTieu,
       cheDoAn: nhap.cheDoAn,
+      kcalTuChon,
     },
     loi,
   }
@@ -98,6 +108,7 @@ export function sangNhap(hoSo: HoSo): HoSoNhap {
     tuoi: String(hoSo.tuoi),
     chieuCaoCm: String(hoSo.chieuCaoCm),
     canNangKg: String(hoSo.canNangKg).replace('.', ','),
+    kcalTuChon: hoSo.kcalTuChon ? String(hoSo.kcalTuChon) : '',
   }
 }
 

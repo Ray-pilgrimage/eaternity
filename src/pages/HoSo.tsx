@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { EstimateNote } from '../components/EstimateNote'
+import { Modal } from '../components/Modal'
 import { TheMucTieu } from '../components/TheMucTieu'
 import {
   docHoSoDaLuu,
@@ -9,6 +10,7 @@ import {
   sangNhap,
   type CheDoAn,
   type GioiTinh,
+  type HoSo,
   type HoSoNhap,
   type LoiHoSo,
   type MucTieu,
@@ -27,6 +29,7 @@ export function HoSo() {
   })
   const [loi, setLoi] = useState<LoiHoSo>({})
   const [trangThai, setTrangThai] = useState<'' | 'daLuu' | 'conLoi'>('')
+  const [hoiLai, setHoiLai] = useState(false)
 
   function doi<K extends keyof HoSoNhap>(k: K, v: HoSoNhap[K]) {
     setNhap((cu) => ({ ...cu, [k]: v }))
@@ -34,16 +37,24 @@ export function HoSo() {
     setTrangThai('')
   }
 
-  // Mục tiêu cập nhật ngay khi gõ, chỉ khi cả form hợp lệ.
-  const xemTruoc = kiemTraHoSo(nhap).hoSo
+  // Mục tiêu cập nhật ngay khi gõ, chỉ khi cả form hợp lệ. Ô kcal gõ sai thì xem trước theo mức gợi ý.
+  const xemTruoc = kiemTraHoSo(nhap).hoSo ?? kiemTraHoSo({ ...nhap, kcalTuChon: '' }).hoSo
+  const kqXemTruoc = xemTruoc ? tinhMucTieu(xemTruoc) : null
+
+  function ghi(hoSo: HoSo) {
+    luuHoSo(hoSo)
+    setTrangThai('daLuu')
+    setHoiLai(false)
+  }
 
   function luu(e: React.FormEvent) {
     e.preventDefault()
     const kq = kiemTraHoSo(nhap)
     setLoi(kq.loi)
     if (kq.hoSo) {
-      luuHoSo(kq.hoSo)
-      setTrangThai('daLuu')
+      // Tự sửa mục tiêu thấp hơn BMR: hỏi lại trước khi lưu.
+      if (tinhMucTieu(kq.hoSo).duoiBMR) setHoiLai(true)
+      else ghi(kq.hoSo)
     } else {
       setTrangThai('conLoi')
     }
@@ -142,12 +153,40 @@ export function HoSo() {
         </form>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-10">
-          <TheMucTieu kq={xemTruoc ? tinhMucTieu(xemTruoc) : null} />
+          <TheMucTieu kq={kqXemTruoc} sua={{ value: nhap.kcalTuChon, onChange: (v) => doi('kcalTuChon', v), loi: loi.kcalTuChon }} />
           <p className="rounded-xl bg-brand-soft p-3 text-sm">{t.outOfScope}</p>
           <p className="text-xs text-muted">{f.luuTam}</p>
           <EstimateNote />
         </aside>
       </div>
+
+      <Modal open={hoiLai} onClose={() => setHoiLai(false)} title={f.hoiLaiTitle}>
+        <p className="text-sm">
+          {kqXemTruoc && f.hoiLai(kqXemTruoc.mucTieu.kcal.toLocaleString('vi-VN'), Math.round(kqXemTruoc.bmr).toLocaleString('vi-VN'))}
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setHoiLai(false)
+              setTimeout(() => document.getElementById('kcalTuChon')?.focus(), 0)
+            }}
+            className="rounded-xl bg-brand px-4 py-2.5 font-semibold text-white hover:bg-brand-strong"
+          >
+            {f.chinhLai}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const hs = kiemTraHoSo(nhap).hoSo
+              if (hs) ghi(hs)
+            }}
+            className="rounded-xl border border-red-600 px-4 py-2.5 font-semibold text-red-700 hover:bg-red-50"
+          >
+            {f.vanGiu}
+          </button>
+        </div>
+      </Modal>
     </>
   )
 }
