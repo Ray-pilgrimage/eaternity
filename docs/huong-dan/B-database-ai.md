@@ -116,7 +116,7 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 
 ### Danh sách bảng
 
-- **profiles, meal_logs, water_logs, scans:** chỉ chủ tài khoản đọc, ghi. `meal_logs` có cột `bua` (sang, trua, toi, phu). Không có cột ngân sách.
+- **profiles, meal_logs, water_logs, scans:** chỉ chủ tài khoản đọc, ghi. `meal_logs` có cột `bua` (sang, trua, toi, phu). Không có cột ngân sách. `profiles` có thêm cột `kcal_tu_chon` (số nguyên, để trống được): mục tiêu kcal người dùng tự sửa, ứng với `HoSo.kcalTuChon`.
 - **foods:** ai cũng đọc, không ai ghi từ trang web. Chứa cả món ăn và nguyên liệu (`loai = nguyen_lieu`). Có thêm cột `nhom` và `so_ngay_bao_quan`; không có `gia_vnd`, `quan`. Không tạo bảng nguyên liệu riêng.
 - **user_foods:** chỉ chủ tài khoản. Món người dùng lưu từ ô chat ở nút + và món AI ước tính đã được xác nhận. Cột giống foods, thêm `la_uoc_tinh`.
 - **kho_lo:** chỉ chủ tài khoản. Mã nguyên liệu, số lượng, hạn dùng, nguồn nhập. Mỗi lần nhập là một lô; cùng món mua 2 lần là 2 lô. Hạn dùng = ngày nhập + `so_ngay_bao_quan`, người dùng sửa được. Không phân biệt ngăn mát, ngăn đông, kệ.

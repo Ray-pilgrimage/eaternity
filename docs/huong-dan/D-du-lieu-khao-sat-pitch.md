@@ -59,6 +59,8 @@ Quy tắc chung:
 
 Nhãn chỉ dùng các giá trị: `chay`, `nhieu_dam`, `it_dau_mo`, `nhieu_rau`, `nhieu_duong`, `do_uong`, `an_sang`.
 
+**Cần có món đạt nhiều tiêu chí cùng lúc:** app cho lọc kết hợp, ví dụ nhiều đạm + ít kcal. Bảng món nên có ít nhất 5 món có protein từ 20 g **và** từ 400 kcal trở xuống (ví dụ gỏi gà, cá hấp, ức gà luộc, salad trứng), và vài món ít béo (fat từ 10 g trở xuống). Không có món nào đạt thì bộ lọc ra danh sách trống.
+
 ### 1.2. Lấy số liệu ở đâu
 
 - **Dinh dưỡng:** *Bảng thành phần thực phẩm Việt Nam* (Viện Dinh dưỡng) cho từng nguyên liệu. Với món ăn: ước lượng mỗi nguyên liệu trong 1 phần nặng bao nhiêu gam rồi cộng lại. Ghi cách tính vào cột `nguon`.
