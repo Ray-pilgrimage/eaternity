@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
 import { EstimateNote } from '../components/EstimateNote'
 import { Modal } from '../components/Modal'
 import { homNay, kho } from '../data'
+import { anMon, nauCongThuc } from '../data/hanhDong'
 import { vi } from '../i18n/vi'
 import { lapDanhSachDiCho } from '../lib/diCho'
 import { buaTheoGio, type Bua, type CachAn } from '../lib/goiYMon'
-import { tapCoSan, trangThaiCongThuc, truKho } from '../lib/kho'
+import { tapCoSan, trangThaiCongThuc } from '../lib/kho'
 import { chonMon, type GoiY, type LocDinhDuong, type TieuChiSapXep } from '../lib/mealPicker'
 import { tongDinhDuong } from '../lib/nhatKy'
 import { tinhMucTieu } from '../lib/nutrition'
@@ -27,7 +28,9 @@ export function GoiYMon() {
   const ngay = homNay()
   const [bua, setBua] = useState<Bua>(() => buaTheoGio(new Date().getHours()))
   const [cachAn, setCachAn] = useState<CachAn>('tat_ca')
-  const [nauTuKho, setNauTuKho] = useState(false)
+  // Mở từ thẻ "cần dùng ngay" ở Tổng quan (?kho=1): bật sẵn Nấu từ Kho.
+  const [thamSo] = useSearchParams()
+  const [nauTuKho, setNauTuKho] = useState(() => thamSo.get('kho') === '1')
   const [loc, setLoc] = useState<Loc>(locMacDinh)
   const [mo, setMo] = useState<'' | 'bua' | 'loc'>('')
   const [chiTiet, setChiTiet] = useState<GoiY | null>(null)
@@ -81,6 +84,12 @@ export function GoiYMon() {
         <h1 className="text-2xl font-bold lg:text-3xl">{t.title}</h1>
         <p className="mt-1 text-sm text-muted">{t.subtitle}</p>
       </div>
+      <Link
+        to="/len-mon"
+        className="self-start rounded-xl border border-brand bg-white px-4 py-2 text-sm font-semibold text-brand hover:bg-brand-soft"
+      >
+        {t.lenMon}
+      </Link>
 
       {loi && (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
@@ -329,18 +338,13 @@ function HopChiTiet(props: {
 
   const an = (monId: string, ten: string) =>
     lam(async () => {
-      await kho.themNhatKy({ ngay, bua, monId, soKhauPhan: 1, cachNhap: 'tay' })
+      await anMon(kho, monId, ngay, bua)
       return t.daGhi(ten, tenBua)
     })
 
   const nau = (ct: CongThuc) =>
     lam(async () => {
-      const truoc = new Map(dl.lo.map((l) => [l.id, l.soLuong]))
-      const sau = new Map(truKho(dl.lo, ct.nguyenLieu, ngay).lo.map((l) => [l.id, l.soLuong]))
-      for (const [id, sl] of truoc) if (sau.get(id) !== sl) await kho.suaLo(id, { soLuong: sau.get(id) ?? 0 })
-      if (!ct.monId) return t.daNauChuaGhi(ct.ten)
-      await kho.themNhatKy({ ngay, bua, monId: ct.monId, soKhauPhan: 1, cachNhap: 'tay' })
-      return t.daNau(ct.ten, tenBua)
+      return (await nauCongThuc(kho, ct, ngay, bua)) ? t.daNau(ct.ten, tenBua) : t.daNauChuaGhi(ct.ten)
     })
 
   const lenMon = (ct: CongThuc) =>
