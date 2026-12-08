@@ -27,6 +27,13 @@ describe('tachCau', () => {
   })
   it('không coi "ba" trong tên món là số', () => {
     expect(gon('thịt ba rọi')).toEqual([[1, null, 'thịt ba rọi']])
+    expect(gon('ba rọi nướng 1 chén cơm')).toEqual([[1, null, 'ba rọi nướng'], [1, 'chén', 'cơm']])
+    expect(gon('2 ba chỉ quay')).toEqual([[2, null, 'ba chỉ quay']])
+    expect(gon('ba trứng')).toEqual([[3, null, 'trứng']])
+    expect(gon('nấm xào')).toEqual([[1, null, 'nấm xào']])
+    expect(gon('hải sản xào')).toEqual([[1, null, 'hải sản xào']])
+    expect(gon('hai trung op la')).toEqual([[2, null, 'trung op la']])
+    expect(gon('ba roi nuong')).toEqual([[1, null, 'ba roi nuong']])
   })
   it('không có số thì mặc định 1, bỏ phần rỗng', () => {
     expect(gon('phở bò +  + ')).toEqual([[1, null, 'phở bò']])

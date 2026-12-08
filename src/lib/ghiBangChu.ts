@@ -18,19 +18,29 @@ export type PhanCau = {
 /** Số khẩu phần cho phép khi sửa: giống ô "Số khác" ở màn khác. */
 export const gioiHanSoLuong = { min: 0.25, max: 20 } as const
 
+// Số viết bằng chữ, so nguyên dấu: bỏ dấu thì "nấm" thành "nam" (5), "hải sản" thành "hai" (2).
 const SO_CHU: Record<string, number> = {
-  nua: 0.5,
-  mot: 1,
+  nửa: 0.5,
+  một: 1,
   hai: 2,
   ba: 3,
-  bon: 4,
-  nam: 5,
-  sau: 6,
-  bay: 7,
-  tam: 8,
-  chin: 9,
-  muoi: 10,
+  bốn: 4,
+  năm: 5,
+  sáu: 6,
+  bảy: 7,
+  bẩy: 7,
+  tám: 8,
+  chín: 9,
+  mười: 10,
 }
+
+// Người gõ không dấu: chỉ dùng khi cả câu không có dấu.
+const SO_KHONG_DAU: Record<string, number> = {
+  nua: 0.5, mot: 1, hai: 2, ba: 3, bon: 4, nam: 5, sau: 6, bay: 7, tam: 8, chin: 9, muoi: 10,
+}
+
+// Tên món bắt đầu bằng chữ trùng số: "ba rọi nướng" không phải 3 × "rọi nướng".
+const TEN_BAT_DAU_BANG_SO = new Set(['ba roi', 'ba chi', 'ba khia', 'ba ba', 'ba te', 'bay mon', 'nam rom', 'muoi ot'])
 
 // So sau khi bỏ dấu. "o" là ổ (bánh mì).
 const DON_VI = new Set([
@@ -39,12 +49,12 @@ const DON_VI = new Set([
 ])
 
 /** Đọc một chữ thành số: "2", "1,5", "0.5", "1/2", "nửa", "hai". Không phải số thì trả null. */
-export function docSo(chu: string): number | null {
+export function docSo(chu: string, khongDau = false): number | null {
   const s = boDau(chu)
   if (/^\d+([.,]\d+)?$/.test(s)) return Number(s.replace(',', '.'))
   const ps = s.match(/^(\d+)\/(\d+)$/)
   if (ps && Number(ps[2]) > 0) return Number(ps[1]) / Number(ps[2])
-  return SO_CHU[s] ?? null
+  return SO_CHU[chu.normalize('NFC').toLocaleLowerCase('vi')] ?? (khongDau ? (SO_KHONG_DAU[s] ?? null) : null)
 }
 
 const laSoChuSo = (chu: string) => /^\d+([.,]\d+)?$|^\d+\/\d+$/.test(chu)
@@ -56,6 +66,7 @@ export function tachCau(cau: string): PhanCau[] {
     .map((s) => s.trim())
     .filter(Boolean)
 
+  const khongDau = boDau(cau) === cau.toLowerCase()
   const kq: PhanCau[] = []
   for (const k of khuc) {
     // "2 trứng 1 chén cơm": cắt trước mỗi số viết bằng chữ số đứng sau chữ.
@@ -71,19 +82,21 @@ export function tachCau(cau: string): PhanCau[] {
     }
     if (hienTai.length) nhom.push(hienTai)
     for (const n of nhom) {
-      const p = docPhan(n)
+      const p = docPhan(n, khongDau)
       if (p) kq.push(p)
     }
   }
   return kq
 }
 
-function docPhan(tu: string[]): PhanCau | null {
+function docPhan(tu: string[], khongDau: boolean): PhanCau | null {
   let i = 0
   let soLuong = 1
-  const so = docSo(tu[0])
+  const so = docSo(tu[0], khongDau)
   // Số viết bằng chữ ("ba", "năm") chỉ tính là số khi đứng đầu và còn chữ phía sau, để "thịt ba rọi" không bị tách.
-  if (so !== null && so > 0 && tu.length > 1) {
+  // Riêng tên món bắt đầu bằng chữ trùng số ("ba rọi nướng") thì giữ nguyên là tên.
+  const laTen = !laSoChuSo(tu[0]) && TEN_BAT_DAU_BANG_SO.has(boDau(tu.slice(0, 2).join(' ')))
+  if (so !== null && so > 0 && tu.length > 1 && !laTen) {
     soLuong = so
     i = 1
   }
