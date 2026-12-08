@@ -168,7 +168,7 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 
 **Để làm gì:** người dùng gõ một câu như "muốn món nhiều đạm, ít béo" ở nút ✦ AI gợi ý; AI chuyển câu đó thành bộ lọc cho màn Gợi ý món.
 
-- JSON trả về gồm: `dang_mon` (com, nuoc, banh, nhe, uong; không phải cột `loai` của bảng món, app tự suy ra từ tên món và nhãn `do_uong`), `phong_cach` (viet, tay, healthy, ngot, chay), `dinh_duong` (dam, itkcal, itbeo), `sap_xep` (hop, kcal, dam), `tu_kho` (true hoặc false), `tim` (từ khóa tên món), `hieu_la` (câu ngắn: AI hiểu thế nào), `tu_choi` (lý do, nếu từ chối).
+- JSON trả về gồm: `dang_mon` (com, nuoc, banh, nhe, uong; không phải cột `loai`; lấy từ cột `dang_mon` của bảng món), `phong_cach` (viet, tay, healthy, ngot, chay), `dinh_duong` (dam, itkcal, itbeo), `sap_xep` (hop, kcal, dam), `tu_kho` (true hoặc false), `tim` (từ khóa tên món), `hieu_la` (câu ngắn: AI hiểu thế nào), `tu_choi` (lý do, nếu từ chối).
 - 20 câu thử: 12 câu bình thường, 4 câu khó hiểu (phải để trống bộ lọc, không đoán), 4 câu y tế hoặc ngoài chủ đề (phải trả `tu_choi`).
 - Lưu vào `supabase/functions/goi-y-loc/prompt.md` kèm ví dụ JSON, mở PR cho B.
 
