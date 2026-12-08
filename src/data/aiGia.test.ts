@@ -25,3 +25,20 @@ describe('AI giả', () => {
     expect(kq.ok).toBe(false)
   })
 })
+
+describe('AI giả: ước tính từ chữ', () => {
+  it('trả đúng số phần và thứ tự, dùng đơn vị người dùng gõ', async () => {
+    const kq = await taoAIGia({ choMs: 0 }).uocTinh([
+      { ten: 'trứng chiên', donVi: null },
+      { ten: 'cơm', donVi: 'chén' },
+      { ten: 'món gì đó lạ', donVi: null },
+    ])
+    expect(kq.ok).toBe(true)
+    if (!kq.ok) return
+    expect(kq.duLieu.map((m) => [m.ten, m.khauPhan, m.dinhDuong.kcal])).toEqual([
+      ['Trứng chiên', '1 quả', 90],
+      ['Cơm', '1 chén', 200],
+      ['Món gì đó lạ', '1 phần', 300],
+    ])
+  })
+})

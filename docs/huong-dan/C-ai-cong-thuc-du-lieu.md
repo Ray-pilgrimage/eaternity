@@ -84,7 +84,7 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 
 **Để làm gì:** người dùng gõ tự do ở nút + (ví dụ "2 trứng chiên + 1 chén cơm"), gõ một món không có trong danh sách, hoặc gõ một câu What-if; AI đọc chữ thay vì ảnh. Dùng chung hàm `uoc-tinh` của B.
 
-- Câu nhiều phần: AI tách từng phần, mỗi phần có `ten_mon`, `so_luong`, kcal, protein_g, carb_g, fat_g cho đúng số lượng đó, và `la_uoc_tinh`. Ví dụ "2 trứng", "nửa tô bún bò + 1 ly trà sữa". App tìm trong danh sách trước, chỉ gửi AI phần không thấy. Người dùng sửa được số trước khi lưu.
+- Câu nhiều phần: app tự tách câu và số lượng, tìm trong danh sách trước; chỉ gửi AI danh sách phần không thấy, dạng `[{ ten, don_vi }]`. AI trả đúng thứ tự, mỗi phần có `ten_mon`, `khau_phan`, kcal, protein_g, carb_g, fat_g cho 1 đơn vị (app tự nhân số lượng). Ví dụ "2 trứng", "nửa tô bún bò + 1 ly trà sữa". App tìm trong danh sách trước, chỉ gửi AI phần không thấy. Người dùng sửa được số trước khi lưu.
 - Câu What-if, ví dụ "nếu đổi trà sữa thành trà không đường, 5 lần/tuần": AI tách ra `mon_cu`, `mon_moi`, `so_lan_moi_tuan`. Món có trong bảng món của D (link trong Google Doc, tab của C) thì dùng số của D, không có thì ước tính như trên.
 - Không hiểu câu thì trả về lỗi rõ ràng để app hiện "chưa hiểu, hãy chọn món bằng tay", không đoán bừa.
 - Bộ thử: 20 câu nhiều phần, 20 tên món lạ, 10 câu What-if. Đo: tách đúng bao nhiêu phần, kcal lệch bao nhiêu % so với số tra được.
