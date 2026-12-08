@@ -3,14 +3,22 @@ import { Link } from 'react-router'
 import { EstimateNote } from '../components/EstimateNote'
 import { homNay, kho } from '../data'
 import { vi } from '../i18n/vi'
+import { soLoCanhBao, soNgayGiua, xepTheoHan } from '../lib/kho'
 import { tongDinhDuong } from '../lib/nhatKy'
 import { tinhMucTieu, type KetQuaMucTieu } from '../lib/nutrition'
-import type { DinhDuong, NuocUong } from '../types'
+import type { DinhDuong, LoKho, NuocUong } from '../types'
 
 const t = vi.pages.tongQuan
 const so = (n: number) => Math.round(n).toLocaleString('vi-VN')
 
-type DuLieu = { muc: KetQuaMucTieu | null; daAn: DinhDuong; nuoc: NuocUong[] }
+type DuLieu = {
+  muc: KetQuaMucTieu | null
+  daAn: DinhDuong
+  nuoc: NuocUong[]
+  lo: LoKho[]
+  tenMon: Map<string, string>
+  homNayNau: string[]
+}
 
 export function TongQuan() {
   const [dl, setDl] = useState<DuLieu | null>(null)
@@ -21,10 +29,24 @@ export function TongQuan() {
   useEffect(() => {
     let huy = false
     const ngay = homNay()
-    Promise.all([kho.docHoSo(), kho.nhatKyTheoNgay(ngay), kho.nuocTheoNgay(ngay)])
-      .then(([hoSo, nhatKy, nuoc]) => {
+    Promise.all([
+      kho.docHoSo(),
+      kho.nhatKyTheoNgay(ngay),
+      kho.nuocTheoNgay(ngay),
+      kho.danhSachLo(),
+      kho.thucDon(),
+      kho.danhSachMon(),
+      kho.danhSachCongThuc(),
+    ])
+      .then(([hoSo, nhatKy, nuoc, lo, thucDon, mon, congThuc]) => {
         if (huy) return
-        setDl({ muc: hoSo && tinhMucTieu(hoSo), daAn: tongDinhDuong(nhatKy), nuoc })
+        const tenMon = new Map(mon.map((m) => [m.id, m.ten]))
+        const tenCt = new Map(congThuc.map((c) => [c.id, c.ten]))
+        const homNayNau = thucDon
+          .filter((m) => m.ngay === ngay)
+          .map((m) => (m.congThucId ? tenCt.get(m.congThucId) : m.monId ? tenMon.get(m.monId) : undefined) ?? '')
+          .filter(Boolean)
+        setDl({ muc: hoSo && tinhMucTieu(hoSo), daAn: tongDinhDuong(nhatKy), nuoc, lo, tenMon, homNayNau })
         setLoi('')
       })
       .catch(() => !huy && setLoi(t.loi))
@@ -54,6 +76,8 @@ export function TongQuan() {
       )}
       {!dl && !loi && <p className="text-sm text-muted">{t.dangTai}</p>}
 
+      {dl && <TheHanDung lo={dl.lo} tenMon={dl.tenMon} />}
+
       {dl && (
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
           <TheDinhDuong muc={dl.muc} daAn={dl.daAn} />
@@ -75,6 +99,24 @@ export function TongQuan() {
               </div>
             </section>
 
+            <section className="rounded-2xl bg-white p-4 shadow-sm lg:p-6">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg font-bold">{t.homNayNau}</h2>
+                <Link to="/len-mon" className="text-sm font-medium text-brand underline">
+                  {t.lenMon}
+                </Link>
+              </div>
+              {dl.homNayNau.length ? (
+                <ul className="mt-2 list-disc pl-5 text-sm">
+                  {dl.homNayNau.map((ten, i) => (
+                    <li key={i}>{ten}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-sm text-muted">{t.chuaLenMon}</p>
+              )}
+            </section>
+
             <TheNuoc nuoc={dl.nuoc} mucTieuMl={dl.muc?.mucTieu.nuocMl ?? null} onThem={themNuoc} onBo={boNuocCuoi} />
           </div>
         </div>
@@ -82,6 +124,36 @@ export function TongQuan() {
 
       <EstimateNote />
     </>
+  )
+}
+
+/** Thẻ đầu trang khi có đồ quá hạn hoặc hết hạn hôm nay, ngày mai. */
+function TheHanDung({ lo, tenMon }: { lo: LoKho[]; tenMon: Map<string, string> }) {
+  const ngay = homNay()
+  if (!soLoCanhBao(lo, ngay)) return null
+  const gap = xepTheoHan(lo).filter((l) => l.soLuong > 0 && soNgayGiua(ngay, l.hanDung) <= 1)
+  return (
+    <section role="alert" className="flex flex-wrap items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-4">
+      <div className="min-w-0 flex-1">
+        <h2 className="font-bold text-red-800">{t.canDungNgay(gap.length)}</h2>
+        <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-red-900">
+          {gap.map((l) => (
+            <li key={l.id}>
+              • {tenMon.get(l.monId) ?? l.monId} ({vi.pages.kho.conNgay(soNgayGiua(ngay, l.hanDung)).toLowerCase()})
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Link
+        to="/goi-y-mon?kho=1"
+        className="rounded-xl bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-800"
+      >
+        {t.nauDoSapHet}
+      </Link>
+      <Link to="/kho" className="text-sm font-medium text-red-800 underline">
+        {t.xemKho}
+      </Link>
+    </section>
   )
 }
 

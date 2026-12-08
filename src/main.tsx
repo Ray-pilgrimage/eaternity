@@ -8,6 +8,7 @@ import { GoiYMon } from './pages/GoiYMon'
 import { HoSo } from './pages/HoSo'
 import { KhongTimThay } from './pages/KhongTimThay'
 import { Kho } from './pages/Kho'
+import { LenMon } from './pages/LenMon'
 import { NhatKy } from './pages/NhatKy'
 import { TongQuan } from './pages/TongQuan'
 
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
       { path: '/chup-anh', element: <ChupAnh /> },
       { path: '/goi-y-mon', element: <GoiYMon /> },
       { path: '/kho', element: <Kho /> },
+      { path: '/len-mon', element: <LenMon /> },
       { path: '/ho-so', element: <HoSo /> },
       { path: '*', element: <KhongTimThay /> },
     ],

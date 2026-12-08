@@ -1,74 +1,57 @@
-import { useEffect, useMemo, useState } from "react";
-import { Modal } from "../components/Modal";
-import { homNay, kho } from "../data";
-import { vi } from "../i18n/vi";
-import { lapDanhSachDiCho } from "../lib/diCho";
-import {
-  hanDungMacDinh,
-  nhomHan,
-  soNgayGiua,
-  tapCoSan,
-  xepTheoHan,
-  type NhomHan,
-} from "../lib/kho";
-import type { CongThuc, LoKho, MonAn, MucThucDon } from "../types";
+import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router'
+import { Modal } from '../components/Modal'
+import { homNay, kho } from '../data'
+import { vi } from '../i18n/vi'
+import { lapDanhSachDiCho } from '../lib/diCho'
+import { hanDungMacDinh, nhomHan, soNgayGiua, tapCoSan, xepTheoHan, type NhomHan } from '../lib/kho'
+import type { CongThuc, LoKho, MonAn, MucThucDon } from '../types'
 
-const t = vi.pages.kho;
+const t = vi.pages.kho
 type DuLieu = {
-  mon: MonAn[];
-  lo: LoKho[];
-  congThuc: CongThuc[];
-  thucDon: MucThucDon[];
-};
+  mon: MonAn[]
+  lo: LoKho[]
+  congThuc: CongThuc[]
+  thucDon: MucThucDon[]
+}
 
 const mauNhom: Record<NhomHan, string> = {
-  qua_han: "bg-red-50 text-red-800",
-  dung_ngay: "bg-[#FCEFD6] text-[#8A5A00]",
-  trong_3_ngay: "bg-brand-soft text-brand",
-  con_dai: "bg-cream text-muted",
-};
+  qua_han: 'bg-red-50 text-red-800',
+  dung_ngay: 'bg-[#FCEFD6] text-[#8A5A00]',
+  trong_3_ngay: 'bg-brand-soft text-brand',
+  con_dai: 'bg-cream text-muted',
+}
 
 export function Kho() {
-  const ngay = homNay();
-  const [tab, setTab] = useState<"co" | "mua">("co");
-  const [dl, setDl] = useState<DuLieu | null>(null);
-  const [loi, setLoi] = useState("");
-  const [lanTai, setLanTai] = useState(0);
-  const [moThem, setMoThem] = useState(false);
-  const [suaHan, setSuaHan] = useState<LoKho | null>(null);
+  const ngay = homNay()
+  const [tab, setTab] = useState<'co' | 'mua'>('co')
+  const [dl, setDl] = useState<DuLieu | null>(null)
+  const [loi, setLoi] = useState('')
+  const [lanTai, setLanTai] = useState(0)
+  const [moThem, setMoThem] = useState(false)
+  const [suaHan, setSuaHan] = useState<LoKho | null>(null)
 
   useEffect(() => {
-    let huy = false;
-    Promise.all([
-      kho.danhSachMon(),
-      kho.danhSachLo(),
-      kho.danhSachCongThuc(),
-      kho.thucDon(),
-    ])
-      .then(
-        ([mon, lo, congThuc, thucDon]) =>
-          !huy && (setDl({ mon, lo, congThuc, thucDon }), setLoi("")),
-      )
-      .catch(() => !huy && setLoi(t.loiTai));
+    let huy = false
+    Promise.all([kho.danhSachMon(), kho.danhSachLo(), kho.danhSachCongThuc(), kho.thucDon()])
+      .then(([mon, lo, congThuc, thucDon]) => !huy && (setDl({ mon, lo, congThuc, thucDon }), setLoi('')))
+      .catch(() => !huy && setLoi(t.loiTai))
     return () => {
-      huy = true;
-    };
-  }, [lanTai]);
+      huy = true
+    }
+  }, [lanTai])
 
-  const monTheoId = useMemo(
-    () => new Map((dl?.mon ?? []).map((m) => [m.id, m])),
-    [dl],
-  );
-  const ten = (id: string) => monTheoId.get(id)?.ten ?? id;
+  const monTheoId = useMemo(() => new Map((dl?.mon ?? []).map((m) => [m.id, m])), [dl])
+  const ten = (id: string) => monTheoId.get(id)?.ten ?? id
 
   const lam = async (viec: () => Promise<unknown>) => {
     try {
-      await viec();
-      setLanTai((n) => n + 1);
+      await viec()
+      setLanTai((n) => n + 1)
     } catch {
-      setLoi(t.loiGhi);
+      setLoi(t.loiGhi)
     }
-  };
+  }
 
   return (
     <>
@@ -87,7 +70,7 @@ export function Kho() {
       </div>
 
       <div role="tablist" aria-label={t.title} className="flex gap-2">
-        {(["co", "mua"] as const).map((k) => (
+        {(['co', 'mua'] as const).map((k) => (
           <button
             key={k}
             role="tab"
@@ -95,70 +78,50 @@ export function Kho() {
             aria-selected={tab === k}
             onClick={() => setTab(k)}
             className={`rounded-full border px-4 py-2 text-sm font-medium ${
-              tab === k
-                ? "border-brand bg-brand text-white"
-                : "border-line bg-white"
+              tab === k ? 'border-brand bg-brand text-white' : 'border-line bg-white'
             }`}
           >
-            {k === "co" ? t.dangCo : t.diCho}
+            {k === 'co' ? t.dangCo : t.diCho}
           </button>
         ))}
       </div>
 
       {loi && (
-        <p
-          role="alert"
-          className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800"
-        >
+        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
           {loi}
         </p>
       )}
       {!dl && !loi && <p className="text-sm text-muted">{t.dangTai}</p>}
 
-      {dl && tab === "co" && (
-        <DangCo
-          dl={dl}
-          ngay={ngay}
-          ten={ten}
-          monTheoId={monTheoId}
-          lam={lam}
-          onSuaHan={setSuaHan}
-        />
+      {dl && tab === 'co' && (
+        <DangCo dl={dl} ngay={ngay} ten={ten} monTheoId={monTheoId} lam={lam} onSuaHan={setSuaHan} />
       )}
-      {dl && tab === "mua" && (
-        <DiCho dl={dl} ngay={ngay} ten={ten} monTheoId={monTheoId} lam={lam} />
-      )}
+      {dl && tab === 'mua' && <DiCho dl={dl} ngay={ngay} ten={ten} monTheoId={monTheoId} lam={lam} />}
 
       <HopThem
         open={moThem}
         onDong={() => setMoThem(false)}
-        nguyenLieu={(dl?.mon ?? []).filter(
-          (m) => m.loai === "nguyen_lieu" && m.nhom !== "co_san",
-        )}
+        nguyenLieu={(dl?.mon ?? []).filter((m) => m.loai === 'nguyen_lieu' && m.nhom !== 'co_san')}
         ngay={ngay}
         onThem={(lo) =>
           lam(async () => {
-            await kho.themLo(lo);
-            setMoThem(false);
+            await kho.themLo(lo)
+            setMoThem(false)
           })
         }
       />
-      <Modal
-        open={!!suaHan}
-        onClose={() => setSuaHan(null)}
-        title={suaHan ? t.suaHanCua(ten(suaHan.monId)) : ""}
-      >
+      <Modal open={!!suaHan} onClose={() => setSuaHan(null)} title={suaHan ? t.suaHanCua(ten(suaHan.monId)) : ''}>
         {suaHan && (
           <form
             className="flex flex-col gap-3"
             onSubmit={(e) => {
-              e.preventDefault();
-              const han = new FormData(e.currentTarget).get("han") as string;
-              if (!han) return;
+              e.preventDefault()
+              const han = new FormData(e.currentTarget).get('han') as string
+              if (!han) return
               lam(async () => {
-                await kho.suaLo(suaHan.id, { hanDung: han });
-                setSuaHan(null);
-              });
+                await kho.suaLo(suaHan.id, { hanDung: han })
+                setSuaHan(null)
+              })
             }}
           >
             <label className="flex flex-col gap-1 text-sm font-semibold">
@@ -181,30 +144,23 @@ export function Kho() {
         )}
       </Modal>
     </>
-  );
+  )
 }
 
 type PhanChung = {
-  dl: DuLieu;
-  ngay: string;
-  ten: (id: string) => string;
-  monTheoId: ReadonlyMap<string, MonAn>;
-  lam: (viec: () => Promise<unknown>) => Promise<void>;
-};
+  dl: DuLieu
+  ngay: string
+  ten: (id: string) => string
+  monTheoId: ReadonlyMap<string, MonAn>
+  lam: (viec: () => Promise<unknown>) => Promise<void>
+}
 
-function DangCo({
-  dl,
-  ngay,
-  ten,
-  monTheoId,
-  lam,
-  onSuaHan,
-}: PhanChung & { onSuaHan: (lo: LoKho) => void }) {
-  if (!dl.lo.length) return <p className="text-sm text-muted">{t.trong}</p>;
-  const nhom = new Map<NhomHan, LoKho[]>();
+function DangCo({ dl, ngay, ten, monTheoId, lam, onSuaHan }: PhanChung & { onSuaHan: (lo: LoKho) => void }) {
+  if (!dl.lo.length) return <p className="text-sm text-muted">{t.trong}</p>
+  const nhom = new Map<NhomHan, LoKho[]>()
   for (const lo of xepTheoHan(dl.lo)) {
-    const k = nhomHan(lo, ngay);
-    nhom.set(k, [...(nhom.get(k) ?? []), lo]);
+    const k = nhomHan(lo, ngay)
+    nhom.set(k, [...(nhom.get(k) ?? []), lo])
   }
   return (
     <div className="flex flex-col gap-4 lg:max-w-3xl">
@@ -212,20 +168,13 @@ function DangCo({
         .filter((k) => nhom.has(k))
         .map((k) => (
           <section key={k} aria-labelledby={`nhom-${k}`}>
-            <h2
-              id={`nhom-${k}`}
-              className="mb-2 flex items-center gap-2 text-sm font-semibold"
-            >
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs ${mauNhom[k]}`}
-              >
-                {t.nhom[k]}
-              </span>
+            <h2 id={`nhom-${k}`} className="mb-2 flex items-center gap-2 text-sm font-semibold">
+              <span className={`rounded-full px-2 py-0.5 text-xs ${mauNhom[k]}`}>{t.nhom[k]}</span>
               <span className="text-muted">{nhom.get(k)!.length}</span>
             </h2>
             <ul className="flex flex-col gap-2">
               {nhom.get(k)!.map((lo) => {
-                const con = soNgayGiua(ngay, lo.hanDung);
+                const con = soNgayGiua(ngay, lo.hanDung)
                 return (
                   <li
                     key={lo.id}
@@ -236,17 +185,13 @@ function DangCo({
                       <button
                         type="button"
                         onClick={() => onSuaHan(lo)}
-                        className={`text-xs underline decoration-dotted ${con <= 1 ? "font-semibold text-red-700" : "text-muted"}`}
+                        className={`text-xs underline decoration-dotted ${con <= 1 ? 'font-semibold text-red-700' : 'text-muted'}`}
                       >
                         {t.conNgay(con)}
                       </button>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <div
-                        className="flex items-center gap-1"
-                        role="group"
-                        aria-label={t.soLuongCua(ten(lo.monId))}
-                      >
+                      <div className="flex items-center gap-1" role="group" aria-label={t.soLuongCua(ten(lo.monId))}>
                         <NutTron
                           nhan={t.bot}
                           onClick={() =>
@@ -260,18 +205,11 @@ function DangCo({
                           −
                         </NutTron>
                         <span className="min-w-16 text-center text-sm">
-                          {lo.soLuong} ×{" "}
-                          {monTheoId
-                            .get(lo.monId)
-                            ?.khauPhan.replace(/^1\s+/, "") ?? ""}
+                          {lo.soLuong} × {monTheoId.get(lo.monId)?.khauPhan.replace(/^1\s+/, '') ?? ''}
                         </span>
                         <NutTron
                           nhan={t.them1}
-                          onClick={() =>
-                            lam(() =>
-                              kho.suaLo(lo.id, { soLuong: lo.soLuong + 1 }),
-                            )
-                          }
+                          onClick={() => lam(() => kho.suaLo(lo.id, { soLuong: lo.soLuong + 1 }))}
                         >
                           +
                         </NutTron>
@@ -294,19 +232,19 @@ function DangCo({
                       </div>
                     </div>
                   </li>
-                );
+                )
               })}
             </ul>
           </section>
         ))}
     </div>
-  );
+  )
 }
 
 function DiCho({ dl, ngay, ten, monTheoId, lam }: PhanChung) {
-  const sapToi = dl.thucDon.filter((m) => m.ngay >= ngay);
-  const ct = new Map(dl.congThuc.map((c) => [c.id, c]));
-  const { canMua } = lapDanhSachDiCho(sapToi, ct, dl.lo, tapCoSan(dl.mon));
+  const sapToi = dl.thucDon.filter((m) => m.ngay >= ngay)
+  const ct = new Map(dl.congThuc.map((c) => [c.id, c]))
+  const { canMua } = lapDanhSachDiCho(sapToi, ct, dl.lo, tapCoSan(dl.mon))
   return (
     <div className="flex flex-col gap-5 lg:max-w-3xl">
       <section aria-labelledby="can-mua">
@@ -315,25 +253,25 @@ function DiCho({ dl, ngay, ten, monTheoId, lam }: PhanChung) {
         </h2>
         {!canMua.length ? (
           <p className="text-sm text-muted">
-            {sapToi.length ? t.duDo : t.chuaLenMon}
+            {sapToi.length ? t.duDo : t.chuaLenMon}{' '}
+            <Link to="/len-mon" className="font-semibold text-brand underline">
+              {t.diLenMon}
+            </Link>
           </p>
         ) : (
           <ul className="flex flex-col gap-2">
             {canMua.map((d) => {
-              const m = monTheoId.get(d.monId);
-              const soLuong = Math.max(d.luong, 1);
+              const m = monTheoId.get(d.monId)
+              const soLuong = Math.max(d.luong, 1)
               return (
-                <li
-                  key={d.monId}
-                  className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm"
-                >
+                <li key={d.monId} className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">
                       {ten(d.monId)}
                       {d.luong > 0 && (
                         <span className="font-normal text-muted">
-                          {" "}
-                          × {d.luong} {m?.khauPhan.replace(/^1\s+/, "")}
+                          {' '}
+                          × {d.luong} {m?.khauPhan.replace(/^1\s+/, '')}
                         </span>
                       )}
                     </p>
@@ -352,7 +290,7 @@ function DiCho({ dl, ngay, ten, monTheoId, lam }: PhanChung) {
                           soLuong,
                           ngayNhap: ngay,
                           hanDung: hanDungMacDinh(ngay, m?.soNgayBaoQuan),
-                          nguonNhap: "tay",
+                          nguonNhap: 'tay',
                         }),
                       )
                     }
@@ -361,7 +299,7 @@ function DiCho({ dl, ngay, ten, monTheoId, lam }: PhanChung) {
                     {t.daMua}
                   </button>
                 </li>
-              );
+              )
             })}
           </ul>
         )}
@@ -374,21 +312,12 @@ function DiCho({ dl, ngay, ten, monTheoId, lam }: PhanChung) {
           </h2>
           <ul className="flex flex-col gap-2">
             {sapToi.map((m) => (
-              <li
-                key={m.id}
-                className="flex items-center gap-3 rounded-2xl bg-white p-3 text-sm shadow-sm"
-              >
+              <li key={m.id} className="flex items-center gap-3 rounded-2xl bg-white p-3 text-sm shadow-sm">
                 <span className="flex-1">
-                  {m.congThucId
-                    ? (ct.get(m.congThucId)?.ten ?? m.congThucId)
-                    : ten(m.monId ?? "")}
+                  {m.congThucId ? (ct.get(m.congThucId)?.ten ?? m.congThucId) : ten(m.monId ?? '')}
                   <span className="text-muted">
-                    {" "}
-                    ·{" "}
-                    {t.ngayBua(
-                      m.ngay === ngay,
-                      vi.pages.goiYMon.buaLuaChon[m.bua].ten,
-                    )}
+                    {' '}
+                    · {t.ngayBua(m.ngay === ngay, vi.pages.goiYMon.buaLuaChon[m.bua].ten)}
                   </span>
                 </span>
                 <button
@@ -405,14 +334,10 @@ function DiCho({ dl, ngay, ten, monTheoId, lam }: PhanChung) {
         </section>
       )}
     </div>
-  );
+  )
 }
 
-function NutTron(props: {
-  nhan: string;
-  onClick: () => void;
-  children: string;
-}) {
+function NutTron(props: { nhan: string; onClick: () => void; children: string }) {
   return (
     <button
       type="button"
@@ -422,38 +347,38 @@ function NutTron(props: {
     >
       {props.children}
     </button>
-  );
+  )
 }
 
 function HopThem(props: {
-  open: boolean;
-  onDong: () => void;
-  nguyenLieu: MonAn[];
-  ngay: string;
-  onThem: (lo: Omit<LoKho, "id">) => void;
+  open: boolean
+  onDong: () => void
+  nguyenLieu: MonAn[]
+  ngay: string
+  onThem: (lo: Omit<LoKho, 'id'>) => void
 }) {
-  const [monId, setMonId] = useState("");
-  const [soLuong, setSoLuong] = useState(1);
-  const [han, setHan] = useState("");
-  const chon = props.nguyenLieu.find((m) => m.id === monId);
-  const hanMacDinh = hanDungMacDinh(props.ngay, chon?.soNgayBaoQuan);
+  const [monId, setMonId] = useState('')
+  const [soLuong, setSoLuong] = useState(1)
+  const [han, setHan] = useState('')
+  const chon = props.nguyenLieu.find((m) => m.id === monId)
+  const hanMacDinh = hanDungMacDinh(props.ngay, chon?.soNgayBaoQuan)
   return (
     <Modal open={props.open} onClose={props.onDong} title={t.themDo}>
       <form
         className="flex flex-col gap-3"
         onSubmit={(e) => {
-          e.preventDefault();
-          if (!chon || soLuong <= 0) return;
+          e.preventDefault()
+          if (!chon || soLuong <= 0) return
           props.onThem({
             monId,
             soLuong,
             ngayNhap: props.ngay,
             hanDung: han || hanMacDinh,
-            nguonNhap: "tay",
-          });
-          setMonId("");
-          setSoLuong(1);
-          setHan("");
+            nguonNhap: 'tay',
+          })
+          setMonId('')
+          setSoLuong(1)
+          setHan('')
         }}
       >
         <label className="flex flex-col gap-1 text-sm font-semibold">
@@ -461,8 +386,8 @@ function HopThem(props: {
           <select
             value={monId}
             onChange={(e) => {
-              setMonId(e.target.value);
-              setHan("");
+              setMonId(e.target.value)
+              setHan('')
             }}
             required
             className="rounded-xl border border-line bg-white px-3 py-2.5 font-normal"
@@ -490,7 +415,7 @@ function HopThem(props: {
           {t.hanDung}
           <input
             type="date"
-            value={han || (chon ? hanMacDinh : "")}
+            value={han || (chon ? hanMacDinh : '')}
             onChange={(e) => setHan(e.target.value)}
             disabled={!chon}
             className="rounded-xl border border-line px-3 py-2.5 font-normal"
@@ -505,5 +430,5 @@ function HopThem(props: {
         </button>
       </form>
     </Modal>
-  );
+  )
 }
