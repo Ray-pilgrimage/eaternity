@@ -65,8 +65,6 @@ export type MonAn = DinhDuong & {
   loai: LoaiMon
   khauPhan: string // khau_phan, ví dụ "1 dĩa"
   khauPhanG: number | null // khau_phan_g
-  /** Giá tham khảo tại TP.HCM, VND. Món tự nấu: chi phí nguyên liệu cho 1 phần. */
-  giaVnd: number | null // gia_vnd
   khuVuc: KhuVuc // khu_vuc
   /** Chỉ với món tự nấu: tên các dòng nguyên liệu. Cột nguyen_lieu, ngăn bằng ';'. */
   nguyenLieu: string[]
@@ -110,6 +108,8 @@ export type NguyenLieuCongThuc = {
 export type CongThuc = DinhDuong & {
   id: string
   ten: string
+  /** Món tương ứng trong foods để ghi Nhật ký khi nấu. null: công thức AI chưa có món, app tự lưu vào user_foods. */
+  monId: string | null // food_id
   /** Loại đạm chính để lọc: trung, ga, heo, bo, ca, chay… */
   loaiDam: string // loai_dam
   soPhut: number // so_phut

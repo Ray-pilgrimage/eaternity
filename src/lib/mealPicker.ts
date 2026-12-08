@@ -53,8 +53,9 @@ export function diemDinhDuong(m: DinhDuong, muc: MucTieuBua): number {
   return trongSo.buProtein * buP + trongSo.vuaKcal * vuaK
 }
 
-export type LocDinhDuong = 'tat_ca' | 'dam' | 'itkcal' | 'itbeo'
-export type SapXep = 'hop' | 'kcal' | 'dam'
+export type LocDinhDuong = 'dam' | 'itkcal' | 'itbeo'
+/** Tiêu chí sắp xếp. Danh sách rỗng = Hợp nhất (theo điểm). */
+export type TieuChiSapXep = 'dam' | 'kcal' | 'beo'
 
 export type DauVaoChonMon = {
   monAn: readonly MonAn[]
@@ -68,9 +69,12 @@ export type DauVaoChonMon = {
   cachAn?: CachAn
   /** Bật "Nấu từ Kho": chỉ công thức (có trừ Kho), món đủ đồ xếp trước. */
   nauTuKho?: boolean
-  dangMon?: DangMon | 'tat_ca'
-  dinhDuong?: LocDinhDuong
-  sapXep?: SapXep
+  /** Rỗng = tất cả; nhiều dạng = món thuộc một trong các dạng. */
+  dangMon?: readonly DangMon[]
+  /** Rỗng = tất cả; nhiều tiêu chí = món phải đạt hết. */
+  dinhDuong?: readonly LocDinhDuong[]
+  /** Theo thứ tự ưu tiên; rỗng = Hợp nhất. */
+  sapXep?: readonly TieuChiSapXep[]
 }
 
 export type GoiY =
@@ -81,7 +85,7 @@ export type GoiY =
 const laDoUong = (m: MonAn) => m.dangMon === 'uong' || m.nhan.includes('do_uong')
 
 /** Lọc theo dinh dưỡng: nhiều đạm ≥ 20 g, ít kcal ≤ 400, ít béo ≤ 10 g (1 phần). */
-function quaLocDinhDuong(d: DinhDuong, loc: LocDinhDuong): boolean {
+function datTieuChi(d: DinhDuong, loc: LocDinhDuong): boolean {
   if (loc === 'dam') return d.proteinG >= 20
   if (loc === 'itkcal') return d.kcal <= 400
   if (loc === 'itbeo') return d.fatG <= 10
@@ -102,19 +106,24 @@ export function chonMon(v: DauVaoChonMon): GoiY[] {
     (d.kcal > conKcal + trongSo.quaNangDu ? trongSo.truQuaNang : 0) +
     (doUong && v.bua !== 'phu' ? trongSo.truDoUongBuaChinh : 0)
 
+  // Món có công thức chỉ hiện một lần, ở dạng công thức (để kiểm Kho).
+  const monTheoId = new Map(v.monAn.map((m) => [m.id, m]))
+  const coCongThuc = new Set(v.congThuc.map((c) => c.monId).filter((id) => id !== null))
+  const dangMonKhop = (d: DangMon | null | undefined) => !v.dangMon?.length || (d != null && v.dangMon.includes(d))
+
   const ds: GoiY[] = []
   if (!v.nauTuKho) {
     for (const mon of v.monAn) {
-      if (mon.loai !== 'mon_an') continue
+      if (mon.loai !== 'mon_an' || coCongThuc.has(mon.id)) continue
       if (cachAn !== 'tat_ca' && mon.khuVuc !== cachAn) continue
-      if (v.dangMon && v.dangMon !== 'tat_ca' && mon.dangMon !== v.dangMon) continue
+      if (!dangMonKhop(mon.dangMon)) continue
       ds.push({ kieu: 'mon', mon, dd: mon, diem: diemDinhDuong(mon, muc) - tru(mon, laDoUong(mon)) })
     }
   }
   if (v.nauTuKho || cachAn !== 'an_ngoai') {
-    // Công thức chưa có cột dang_mon: lọc dạng món thì công thức chỉ hiện khi chọn "com" (món + cơm) hoặc tất cả.
-    const locCongThuc = !v.dangMon || v.dangMon === 'tat_ca' || v.dangMon === 'com'
-    for (const ct of locCongThuc ? v.congThuc : []) {
+    // Dạng món của công thức lấy từ món nó gắn (recipes.food_id); chưa gắn thì coi là "com".
+    for (const ct of v.congThuc) {
+      if (!dangMonKhop((ct.monId && monTheoId.get(ct.monId)?.dangMon) || 'com')) continue
       const tt = trangThaiCongThuc(ct, v.lo, v.coSan, v.ngay)
       const diem =
         diemDinhDuong(ct, muc) +
@@ -125,14 +134,21 @@ export function chonMon(v: DauVaoChonMon): GoiY[] {
     }
   }
 
-  const loc = v.dinhDuong ?? 'tat_ca'
-  const sapXep = v.sapXep ?? 'hop'
+  const loc = v.dinhDuong ?? []
+  const sapXep = v.sapXep ?? []
+  const theo = (a: DinhDuong, b: DinhDuong) => {
+    for (const k of sapXep) {
+      const c = k === 'dam' ? b.proteinG - a.proteinG : k === 'kcal' ? a.kcal - b.kcal : a.fatG - b.fatG
+      if (c) return c
+    }
+    return 0
+  }
   const soThieu = (g: GoiY) => (g.kieu === 'tu_nau' ? g.trangThai.thieu.length : 0)
   return ds
-    .filter((g) => quaLocDinhDuong(g.dd, loc))
+    .filter((g) => loc.every((l) => datTieuChi(g.dd, l)))
     .sort(
       (a, b) =>
-        (sapXep === 'kcal' ? a.dd.kcal - b.dd.kcal : sapXep === 'dam' ? b.dd.proteinG - a.dd.proteinG : 0) ||
+        theo(a.dd, b.dd) ||
         (v.nauTuKho ? soThieu(a) - soThieu(b) : 0) ||
         b.diem - a.diem,
     )

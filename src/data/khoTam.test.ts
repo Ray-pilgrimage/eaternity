@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { HoSo } from '../types'
+import { congThucMau } from './congThucMau'
 import { taoKhoTam, type NoiLuu } from './khoTam'
 import { monMau } from './monMau'
 import { boDau, ngayCua } from './ngay'
@@ -104,6 +105,47 @@ describe('món mẫu', () => {
     }
   })
   it('món tự nấu có nguyên liệu, món ăn ngoài thì không', () => {
-    for (const m of monMau) expect(m.nguyenLieu.length > 0).toBe(m.khuVuc === 'tu_nau')
+    for (const m of monMau.filter((x) => x.loai === 'mon_an')) expect(m.nguyenLieu.length > 0).toBe(m.khuVuc === 'tu_nau')
+  })
+
+  it('tên trong cột nguyen_lieu và mã trong công thức đều có dòng nguyên liệu', () => {
+    const nl = monMau.filter((m) => m.loai === 'nguyen_lieu')
+    for (const m of monMau) for (const ten of m.nguyenLieu) expect(nl.map((x) => x.ten)).toContain(ten)
+    for (const ct of congThucMau) {
+      for (const { monId } of ct.nguyenLieu) expect(nl.map((x) => x.id)).toContain(monId)
+      if (ct.monId) expect(monMau.some((m) => m.id === ct.monId)).toBe(true)
+    }
+  })
+})
+
+describe('Kho và thực đơn', () => {
+  it('lần đầu có Kho mẫu, các lần sau đọc lại đúng Kho đã lưu', async () => {
+    const noiLuu = noiLuuGia()
+    const kho = taoKho(noiLuu)
+    const dau = await kho.danhSachLo()
+    expect(dau.length).toBeGreaterThan(0)
+    await kho.xoaLo(dau[0].id)
+    expect((await taoKho(noiLuu).danhSachLo()).length).toBe(dau.length - 1)
+  })
+
+  it('thêm lô, sửa về 0 thì lô bị xóa; không thêm được thứ không phải nguyên liệu', async () => {
+    const kho = taoKho()
+    for (const l of await kho.danhSachLo()) await kho.xoaLo(l.id)
+    const lo = await kho.themLo({ monId: 'nl-trung', soLuong: 4, ngayNhap: '2026-12-08', hanDung: '2026-12-22', nguonNhap: 'tay' })
+    await kho.suaLo(lo.id, { soLuong: 2 })
+    expect((await kho.danhSachLo())[0].soLuong).toBe(2)
+    await kho.suaLo(lo.id, { soLuong: 0 })
+    expect(await kho.danhSachLo()).toEqual([])
+    await expect(kho.themLo({ ...lo, monId: 'mau-pho-bo' })).rejects.toThrow()
+    await expect(kho.themLo({ ...lo, soLuong: 0 })).rejects.toThrow()
+  })
+
+  it('thực đơn cần đúng một trong hai: công thức hoặc món ăn ngoài', async () => {
+    const kho = taoKho()
+    const m = await kho.themThucDon({ ngay: '2026-12-09', bua: 'toi', congThucId: 'ct-mi-nau-trung', monId: null })
+    expect(await kho.thucDon()).toEqual([m])
+    await expect(kho.themThucDon({ ngay: '2026-12-09', bua: 'toi', congThucId: null, monId: null })).rejects.toThrow()
+    await kho.xoaThucDon(m.id)
+    expect(await kho.thucDon()).toEqual([])
   })
 })

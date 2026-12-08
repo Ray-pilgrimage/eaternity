@@ -4,7 +4,7 @@
 // màn hình không phải sửa.
 // Mọi hàm trả Promise vì Supabase đọc ghi qua mạng.
 
-import type { HoSo, MonAn, Ngay, NhatKyCoMon, NhatKyMoi, NhatKyMon, NuocUong } from '../types'
+import type { CongThuc, HoSo, LoKho, MonAn, MucThucDon, Ngay, NhatKyCoMon, NhatKyMoi, NhatKyMon, NuocUong } from '../types'
 
 export type Kho = {
   // Hồ sơ (profiles)
@@ -27,4 +27,19 @@ export type Kho = {
   nuocTheoNgay(ngay: Ngay): Promise<NuocUong[]>
   themNuoc(ml: number): Promise<NuocUong>
   xoaNuoc(id: string): Promise<void>
+
+  // Công thức tự nấu (recipes + recipe_ingredients). Ai cũng đọc.
+  danhSachCongThuc(): Promise<CongThuc[]>
+
+  // Kho (kho_lo) của người dùng
+  danhSachLo(): Promise<LoKho[]>
+  themLo(lo: Omit<LoKho, 'id'>): Promise<LoKho>
+  /** Đổi số lượng hoặc hạn dùng của một lô. Số lượng về 0 thì xóa lô. */
+  suaLo(id: string, doi: Partial<Pick<LoKho, 'soLuong' | 'hanDung'>>): Promise<void>
+  xoaLo(id: string): Promise<void>
+
+  // Thực đơn đã lên (plan_items)
+  thucDon(): Promise<MucThucDon[]>
+  themThucDon(muc: Omit<MucThucDon, 'id'>): Promise<MucThucDon>
+  xoaThucDon(id: string): Promise<void>
 }
