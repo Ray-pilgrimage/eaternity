@@ -19,7 +19,13 @@ export type KhuVuc = 'an_ngoai' | 'tu_nau'
 export type LoaiMon = 'mon_an' | 'nguyen_lieu'
 
 /** Nhãn món, đúng danh sách trong docs/huong-dan/D-du-lieu-khao-sat-pitch.md mục 1.1. */
-export type NhanMon = 'chay' | 'nhieu_dam' | 'it_dau_mo' | 'nhieu_rau' | 'nhieu_duong' | 'do_uong' | 'an_sang'
+export type NhanMon = 'chay' | 'nhieu_dam' | 'it_dau_mo' | 'nhieu_rau' | 'nhieu_duong' | 'do_uong' | 'an_sang' | 'mon_tay'
+
+/** Dạng món cho bộ lọc Gợi ý món. Cột `dang_mon` của bảng món (D điền theo từng món). */
+export type DangMon = 'com' | 'nuoc' | 'banh' | 'nhe' | 'uong'
+
+/** Cột `nhom`: chỉ nhận 'co_san' (gạo, gia vị, hành tỏi: coi như luôn có), còn lại để trống. */
+export type NhomMon = 'co_san'
 
 /** Ngày theo giờ máy người dùng, dạng 'YYYY-MM-DD'. */
 export type Ngay = string
@@ -70,6 +76,60 @@ export type MonAn = DinhDuong & {
   nguon: string
   /** true: AI ước tính, người dùng đã xác nhận (bảng user_foods). Hiện nhãn "✦ AI ước tính". */
   laUocTinh: boolean // la_uoc_tinh
+  // 3 cột mới của v2. Để không bắt buộc cho tới khi bảng món thật có đủ cột.
+  dangMon?: DangMon | null // dang_mon
+  nhom?: NhomMon | null // nhom
+  /** Chỉ dòng nguyên liệu (trừ co_san): số ngày để tủ lạnh, dùng tính hạn dùng mặc định. */
+  soNgayBaoQuan?: number | null // so_ngay_bao_quan
+}
+
+// ---------- Bảng kho_lo ----------
+
+/** Cách một lô vào Kho: tự thêm, hóa đơn, ảnh đồ mới mua, kiểm kê tủ lạnh. */
+export type NguonNhapKho = 'tay' | 'hoa_don' | 'anh_do_moi' | 'kiem_ke'
+
+/** Một lần nhập một nguyên liệu. Cùng món mua 2 lần là 2 lô. */
+export type LoKho = {
+  id: string
+  /** id dòng nguyên liệu trong foods (loai = nguyen_lieu). */
+  monId: string // mon_id
+  /** Cùng đơn vị với lượng trong công thức (quả, miếng, gói, g…). */
+  soLuong: number // so_luong
+  ngayNhap: Ngay // ngay_nhap
+  /** Mặc định = ngày nhập + so_ngay_bao_quan; người dùng sửa được. */
+  hanDung: Ngay // han_dung
+  nguonNhap: NguonNhapKho // nguon_nhap
+}
+
+// ---------- Bảng recipes và recipe_ingredients ----------
+
+/** Một nguyên liệu của công thức. luong = 0: chỉ cần có (thường là đồ co_san như cơm, gia vị). */
+export type NguyenLieuCongThuc = {
+  monId: string // mon_id
+  luong: number
+}
+
+export type CongThuc = DinhDuong & {
+  id: string
+  ten: string
+  /** Loại đạm chính để lọc: trung, ga, heo, bo, ca, chay… */
+  loaiDam: string // loai_dam
+  soPhut: number // so_phut
+  cacBuoc: string[] // cac_buoc
+  /** nhom: nhóm soạn; ai: AI tạo rồi lưu lại để lần sau không gọi AI. */
+  nguon: 'nhom' | 'ai'
+  nguyenLieu: NguyenLieuCongThuc[] // từ recipe_ingredients
+}
+
+// ---------- Bảng plan_items (thực đơn đã lên) ----------
+
+/** Một món đã lên cho một bữa: công thức tự nấu hoặc món ăn ngoài (id trong foods). */
+export type MucThucDon = {
+  id: string
+  ngay: Ngay
+  bua: Bua
+  congThucId: string | null // recipe_id
+  monId: string | null // food_id, món ăn ngoài
 }
 
 // ---------- Bảng meal_logs ----------
