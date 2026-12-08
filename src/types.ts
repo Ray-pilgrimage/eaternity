@@ -49,8 +49,6 @@ export type HoSo = {
   mucVanDong: MucVanDong // muc_van_dong
   mucTieu: MucTieu // muc_tieu
   cheDoAn: CheDoAn // che_do_an
-  /** Chỉ có ở bản v1 (có ngân sách). Bản v2 bỏ trường này. VND. */
-  nganSachNgay?: number // ngan_sach_ngay
 }
 
 // ---------- Bảng foods (và user_foods) ----------

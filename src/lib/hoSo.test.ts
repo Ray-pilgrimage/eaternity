@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { docSoThapPhan, docSoTien, hoSoTrong, kiemTraHoSo, sangNhap, type HoSoNhap } from './hoSo'
+import { docSoThapPhan, hoSoTrong, kiemTraHoSo, sangNhap, type HoSoNhap } from './hoSo'
 
 const hopLe: HoSoNhap = {
   gioiTinh: 'nam',
@@ -9,39 +9,32 @@ const hopLe: HoSoNhap = {
   mucVanDong: 'vua',
   mucTieu: 'giu_can',
   cheDoAn: 'binh_thuong',
-  nganSachNgay: '100.000',
 }
 
 describe('đọc số', () => {
   it('nhận dấu phẩy thập phân', () => expect(docSoThapPhan('60,5')).toBe(60.5))
   it('ô trống là NaN', () => expect(docSoThapPhan('  ')).toBeNaN())
-  it('bỏ dấu chấm ngăn nghìn trong tiền', () => expect(docSoTien('100.000')).toBe(100000))
-  it('nhận cả "100 000 đ"', () => expect(docSoTien('100 000 đ')).toBe(100000))
-  it('chữ lạ trong tiền là NaN', () => expect(docSoTien('100k')).toBeNaN())
 })
 
 describe('kiemTraHoSo', () => {
   it('hồ sơ hợp lệ ra số đúng', () => {
     const { hoSo, loi } = kiemTraHoSo(hopLe)
     expect(loi).toEqual({})
-    expect(hoSo).toMatchObject({ tuoi: 20, chieuCaoCm: 170, canNangKg: 60.5, nganSachNgay: 100000 })
+    expect(hoSo).toMatchObject({ tuoi: 20, chieuCaoCm: 170, canNangKg: 60.5 })
   })
 
-  it('form trống báo đủ 6 lỗi (ngân sách không bắt buộc)', () => {
+  it('form trống báo đủ 6 lỗi', () => {
     const { hoSo, loi } = kiemTraHoSo(hoSoTrong)
     expect(hoSo).toBeNull()
     expect(Object.keys(loi).sort()).toEqual(['canNangKg', 'chieuCaoCm', 'gioiTinh', 'mucTieu', 'mucVanDong', 'tuoi'].sort())
   })
 
-  it('bỏ trống ngân sách vẫn hợp lệ, và không có trường nganSachNgay', () => {
-    const { hoSo } = kiemTraHoSo({ ...hopLe, nganSachNgay: '' })
-    expect(hoSo).not.toBeNull()
-    expect(hoSo).not.toHaveProperty('nganSachNgay')
-    expect(kiemTraHoSo(sangNhap(hoSo!)).hoSo).toEqual(hoSo)
-  })
-
-  it('có nhập ngân sách thì vẫn kiểm khoảng', () => {
-    expect(kiemTraHoSo({ ...hopLe, nganSachNgay: '5.000' }).loi.nganSachNgay).toBeDefined()
+  it('hồ sơ cũ còn ngân sách (bản v1): đọc được, bỏ trường ngân sách', () => {
+    const { hoSo } = kiemTraHoSo(hopLe)
+    const cu = { ...hoSo!, nganSachNgay: 100000 }
+    const doc = kiemTraHoSo(sangNhap(cu)).hoSo
+    expect(doc).toEqual(hoSo)
+    expect(doc).not.toHaveProperty('nganSachNgay')
   })
 
   it('chặn số ngoài khoảng (gõ nhầm 600 kg)', () => {

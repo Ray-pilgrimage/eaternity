@@ -14,7 +14,6 @@ export type HoSoNhap = {
   mucVanDong: MucVanDong | ''
   mucTieu: MucTieu | ''
   cheDoAn: CheDoAn
-  nganSachNgay: string
 }
 
 export type LoiHoSo = Partial<Record<keyof HoSo, string>>
@@ -27,7 +26,6 @@ export const hoSoTrong: HoSoNhap = {
   mucVanDong: '',
   mucTieu: '',
   cheDoAn: 'binh_thuong',
-  nganSachNgay: '',
 }
 
 // Khoảng hợp lệ: chặn gõ nhầm (170 kg thay vì 70 kg), không phải ngưỡng y khoa.
@@ -35,19 +33,12 @@ export const gioiHan = {
   tuoi: { min: 15, max: 60 },
   chieuCaoCm: { min: 120, max: 220 },
   canNangKg: { min: 30, max: 200 },
-  nganSachNgay: { min: 20_000, max: 1_000_000 },
 } as const
 
 // "60,5" → 60.5 (người Việt hay gõ dấu phẩy thập phân)
 export function docSoThapPhan(text: string): number {
   const t = text.trim().replace(',', '.')
   return t === '' ? NaN : Number(t)
-}
-
-// "100.000" hoặc "100 000" → 100000
-export function docSoTien(text: string): number {
-  const t = text.replace(/[.\s,đ₫]/gi, '')
-  return t === '' || !/^\d+$/.test(t) ? NaN : Number(t)
 }
 
 function kiemTraKhoang(
@@ -70,7 +61,6 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
   const tuoi = docSoThapPhan(nhap.tuoi)
   const chieuCaoCm = docSoThapPhan(nhap.chieuCaoCm)
   const canNangKg = docSoThapPhan(nhap.canNangKg)
-  const nganSachNgay = docSoTien(nhap.nganSachNgay)
 
   const loi: LoiHoSo = {}
   if (!nhap.gioiTinh) loi.gioiTinh = 'Chọn giới tính'
@@ -82,10 +72,6 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
   if (lNang) loi.canNangKg = lNang
   if (!nhap.mucVanDong) loi.mucVanDong = 'Chọn mức vận động'
   if (!nhap.mucTieu) loi.mucTieu = 'Chọn mục tiêu'
-  // Ngân sách không bắt buộc: bản v2 bỏ ngân sách, bản v1 vẫn nhập được.
-  const coNganSach = nhap.nganSachNgay.trim() !== ''
-  const lTien = coNganSach && kiemTraKhoang(nganSachNgay, gioiHan.nganSachNgay, 'ngân sách', ' đ', true)
-  if (lTien) loi.nganSachNgay = lTien
 
   if (Object.keys(loi).length > 0) return { hoSo: null, loi }
   return {
@@ -97,19 +83,21 @@ export function kiemTraHoSo(nhap: HoSoNhap): { hoSo: HoSo | null; loi: LoiHoSo }
       mucVanDong: nhap.mucVanDong as MucVanDong,
       mucTieu: nhap.mucTieu as MucTieu,
       cheDoAn: nhap.cheDoAn,
-      ...(coNganSach && { nganSachNgay }),
     },
     loi,
   }
 }
 
+// Bản v2 bỏ ngân sách: hồ sơ cũ còn trường nganSachNgay thì bỏ qua.
 export function sangNhap(hoSo: HoSo): HoSoNhap {
   return {
-    ...hoSo,
+    gioiTinh: hoSo.gioiTinh,
+    mucVanDong: hoSo.mucVanDong,
+    mucTieu: hoSo.mucTieu,
+    cheDoAn: hoSo.cheDoAn,
     tuoi: String(hoSo.tuoi),
     chieuCaoCm: String(hoSo.chieuCaoCm),
     canNangKg: String(hoSo.canNangKg).replace('.', ','),
-    nganSachNgay: hoSo.nganSachNgay?.toLocaleString('vi-VN') ?? '',
   }
 }
 

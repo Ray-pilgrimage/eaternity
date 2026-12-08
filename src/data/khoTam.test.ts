@@ -22,7 +22,6 @@ const hoSo: HoSo = {
   mucVanDong: 'nhe',
   mucTieu: 'giu_can',
   cheDoAn: 'binh_thuong',
-  nganSachNgay: 100_000,
 }
 
 describe('hồ sơ', () => {
