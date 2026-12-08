@@ -130,15 +130,6 @@ export function HoSo() {
             />
           </Truong>
 
-          <O
-            nhan={f.nganSach}
-            id="nganSach"
-            loi={loi.nganSachNgay}
-            value={nhap.nganSachNgay}
-            onChange={(v) => doi('nganSachNgay', v)}
-            placeholder={f.nganSachGoiY}
-          />
-
           <button
             type="submit"
             className="rounded-xl bg-brand px-4 py-3 font-semibold text-white hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"

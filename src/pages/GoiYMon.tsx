@@ -3,50 +3,17 @@ import { EstimateNote } from '../components/EstimateNote'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
 import { Modal } from '../components/Modal'
 import { vi } from '../i18n/vi'
-import { docSoTien } from '../lib/hoSo'
-import {
-  buaTheoGio,
-  gioiHanNganSachBua,
-  nganSachMacDinh,
-  nganSachNhanh,
-  type Bua,
-  type CachAn,
-  type LuaChonGoiY,
-} from '../lib/goiYMon'
+import { buaTheoGio, type Bua, type CachAn, type LuaChonGoiY } from '../lib/goiYMon'
 
 const t = vi.pages.goiYMon
-const tien = (n: number) => n.toLocaleString('vi-VN') + ' đ'
 
 export function GoiYMon() {
-  const [chon, setChon] = useState<LuaChonGoiY>(() => {
-    const bua = buaTheoGio(new Date().getHours())
-    return { bua, nganSach: nganSachMacDinh[bua], cachAn: 'tat_ca' }
-  })
-  const [moHop, setMoHop] = useState<'' | 'bua' | 'nganSach'>('')
-  const [soNhap, setSoNhap] = useState('')
-  const [loi, setLoi] = useState('')
+  const [chon, setChon] = useState<LuaChonGoiY>(() => ({ bua: buaTheoGio(new Date().getHours()), cachAn: 'tat_ca' }))
+  const [moHop, setMoHop] = useState(false)
 
-  const dong = () => {
-    setMoHop('')
-    setLoi('')
-  }
   const chonBua = (bua: Bua) => {
-    setChon((c) => ({ ...c, bua, nganSach: nganSachMacDinh[bua] }))
-    dong()
-  }
-  const chonNganSach = (nganSach: number) => {
-    setChon((c) => ({ ...c, nganSach }))
-    setSoNhap('')
-    dong()
-  }
-  const luuSoNhap = (e: React.FormEvent) => {
-    e.preventDefault()
-    const n = docSoTien(soNhap)
-    if (Number.isNaN(n) || n < gioiHanNganSachBua.min || n > gioiHanNganSachBua.max) {
-      setLoi(t.loiNganSach)
-      return
-    }
-    chonNganSach(n)
+    setChon((c) => ({ ...c, bua }))
+    setMoHop(false)
   }
 
   const bua = t.buaLuaChon[chon.bua]
@@ -60,24 +27,11 @@ export function GoiYMon() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:max-w-3xl">
         <NutLon
-          onClick={() => setMoHop('bua')}
+          onClick={() => setMoHop(true)}
           nhan={t.bua}
           giaTri={bua.ten}
           icon={buaGiaoDien[chon.bua].icon}
           mau={buaGiaoDien[chon.bua].mau}
-        />
-        <NutLon
-          onClick={() => setMoHop('nganSach')}
-          nhan={t.nganSach}
-          giaTri={tien(chon.nganSach)}
-          mau="bg-[#FFF0C9]"
-          icon={
-            <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
-              <rect x="3" y="6" width="18" height="14" rx="3" fill="#E0A23A" />
-              <path d="M5 6l9-3 2 3" fill="#F6C945" />
-              <circle cx="16.5" cy="13" r="1.6" fill="#fff" />
-            </svg>
-          }
         />
       </div>
 
@@ -104,16 +58,15 @@ export function GoiYMon() {
       <section className="rounded-2xl bg-white p-4 shadow-sm lg:max-w-3xl lg:p-6">
         <h2 className="text-sm font-semibold">{t.ketQua}</h2>
         <p className="mt-1 text-sm">
-          {t.dangTim} <b>{bua.ten.toLowerCase()}</b> · tối đa <b>{tien(chon.nganSach)}</b> ·{' '}
+          {t.dangTim} <b>{bua.ten.toLowerCase()}</b> ·{' '}
           <b>{t.cachAnLuaChon[chon.cachAn].toLowerCase()}</b>
         </p>
         <p className="mt-2 text-sm text-muted">{t.choMealPicker}</p>
       </section>
 
-      <p className="text-xs text-muted">{t.giaThamKhao}</p>
       <EstimateNote />
 
-      <Modal open={moHop === 'bua'} onClose={dong} title={t.chonBua}>
+      <Modal open={moHop} onClose={() => setMoHop(false)} title={t.chonBua}>
         <div className="grid grid-cols-2 gap-2">
           {(Object.keys(t.buaLuaChon) as Bua[]).map((k) => (
             <button
@@ -135,53 +88,6 @@ export function GoiYMon() {
         </div>
       </Modal>
 
-      <Modal open={moHop === 'nganSach'} onClose={dong} title={t.nhapNganSach}>
-        <div className="flex flex-wrap gap-2">
-          {nganSachNhanh.map((n) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => chonNganSach(n)}
-              aria-pressed={chon.nganSach === n}
-              className={`rounded-full border px-4 py-2 text-sm font-semibold ${
-                chon.nganSach === n ? 'border-brand bg-brand text-white' : 'border-line hover:bg-cream'
-              }`}
-            >
-              {tien(n)}
-            </button>
-          ))}
-        </div>
-        <form onSubmit={luuSoNhap} noValidate className="flex flex-col gap-2">
-          <label htmlFor="soKhac" className="text-sm font-semibold">
-            {t.soKhac}
-          </label>
-          <div className="flex gap-2">
-            <input
-              id="soKhac"
-              inputMode="numeric"
-              value={soNhap}
-              placeholder={t.soKhacGoiY}
-              onChange={(e) => {
-                setSoNhap(e.target.value)
-                setLoi('')
-              }}
-              aria-invalid={Boolean(loi)}
-              aria-describedby={loi ? 'soKhac-loi' : undefined}
-              className={`min-w-0 flex-1 rounded-xl border bg-cream px-3 py-2.5 outline-none focus:border-brand ${
-                loi ? 'border-red-600' : 'border-line'
-              }`}
-            />
-            <button type="submit" className="rounded-xl bg-brand px-4 font-semibold text-white hover:bg-brand-strong">
-              {t.xong}
-            </button>
-          </div>
-          {loi && (
-            <p id="soKhac-loi" className="text-xs text-red-700">
-              {loi}
-            </p>
-          )}
-        </form>
-      </Modal>
     </>
   )
 }
