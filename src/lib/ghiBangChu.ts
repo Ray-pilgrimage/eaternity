@@ -40,7 +40,9 @@ const SO_KHONG_DAU: Record<string, number> = {
 }
 
 // Tên món bắt đầu bằng chữ trùng số: "ba rọi nướng" không phải 3 × "rọi nướng".
-const TEN_BAT_DAU_BANG_SO = new Set(['ba roi', 'ba chi', 'ba khia', 'ba ba', 'ba te', 'bay mon', 'nam rom', 'muoi ot'])
+const TEN_BAT_DAU_BANG_SO = new Set([
+  'ba roi', 'ba chi', 'ba khia', 'ba sa', 'ba ba', 'ba te', 'bay mon', 'mot nang', 'nam rom', 'muoi ot', 'muoi tieu',
+])
 
 // So sau khi bỏ dấu. "o" là ổ (bánh mì).
 const DON_VI = new Set([
