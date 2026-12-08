@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest'
+import { monMau } from '../data/monMau'
+import { docSo, docSoLuong, khopMon, tachCau } from './ghiBangChu'
+
+const gon = (cau: string) => tachCau(cau).map(({ soLuong, donVi, ten }) => [soLuong, donVi, ten])
+
+describe('tachCau', () => {
+  it('tách theo số khi không có dấu ngăn', () => {
+    expect(gon('2 trứng 1 chén cơm')).toEqual([
+      [2, null, 'trứng'],
+      [1, 'chén', 'cơm'],
+    ])
+  })
+  it('tách theo + , và "và"', () => {
+    expect(gon('2 trứng chiên + 1 chén cơm, 1 ly trà sữa và chuối')).toEqual([
+      [2, null, 'trứng chiên'],
+      [1, 'chén', 'cơm'],
+      [1, 'ly', 'trà sữa'],
+      [1, null, 'chuối'],
+    ])
+  })
+  it('đọc số viết bằng chữ và số lẻ', () => {
+    expect(gon('nửa tô bún bò')).toEqual([[0.5, 'tô', 'bún bò']])
+    expect(gon('hai quả trứng')).toEqual([[2, 'quả', 'trứng']])
+    expect(gon('1,5 chén cơm')).toEqual([[1.5, 'chén', 'cơm']])
+    expect(gon('1/2 ổ bánh mì')).toEqual([[0.5, 'ổ', 'bánh mì']])
+  })
+  it('không coi "ba" trong tên món là số', () => {
+    expect(gon('thịt ba rọi')).toEqual([[1, null, 'thịt ba rọi']])
+  })
+  it('không có số thì mặc định 1, bỏ phần rỗng', () => {
+    expect(gon('phở bò +  + ')).toEqual([[1, null, 'phở bò']])
+    expect(tachCau('   ')).toEqual([])
+  })
+})
+
+describe('khopMon', () => {
+  it('khớp khi tên gõ trùng hoặc chứa trọn tên món, không phân biệt dấu', () => {
+    expect(khopMon('pho bo', monMau)?.id).toBe('mau-pho-bo')
+    expect(khopMon('phở bò tái', monMau)?.id).toBe('mau-pho-bo')
+  })
+  it('không đoán bừa: "cơm" không khớp "Cơm tấm sườn", "trứng" không khớp món có trứng', () => {
+    expect(khopMon('cơm', monMau)).toBeNull()
+    expect(khopMon('trứng', monMau)).toBeNull()
+  })
+})
+
+describe('docSo, docSoLuong', () => {
+  it('đọc số', () => {
+    expect(docSo('2')).toBe(2)
+    expect(docSo('0.5')).toBe(0.5)
+    expect(docSo('nửa')).toBe(0.5)
+    expect(docSo('trứng')).toBeNull()
+  })
+  it('số lượng chỉ nhận 0,25 đến 20', () => {
+    expect(docSoLuong('1,5')).toBe(1.5)
+    expect(docSoLuong('0.25')).toBe(0.25)
+    expect(docSoLuong('0.1')).toBeNull()
+    expect(docSoLuong('21')).toBeNull()
+    expect(docSoLuong('')).toBeNull()
+    expect(docSoLuong('abc')).toBeNull()
+  })
+})

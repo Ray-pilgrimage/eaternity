@@ -113,6 +113,15 @@ export type MonAIDoan = {
   uocTinh: DinhDuong | null
 }
 
+/** Số AI ước tính cho một phần gõ bằng chữ mà danh sách món không có (hàm uoc-tinh). */
+export type MonUocTinhAI = {
+  ten: string
+  /** Khẩu phần của 1 đơn vị, ví dụ "1 quả", "1 chén". */
+  khauPhan: string
+  /** Số cho đúng 1 đơn vị trên; app tự nhân với số lượng người dùng gõ. */
+  dinhDuong: DinhDuong
+}
+
 export type KetQuaAI<T> =
   | { ok: true; duLieu: T }
   /** Hết lượt (cả chuỗi model), mất mạng, hoặc AI trả sai định dạng. Hiện `thongBao` cho người dùng. */

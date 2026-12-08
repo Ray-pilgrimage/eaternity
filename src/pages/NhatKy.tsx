@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { buaGiaoDien } from '../components/BuaGiaoDien'
 import { EstimateNote } from '../components/EstimateNote'
+import { GhiBangChu } from '../components/GhiBangChu'
 import { Modal } from '../components/Modal'
 import { homNay, kho } from '../data'
 import { vi } from '../i18n/vi'
@@ -84,6 +85,7 @@ export function NhatKy() {
 
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-6">
         <div className="flex flex-col gap-3">
+          <GhiBangChu key={ngay} ngay={ngay} onDaLuu={() => setLanTai((n) => n + 1)} />
           {thuTuBua.map((b) => (
             <section key={b} className="rounded-2xl bg-white p-4 shadow-sm lg:p-5">
               <div className="flex items-center gap-3">

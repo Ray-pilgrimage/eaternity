@@ -171,7 +171,7 @@ Lỗi 429 nghĩa là model đang dùng đã hết lượt của gói miễn phí
 
 Làm giống `scan-food`: dùng `_shared/llm.ts`, kiểm tra JSON, giới hạn lượt gọi, CORS; chỉ người đã đăng nhập (kể cả ẩn danh) được gọi; Gemini key chỉ nằm trong Secrets. Prompt và ví dụ JSON do C viết.
 
-- **uoc-tinh:** nhận câu tự do nhiều phần, ví dụ "2 trứng chiên + 1 chén cơm"; trả danh sách phần, mỗi phần có tên, số lượng, kcal, protein, carb, fat, `la_uoc_tinh`. Trang web tra foods và user_foods trước, chỉ gửi AI phần không tìm thấy. Hàm này cũng nhận câu What-if.
+- **uoc-tinh:** nhận câu tự do nhiều phần, ví dụ "2 trứng chiên + 1 chén cơm"; trả danh sách phần, mỗi phần có tên, số lượng, kcal, protein, carb, fat, `la_uoc_tinh`. Trang web tra foods và user_foods trước, chỉ gửi AI phần không tìm thấy. Hàm này cũng nhận câu What-if. Với ô "Mình đã ăn gì?", app đã tự tách câu và số lượng (`src/lib/ghiBangChu.ts`), nên hàm chỉ nhận danh sách phần không tìm thấy, dạng `[{ ten, don_vi }]`, và trả đúng thứ tự `[{ ten_mon, khau_phan, kcal, protein_g, carb_g, fat_g }]` cho 1 đơn vị. Giao diện app là `ai.uocTinh` trong `src/data/ai.ts`; bản giả để so ở `src/data/aiGia.ts`.
 - **goi-y-loc** (nút ✦ AI gợi ý): nhận một câu như "muốn món nhiều đạm, ít béo", trả JSON bộ lọc gồm loai, phong_cach, dinh_duong, sap_xep, tu_kho, tim, hieu_la, tu_choi. Chặn câu hỏi y tế trước khi gọi AI. Lỗi thì trang web tự lọc bằng từ khóa.
 - Đưa lên dev: `supabase functions deploy uoc-tinh` và `supabase functions deploy goi-y-loc`.
 
