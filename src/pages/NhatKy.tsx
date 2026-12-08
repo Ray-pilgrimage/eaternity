@@ -4,6 +4,7 @@ import { buaGiaoDien } from '../components/BuaGiaoDien'
 import { EstimateNote } from '../components/EstimateNote'
 import { GhiBangChu } from '../components/GhiBangChu'
 import { Modal } from '../components/Modal'
+import { TheCalo7Ngay } from '../components/TheCalo7Ngay'
 import { homNay, kho } from '../data'
 import { vi } from '../i18n/vi'
 import {
@@ -123,6 +124,7 @@ export function NhatKy() {
               )}
             </section>
           ))}
+          <TheCalo7Ngay lanTai={lanTai} />
         </div>
 
         <aside className="flex flex-col gap-3 lg:sticky lg:top-10">
