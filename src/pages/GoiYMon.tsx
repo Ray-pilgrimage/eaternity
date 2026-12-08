@@ -74,7 +74,7 @@ export function GoiYMon() {
           icon={
             <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
               <rect x="3" y="6" width="18" height="14" rx="3" fill="#E0A23A" />
-              <path d="M5 6l9-3 2 3" fill="#F5E84B" />
+              <path d="M5 6l9-3 2 3" fill="#F6C945" />
               <circle cx="16.5" cy="13" r="1.6" fill="#fff" />
             </svg>
           }
