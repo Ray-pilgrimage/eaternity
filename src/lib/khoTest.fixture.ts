@@ -15,6 +15,7 @@ export const lo = (id: string, monId: string, soLuong: number, hanDung: string):
 export const ct = (id: string, ten: string, nguyenLieu: [string, number][], dd: [number, number] = [450, 18]): CongThuc => ({
   id,
   ten,
+  monId: null,
   kcal: dd[0],
   proteinG: dd[1],
   carbG: 60,
@@ -32,7 +33,6 @@ export const mon = (id: string, p: Partial<MonAn>): MonAn => ({
   loai: 'mon_an',
   khauPhan: '1 phần',
   khauPhanG: null,
-  giaVnd: null,
   khuVuc: 'an_ngoai',
   nguyenLieu: [],
   nhan: [],

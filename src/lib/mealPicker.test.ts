@@ -72,4 +72,10 @@ describe('chonMon', () => {
     expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dinhDuong: 'dam' })).sort()).toEqual(['com_ga', 'pho'])
     expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', sapXep: 'kcal' }))).toEqual(['tra_sua', 'pho', 'com_ga'])
   })
+  it('món đã có công thức chỉ hiện một lần, dạng món lấy theo món gắn với công thức', () => {
+    const gan = { ...dauVao, congThuc: [{ ...congThuc[0], monId: 'trung_ca_nha' }, congThuc[1]] }
+    expect(ten(chonMon({ ...gan, cachAn: 'tu_nau' })).sort()).toEqual(['r_du', 'r_thieu'])
+    const nuoc = { ...gan, congThuc: [{ ...congThuc[0], monId: 'pho' }] }
+    expect(ten(chonMon({ ...nuoc, cachAn: 'tu_nau', dangMon: 'nuoc' }))).toEqual(['r_du'])
+  })
 })

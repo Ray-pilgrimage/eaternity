@@ -101,7 +101,6 @@ export function GhiBangChu(props: { ngay: Ngay; onDaLuu: () => void }) {
       loai: 'mon_an',
       khauPhan: d.khauPhan,
       khauPhanG: null,
-      giaVnd: null,
       khuVuc: 'an_ngoai',
       nguyenLieu: [],
       nhan: [],

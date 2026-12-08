@@ -102,19 +102,24 @@ export function chonMon(v: DauVaoChonMon): GoiY[] {
     (d.kcal > conKcal + trongSo.quaNangDu ? trongSo.truQuaNang : 0) +
     (doUong && v.bua !== 'phu' ? trongSo.truDoUongBuaChinh : 0)
 
+  // Món có công thức chỉ hiện một lần, ở dạng công thức (để kiểm Kho).
+  const monTheoId = new Map(v.monAn.map((m) => [m.id, m]))
+  const coCongThuc = new Set(v.congThuc.map((c) => c.monId).filter((id) => id !== null))
+  const dangMonKhop = (d: DangMon | null | undefined) => !v.dangMon || v.dangMon === 'tat_ca' || d === v.dangMon
+
   const ds: GoiY[] = []
   if (!v.nauTuKho) {
     for (const mon of v.monAn) {
-      if (mon.loai !== 'mon_an') continue
+      if (mon.loai !== 'mon_an' || coCongThuc.has(mon.id)) continue
       if (cachAn !== 'tat_ca' && mon.khuVuc !== cachAn) continue
-      if (v.dangMon && v.dangMon !== 'tat_ca' && mon.dangMon !== v.dangMon) continue
+      if (!dangMonKhop(mon.dangMon)) continue
       ds.push({ kieu: 'mon', mon, dd: mon, diem: diemDinhDuong(mon, muc) - tru(mon, laDoUong(mon)) })
     }
   }
   if (v.nauTuKho || cachAn !== 'an_ngoai') {
-    // Công thức chưa có cột dang_mon: lọc dạng món thì công thức chỉ hiện khi chọn "com" (món + cơm) hoặc tất cả.
-    const locCongThuc = !v.dangMon || v.dangMon === 'tat_ca' || v.dangMon === 'com'
-    for (const ct of locCongThuc ? v.congThuc : []) {
+    // Dạng món của công thức lấy từ món nó gắn (recipes.food_id); chưa gắn thì coi là "com".
+    for (const ct of v.congThuc) {
+      if (!dangMonKhop((ct.monId && monTheoId.get(ct.monId)?.dangMon) || 'com')) continue
       const tt = trangThaiCongThuc(ct, v.lo, v.coSan, v.ngay)
       const diem =
         diemDinhDuong(ct, muc) +

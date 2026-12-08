@@ -77,7 +77,6 @@ export function ChupAnh() {
           loai: 'mon_an',
           khauPhan: '1 phần',
           khauPhanG: null,
-          giaVnd: null,
           khuVuc: 'an_ngoai',
           nguyenLieu: [],
           nhan: [],
