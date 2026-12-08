@@ -124,7 +124,18 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 - **recipes, recipe_ingredients:** công thức tự nấu (loại đạm, số phút, các bước, `nguon` là nhom hoặc ai) và nguyên liệu của từng công thức (mã + lượng). Ai cũng đọc.
 - **plan_items:** chỉ chủ tài khoản. Món, ngày, bữa. Món có thể là công thức tự nấu hoặc món ăn ngoài (id trong foods). Danh sách Đi chợ tính từ bảng này.
 
-`src/types.ts` chưa có các bảng và cột mới (kho_lo, recipes, plan_items, nhom, so_ngay_bao_quan) và còn cột cũ (gia_vnd, ngan_sach_ngay). Tạo bảng theo danh sách trên; A cập nhật `src/types.ts` khi viết logic Kho.
+**Tên cột (A đã thêm vào `src/types.ts`, 8/12):** tạo bảng đúng các tên này để `khoSupabase.ts` chỉ cần đổi snake_case sang camelCase.
+
+| Bảng | Cột | Kiểu trong `src/types.ts` |
+|---|---|---|
+| foods, user_foods (thêm) | `dang_mon` (com, nuoc, banh, nhe, uong), `nhom` (co_san hoặc trống), `so_ngay_bao_quan` | `MonAn` |
+| kho_lo | `id`, `user_id`, `mon_id` (id dòng nguyên liệu trong foods), `so_luong`, `ngay_nhap`, `han_dung`, `nguon_nhap` (tay, hoa_don, anh_do_moi, kiem_ke) | `LoKho` |
+| recipes | `id`, `ten`, `kcal`, `protein_g`, `carb_g`, `fat_g`, `loai_dam`, `so_phut`, `cac_buoc` (mảng chữ), `nguon` (nhom, ai) | `CongThuc` |
+| recipe_ingredients | `recipe_id`, `mon_id`, `luong` (0 = chỉ cần có, ví dụ gia vị) | `NguyenLieuCongThuc` |
+| plan_items | `id`, `user_id`, `ngay`, `bua`, `recipe_id` hoặc `food_id` (một trong hai) | `MucThucDon` |
+
+- `so_luong` của kho_lo và `luong` của recipe_ingredients cùng một đơn vị cho mỗi nguyên liệu (quả, miếng, gói, g).
+- Cột cũ `gia_vnd` vẫn còn trong `MonAn` cho tới khi PR ô "Mình đã ăn gì?" vào main; `ngan_sach_ngay` bỏ ở PR bỏ ngân sách. Bảng mới không tạo hai cột này.
 
 **Vì sao RLS quan trọng:** publishable key nằm công khai trong trang web. Nếu một bảng quên bật RLS, bất kỳ ai cũng có thể đọc hoặc xóa dữ liệu của người khác.
 
@@ -143,8 +154,8 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 
 **Để làm gì:** A viết logic trong `src/lib/kho.ts`, `mealPicker.ts`, `diCho.ts`; các hàm chỉ nhận dữ liệu và trả kết quả, không gọi Supabase. B thêm vào `khoSupabase.ts` phần đọc ghi `kho_lo`, `plan_items`, `user_foods`, `recipes`, để các màn Kho, Gợi ý món, Lên món, Đi chợ chạy bằng dữ liệu thật.
 
-- Khi A mở PR logic, B xem các hàm cần dữ liệu dạng nào rồi viết phần đọc ghi tương ứng.
-- Trừ Kho khi nấu: ghi lại số lượng từng lô theo kết quả hàm của A (lô hết hạn sớm nhất dùng trước).
+- Logic đã có trong `src/lib/kho.ts` (trừ Kho `truKho`, món đủ đồ `trangThaiCongThuc`, cảnh báo `soLoCanhBao`), `src/lib/mealPicker.ts` (`chonMon`), `src/lib/diCho.ts` (`lapDanhSachDiCho`). Các hàm nhận mảng `LoKho`, `CongThuc`, `MucThucDon`; B chỉ cần đọc bảng ra đúng các kiểu này.
+- Trừ Kho khi nấu: gọi `truKho`, rồi ghi lại số lượng từng lô theo mảng `lo` nó trả (lô về 0 thì xóa dòng).
 - Kiểm tra: thêm 4 hộp sữa ở Kho, tải lại trang vẫn còn, Table Editor có dòng mới ở `kho_lo`. Lên một món cho ngày mai, có dòng mới ở `plan_items`.
 
 ## Việc 7 (10/12): Hàm scan-food

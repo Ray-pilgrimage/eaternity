@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest'
+import { tapCoSan } from './kho'
+import { ct, HOM, lo, mon } from './khoTest.fixture'
+import { chonMon, diemDinhDuong, mucTieuBua, tyLeBua, type DauVaoChonMon } from './mealPicker'
+
+const ngay = { kcal: 2000, proteinG: 80, carbG: 250, fatG: 60 }
+const chuaAn = { kcal: 0, proteinG: 0, carbG: 0, fatG: 0 }
+
+const monAn = [
+  mon('com_ga', { kcal: 700, proteinG: 35, dangMon: 'com' }),
+  mon('pho', { kcal: 450, proteinG: 25, dangMon: 'nuoc' }),
+  mon('tra_sua', { kcal: 350, proteinG: 3, dangMon: 'uong', nhan: ['do_uong'] }),
+  mon('trung_ca_nha', { kcal: 500, proteinG: 20, khuVuc: 'tu_nau', dangMon: 'com' }),
+  mon('trung', { loai: 'nguyen_lieu' }),
+  mon('com', { loai: 'nguyen_lieu', nhom: 'co_san' }),
+]
+const congThuc = [
+  ct('r_du', 'Trứng chiên cà chua', [['trung', 2], ['ca_chua', 1], ['com', 0]], [520, 20]),
+  ct('r_thieu', 'Gà kho gừng', [['ga', 300], ['gung', 1], ['com', 0]], [600, 40]),
+]
+const dauVao: DauVaoChonMon = {
+  monAn,
+  congThuc,
+  lo: [lo('a', 'trung', 4, HOM), lo('b', 'ca_chua', 2, '2026-12-09')],
+  coSan: tapCoSan(monAn),
+  ngay: HOM,
+  bua: 'trua',
+  mucTieuNgay: ngay,
+  daAn: chuaAn,
+}
+const ten = (ds: ReturnType<typeof chonMon>) => ds.map((g) => (g.kieu === 'mon' ? g.mon.id : g.congThuc.id))
+
+describe('mục tiêu bữa', () => {
+  it('tỷ lệ các bữa cộng lại bằng 1', () => {
+    expect(Object.values(tyLeBua).reduce((a, b) => a + b, 0)).toBeCloseTo(1)
+  })
+  it('phần của bữa, không quá phần kcal còn lại, tối thiểu 120 kcal', () => {
+    expect(mucTieuBua(ngay, chuaAn, 'trua')).toEqual({ kcal: 700, proteinG: 36 })
+    expect(mucTieuBua(ngay, { ...chuaAn, kcal: 1700, proteinG: 80 }, 'toi').kcal).toBe(300)
+    expect(mucTieuBua(ngay, { ...chuaAn, kcal: 2100 }, 'toi').kcal).toBe(120)
+  })
+  it('điểm dinh dưỡng cao nhất khi đủ protein và đúng kcal', () => {
+    expect(diemDinhDuong({ kcal: 700, proteinG: 36, carbG: 0, fatG: 0 }, { kcal: 700, proteinG: 36 })).toBeCloseTo(0.6)
+  })
+})
+
+describe('chonMon', () => {
+  it('Ăn ngoài chỉ có món khu_vuc an_ngoai, không có nguyên liệu và công thức', () => {
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai' })).sort()).toEqual(['com_ga', 'pho', 'tra_sua'])
+  })
+  it('Tự nấu có món tự nấu trong bảng món và công thức', () => {
+    expect(ten(chonMon({ ...dauVao, cachAn: 'tu_nau' })).sort()).toEqual(['r_du', 'r_thieu', 'trung_ca_nha'])
+  })
+  it('Nấu từ Kho: chỉ công thức, món đủ đồ xếp trước dù điểm dinh dưỡng thấp hơn', () => {
+    const ds = chonMon({ ...dauVao, nauTuKho: true })
+    expect(ten(ds)).toEqual(['r_du', 'r_thieu'])
+    expect(ds[1].kieu === 'tu_nau' && ds[1].trangThai.thieu.map((t) => t.monId)).toEqual(['ga', 'gung'])
+  })
+  it('đồ uống ở bữa chính bị trừ điểm, ở bữa phụ thì không', () => {
+    const trua = chonMon({ ...dauVao, cachAn: 'an_ngoai' })
+    expect(ten(trua).at(-1)).toBe('tra_sua')
+    const diemPhu = chonMon({ ...dauVao, cachAn: 'an_ngoai', bua: 'phu' }).find((g) => g.kieu === 'mon' && g.mon.id === 'tra_sua')!
+    const diemTrua = trua.find((g) => g.kieu === 'mon' && g.mon.id === 'tra_sua')!
+    expect(diemPhu.diem).toBeGreaterThan(diemTrua.diem)
+  })
+  it('món nặng hơn phần còn lại của ngày bị đẩy xuống', () => {
+    const ds = chonMon({ ...dauVao, cachAn: 'an_ngoai', bua: 'toi', daAn: { ...chuaAn, kcal: 1500, proteinG: 70 } })
+    expect(ten(ds)[0]).toBe('pho')
+  })
+  it('lọc dạng món, nhiều đạm, và sắp xếp ít kcal', () => {
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dangMon: 'nuoc' }))).toEqual(['pho'])
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dinhDuong: 'dam' })).sort()).toEqual(['com_ga', 'pho'])
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', sapXep: 'kcal' }))).toEqual(['tra_sua', 'pho', 'com_ga'])
+  })
+})

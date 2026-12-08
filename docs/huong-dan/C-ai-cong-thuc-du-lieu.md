@@ -174,11 +174,14 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 
 ## Việc 8 (10/12): Trọng số Meal Picker
 
-**Để làm gì:** A viết `src/lib/mealPicker.ts` theo logic của demo; C chốt trọng số và viết test, để gợi ý món có căn cứ.
+**Để làm gì:** A đã viết `src/lib/mealPicker.ts` theo logic của demo (8/12); C chốt trọng số và viết thêm test, để gợi ý món có căn cứ.
+
+- Trọng số nằm ở đầu file: `trongSo` (bù protein, vừa kcal, đồ sắp hết hạn, các khoản trừ) và `tyLeBua` (phần năng lượng mỗi bữa: sáng 25%, trưa 35%, tối 30%, phụ 10%). Chỉ sửa số ở đó, có ghi "CHỜ C". Điểm theo số ngày còn lại nằm ở hàm `doGap` trong `src/lib/kho.ts`.
+- Test đã có trong `src/lib/mealPicker.test.ts` và `src/lib/kho.test.ts`; C thêm test cho trường hợp còn thiếu ở danh sách dưới.
 
 - Trọng số đề xuất: 35% bù protein còn thiếu, 25% vừa kcal còn lại, 40% dùng đồ sắp hết hạn; thiếu mỗi nguyên liệu trừ 0,25. Điểm theo số ngày còn lại của đồ trong Kho: hôm nay 1; ngày mai 0,9; 2 ngày 0,6; 3 ngày 0,4.
-- Test cần có: món dùng đồ hết hạn hôm nay xếp trên món tương tự không dùng; khi bật "Nấu từ Kho", món đủ đồ xếp trên món thiếu đồ; món vượt kcal còn lại bị trừ điểm; không gợi ý đồ uống cho bữa chính.
-- Viết test vào `src/lib/mealPicker.test.ts` sau khi A mở PR logic (bình luận trong PR hoặc đẩy lên cùng nhánh).
+- Test cần có: món dùng đồ hết hạn hôm nay xếp trên món tương tự không dùng (**chưa có**); khi bật "Nấu từ Kho", món đủ đồ xếp trên món thiếu đồ (đã có); món vượt kcal còn lại bị trừ điểm (đã có); đồ uống ở bữa chính bị trừ điểm (đã có).
+- Viết test vào `src/lib/mealPicker.test.ts` trên nhánh mới tạo từ main, sau khi PR logic Kho của A vào main.
 - Hàm tính kcal món tự nấu từ nguyên liệu (lượng × kcal mỗi đơn vị), có test.
 - Kiểm nguồn số ngày bảo quản (`so_ngay_bao_quan`) D nhập trong bảng món của D; ghi nguồn vào cột `nguon`.
 

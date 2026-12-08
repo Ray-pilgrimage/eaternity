@@ -1,0 +1,139 @@
+// Meal Picker: chấm điểm và xếp món cho màn Gợi ý món.
+// Món ăn ngoài chấm theo bù protein và vừa kcal của bữa; món tự nấu cộng thêm phần dùng đồ sắp hết hạn.
+// Chỉ nhận dữ liệu và trả kết quả, không gọi Supabase hay AI.
+
+import type { Bua, CongThuc, DangMon, DinhDuong, LoKho, MonAn, Ngay } from '../types'
+import type { CachAn } from './goiYMon'
+import { trangThaiCongThuc, type TrangThaiCongThuc } from './kho'
+
+export type { CachAn }
+
+/**
+ * Trọng số (bản v2-2 trong demo). CHỜ C: C duyệt và chốt số, viết thêm test trọng số.
+ * Đổi số ở đây, không đổi trong hàm.
+ */
+export const trongSo = {
+  buProtein: 0.35,
+  vuaKcal: 0.25,
+  doSapHetHan: 0.4,
+  truMoiNguyenLieuThieu: 0.25,
+  /** Món nặng hơn phần kcal còn lại của ngày quá 150 kcal. */
+  truQuaNang: 0.5,
+  quaNangDu: 150,
+  /** Đồ uống ở bữa chính (không phải bữa phụ). */
+  truDoUongBuaChinh: 0.4,
+} as const
+
+/** Phần năng lượng mỗi bữa trong ngày (tổng 1). CHỜ C chốt cùng trọng số. */
+export const tyLeBua: Record<Bua, number> = { sang: 0.25, trua: 0.35, toi: 0.3, phu: 0.1 }
+
+/** Bữa ít nhất bao nhiêu kcal khi tính "vừa kcal", để bữa cuối ngày không về 0. */
+const kcalBuaToiThieu = 120
+
+export type MucTieuBua = { kcal: number; proteinG: number }
+
+/**
+ * Mục tiêu cho bữa đang chọn: phần của bữa theo tỷ lệ, không quá phần kcal còn lại trong ngày.
+ * Protein: nếu còn thiếu thì nhắm phần thiếu (tối đa 1,3 lần phần của bữa).
+ */
+export function mucTieuBua(mucTieuNgay: DinhDuong, daAn: DinhDuong, bua: Bua): MucTieuBua {
+  const conKcal = Math.max(mucTieuNgay.kcal - daAn.kcal, 0)
+  const conP = Math.max(mucTieuNgay.proteinG - daAn.proteinG, 0)
+  const pBua = mucTieuNgay.proteinG * tyLeBua[bua]
+  return {
+    kcal: Math.max(Math.min(Math.round(mucTieuNgay.kcal * tyLeBua[bua]), conKcal), kcalBuaToiThieu),
+    proteinG: Math.round(conP > 0 ? Math.min(conP, pBua * 1.3) : pBua),
+  }
+}
+
+/** Điểm dinh dưỡng chung cho mọi món: bù protein + vừa kcal của bữa. */
+export function diemDinhDuong(m: DinhDuong, muc: MucTieuBua): number {
+  const buP = Math.min(m.proteinG / Math.max(muc.proteinG, 1), 1)
+  const vuaK = Math.max(0, 1 - Math.abs(m.kcal - muc.kcal) / muc.kcal)
+  return trongSo.buProtein * buP + trongSo.vuaKcal * vuaK
+}
+
+export type LocDinhDuong = 'tat_ca' | 'dam' | 'itkcal' | 'itbeo'
+export type SapXep = 'hop' | 'kcal' | 'dam'
+
+export type DauVaoChonMon = {
+  monAn: readonly MonAn[]
+  congThuc: readonly CongThuc[]
+  lo: readonly LoKho[]
+  coSan: ReadonlySet<string>
+  ngay: Ngay
+  bua: Bua
+  mucTieuNgay: DinhDuong
+  daAn: DinhDuong
+  cachAn?: CachAn
+  /** Bật "Nấu từ Kho": chỉ công thức (có trừ Kho), món đủ đồ xếp trước. */
+  nauTuKho?: boolean
+  dangMon?: DangMon | 'tat_ca'
+  dinhDuong?: LocDinhDuong
+  sapXep?: SapXep
+}
+
+export type GoiY =
+  /** Món trong bảng món: ăn ngoài, hoặc món tự nấu đơn giản chưa có công thức. */
+  | { kieu: 'mon'; mon: MonAn; diem: number; dd: DinhDuong }
+  | { kieu: 'tu_nau'; congThuc: CongThuc; trangThai: TrangThaiCongThuc; diem: number; dd: DinhDuong }
+
+const laDoUong = (m: MonAn) => m.dangMon === 'uong' || m.nhan.includes('do_uong')
+
+/** Lọc theo dinh dưỡng: nhiều đạm ≥ 20 g, ít kcal ≤ 400, ít béo ≤ 10 g (1 phần). */
+function quaLocDinhDuong(d: DinhDuong, loc: LocDinhDuong): boolean {
+  if (loc === 'dam') return d.proteinG >= 20
+  if (loc === 'itkcal') return d.kcal <= 400
+  if (loc === 'itbeo') return d.fatG <= 10
+  return true
+}
+
+/**
+ * Xếp món cho Gợi ý món.
+ * - Ăn ngoài: món trong bảng món có khu_vuc = an_ngoai.
+ * - Tự nấu: món trong bảng món có khu_vuc = tu_nau, và các công thức (có kiểm Kho).
+ * - Nấu từ Kho: chỉ công thức.
+ */
+export function chonMon(v: DauVaoChonMon): GoiY[] {
+  const cachAn = v.cachAn ?? 'tat_ca'
+  const muc = mucTieuBua(v.mucTieuNgay, v.daAn, v.bua)
+  const conKcal = Math.max(v.mucTieuNgay.kcal - v.daAn.kcal, 0)
+  const tru = (d: DinhDuong, doUong: boolean) =>
+    (d.kcal > conKcal + trongSo.quaNangDu ? trongSo.truQuaNang : 0) +
+    (doUong && v.bua !== 'phu' ? trongSo.truDoUongBuaChinh : 0)
+
+  const ds: GoiY[] = []
+  if (!v.nauTuKho) {
+    for (const mon of v.monAn) {
+      if (mon.loai !== 'mon_an') continue
+      if (cachAn !== 'tat_ca' && mon.khuVuc !== cachAn) continue
+      if (v.dangMon && v.dangMon !== 'tat_ca' && mon.dangMon !== v.dangMon) continue
+      ds.push({ kieu: 'mon', mon, dd: mon, diem: diemDinhDuong(mon, muc) - tru(mon, laDoUong(mon)) })
+    }
+  }
+  if (v.nauTuKho || cachAn !== 'an_ngoai') {
+    // Công thức chưa có cột dang_mon: lọc dạng món thì công thức chỉ hiện khi chọn "com" (món + cơm) hoặc tất cả.
+    const locCongThuc = !v.dangMon || v.dangMon === 'tat_ca' || v.dangMon === 'com'
+    for (const ct of locCongThuc ? v.congThuc : []) {
+      const tt = trangThaiCongThuc(ct, v.lo, v.coSan, v.ngay)
+      const diem =
+        diemDinhDuong(ct, muc) +
+        trongSo.doSapHetHan * tt.cuuDo -
+        trongSo.truMoiNguyenLieuThieu * tt.thieu.length -
+        tru(ct, false)
+      ds.push({ kieu: 'tu_nau', congThuc: ct, trangThai: tt, dd: ct, diem })
+    }
+  }
+
+  const loc = v.dinhDuong ?? 'tat_ca'
+  const sapXep = v.sapXep ?? 'hop'
+  const soThieu = (g: GoiY) => (g.kieu === 'tu_nau' ? g.trangThai.thieu.length : 0)
+  return ds
+    .filter((g) => quaLocDinhDuong(g.dd, loc))
+    .sort(
+      (a, b) =>
+        (sapXep === 'kcal' ? a.dd.kcal - b.dd.kcal : sapXep === 'dam' ? b.dd.proteinG - a.dd.proteinG : 0) ||
+        (v.nauTuKho ? soThieu(a) - soThieu(b) : 0) ||
+        b.diem - a.diem,
+    )
+}
