@@ -1,14 +1,16 @@
 import { NavLink } from 'react-router'
 import { navItems } from './navItems'
+import { useSoCanhBao } from './useSoCanhBao'
 
 // Thanh điều hướng dưới, chỉ hiện trên màn hình hẹp (điện thoại, máy tính bảng dọc).
 export function BottomNav() {
+  const canhBao = useSoCanhBao()
   return (
     <nav
       aria-label="Điều hướng chính"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4">
+      <ul className="mx-auto grid max-w-md grid-cols-5">
         {navItems.map(({ to, label, Icon, activeBg }) => (
           <li key={to}>
             <NavLink
@@ -25,7 +27,15 @@ export function BottomNav() {
                   <span
                     className={`flex h-7 w-10 items-center justify-center rounded-full ${isActive ? activeBg : ''}`}
                   >
-                    <Icon className="size-5" />
+                    <span className="relative">
+                  <Icon className="size-5" />
+                  {to === '/kho' && canhBao > 0 && (
+                    <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
+                      {canhBao}
+                      <span className="sr-only"> đồ sắp hết hạn</span>
+                    </span>
+                  )}
+                </span>
                   </span>
                   {label}
                 </>

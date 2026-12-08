@@ -56,3 +56,12 @@ export function UserIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+export function FridgeIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <rect x="5" y="2.5" width="14" height="19" rx="3" fill="#D6ECF5" stroke="#2C8BB0" />
+      <path d="M5 10h14M8.5 6v1.5M8.5 13v3" stroke="#2C8BB0" />
+    </svg>
+  )
+}
