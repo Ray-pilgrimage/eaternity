@@ -68,14 +68,27 @@ describe('chonMon', () => {
     expect(ten(ds)[0]).toBe('pho')
   })
   it('lọc dạng món, nhiều đạm, và sắp xếp ít kcal', () => {
-    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dangMon: 'nuoc' }))).toEqual(['pho'])
-    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dinhDuong: 'dam' })).sort()).toEqual(['com_ga', 'pho'])
-    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', sapXep: 'kcal' }))).toEqual(['tra_sua', 'pho', 'com_ga'])
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dangMon: ['nuoc'] }))).toEqual(['pho'])
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dangMon: ['nuoc', 'uong'] })).sort()).toEqual(['pho', 'tra_sua'])
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', dinhDuong: ['dam'] })).sort()).toEqual(['com_ga', 'pho'])
+    const ucGa = mon('uc_ga', { kcal: 300, proteinG: 30 })
+    expect(ten(chonMon({ ...dauVao, monAn: [...monAn, ucGa], cachAn: 'an_ngoai', dinhDuong: ['dam', 'itkcal'] }))).toEqual(['uc_ga'])
+    expect(ten(chonMon({ ...dauVao, cachAn: 'an_ngoai', sapXep: ['kcal'] }))).toEqual(['tra_sua', 'pho', 'com_ga'])
+  })
+  it('sắp xếp nhiều tiêu chí theo thứ tự ưu tiên', () => {
+    const ds = [
+      mon('a', { kcal: 400, proteinG: 30, fatG: 20 }),
+      mon('b', { kcal: 300, proteinG: 30, fatG: 10 }),
+      mon('c', { kcal: 200, proteinG: 10, fatG: 5 }),
+    ]
+    const v = { ...dauVao, monAn: ds, congThuc: [], cachAn: 'an_ngoai' as const }
+    expect(ten(chonMon({ ...v, sapXep: ['dam', 'kcal'] }))).toEqual(['b', 'a', 'c'])
+    expect(ten(chonMon({ ...v, sapXep: ['beo', 'dam'] }))).toEqual(['c', 'b', 'a'])
   })
   it('món đã có công thức chỉ hiện một lần, dạng món lấy theo món gắn với công thức', () => {
     const gan = { ...dauVao, congThuc: [{ ...congThuc[0], monId: 'trung_ca_nha' }, congThuc[1]] }
     expect(ten(chonMon({ ...gan, cachAn: 'tu_nau' })).sort()).toEqual(['r_du', 'r_thieu'])
     const nuoc = { ...gan, congThuc: [{ ...congThuc[0], monId: 'pho' }] }
-    expect(ten(chonMon({ ...nuoc, cachAn: 'tu_nau', dangMon: 'nuoc' }))).toEqual(['r_du'])
+    expect(ten(chonMon({ ...nuoc, cachAn: 'tu_nau', dangMon: ['nuoc'] }))).toEqual(['r_du'])
   })
 })

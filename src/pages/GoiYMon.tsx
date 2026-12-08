@@ -8,7 +8,7 @@ import { vi } from '../i18n/vi'
 import { lapDanhSachDiCho } from '../lib/diCho'
 import { buaTheoGio, type Bua, type CachAn } from '../lib/goiYMon'
 import { tapCoSan, trangThaiCongThuc, truKho } from '../lib/kho'
-import { chonMon, type GoiY, type LocDinhDuong, type SapXep } from '../lib/mealPicker'
+import { chonMon, type GoiY, type LocDinhDuong, type TieuChiSapXep } from '../lib/mealPicker'
 import { tongDinhDuong } from '../lib/nhatKy'
 import { tinhMucTieu } from '../lib/nutrition'
 import type { CongThuc, DangMon, DinhDuong, HoSo, LoKho, MonAn } from '../types'
@@ -20,8 +20,8 @@ const so = (n: number) => Math.round(n).toLocaleString('vi-VN')
 const mucTieuTam: DinhDuong = { kcal: 2000, proteinG: 60, carbG: 260, fatG: 65 }
 
 type DuLieu = { mon: MonAn[]; congThuc: CongThuc[]; lo: LoKho[]; hoSo: HoSo | null; daAn: DinhDuong }
-type Loc = { dangMon: DangMon | 'tat_ca'; dinhDuong: LocDinhDuong; sapXep: SapXep }
-const locMacDinh: Loc = { dangMon: 'tat_ca', dinhDuong: 'tat_ca', sapXep: 'hop' }
+type Loc = { dangMon: DangMon[]; dinhDuong: LocDinhDuong[]; sapXep: TieuChiSapXep[] }
+const locMacDinh: Loc = { dangMon: [], dinhDuong: [], sapXep: [] }
 
 export function GoiYMon() {
   const ngay = homNay()
@@ -67,7 +67,7 @@ export function GoiYMon() {
       })
     : null
   const soMonDuDo = dl ? dl.congThuc.filter((c) => trangThaiCongThuc(c, dl.lo, coSan, ngay).thieu.length === 0).length : 0
-  const soLoc = (Object.keys(locMacDinh) as (keyof Loc)[]).filter((k) => loc[k] !== locMacDinh[k]).length
+  const soLoc = loc.dangMon.length + loc.dinhDuong.length + loc.sapXep.length
 
   const xong = (thongBao: string) => {
     setChiTiet(null)
@@ -213,17 +213,26 @@ export function GoiYMon() {
       <Modal open={mo === 'loc'} onClose={() => setMo('')} title={t.boLoc}>
         <NhomChip
           nhan={t.locDangMon}
+          tatCa={t.tatCa}
           giaTri={loc.dangMon}
           luaChon={t.dangMonLuaChon}
-          onChon={(v) => setLoc((l) => ({ ...l, dangMon: v }))}
+          onDoi={(v) => setLoc((l) => ({ ...l, dangMon: v }))}
         />
         <NhomChip
           nhan={t.locDinhDuong}
+          tatCa={t.tatCa}
           giaTri={loc.dinhDuong}
           luaChon={t.dinhDuongLuaChon}
-          onChon={(v) => setLoc((l) => ({ ...l, dinhDuong: v }))}
+          onDoi={(v) => setLoc((l) => ({ ...l, dinhDuong: v }))}
         />
-        <NhomChip nhan={t.sapXep} giaTri={loc.sapXep} luaChon={t.sapXepLuaChon} onChon={(v) => setLoc((l) => ({ ...l, sapXep: v }))} />
+        <NhomChip
+          nhan={t.sapXep}
+          tatCa={t.hopNhat}
+          giaTri={loc.sapXep}
+          luaChon={t.sapXepLuaChon}
+          onDoi={(v) => setLoc((l) => ({ ...l, sapXep: v }))}
+          thuTu
+        />
         <div className="flex justify-between gap-2">
           <button type="button" onClick={() => setLoc(locMacDinh)} className="text-sm font-medium text-brand">
             {t.boChon}
@@ -464,26 +473,49 @@ function Thanh(props: { nhan: string; co: number; muc: number; mau: string }) {
   )
 }
 
-function NhomChip<T extends string>(props: { nhan: string; giaTri: T; luaChon: Record<T, string>; onChon: (v: T) => void }) {
+/**
+ * Nhóm chip chọn nhiều. Chip đầu (tatCa) là "không chọn gì".
+ * thuTu: hiện số 1, 2, 3 theo thứ tự bấm (dùng cho sắp xếp ưu tiên).
+ */
+function NhomChip<T extends string>(props: {
+  nhan: string
+  tatCa: string
+  giaTri: readonly T[]
+  luaChon: Record<T, string>
+  onDoi: (v: T[]) => void
+  thuTu?: boolean
+}) {
+  const chip = (dangChon: boolean) =>
+    `flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm ${
+      dangChon ? 'border-brand bg-brand text-white' : 'border-line hover:bg-cream'
+    }`
   return (
     <fieldset>
       <legend className="text-sm font-semibold">{props.nhan}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
-        {(Object.entries(props.luaChon) as [T, string][]).map(([k, nhan]) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => props.onChon(k)}
-            aria-pressed={props.giaTri === k}
-            className={`rounded-full border px-3 py-1.5 text-sm ${
-              props.giaTri === k ? 'border-brand bg-brand text-white' : 'border-line hover:bg-cream'
-            }`}
-          >
-            {nhan}
-          </button>
-        ))}
+        <button type="button" onClick={() => props.onDoi([])} aria-pressed={!props.giaTri.length} className={chip(!props.giaTri.length)}>
+          {props.tatCa}
+        </button>
+        {(Object.entries(props.luaChon) as [T, string][]).map(([k, nhan]) => {
+          const viTri = props.giaTri.indexOf(k)
+          return (
+            <button
+              key={k}
+              type="button"
+              onClick={() => props.onDoi(viTri < 0 ? [...props.giaTri, k] : props.giaTri.filter((x) => x !== k))}
+              aria-pressed={viTri >= 0}
+              className={chip(viTri >= 0)}
+            >
+              {props.thuTu && viTri >= 0 && (
+                <span className="flex size-4 items-center justify-center rounded-full bg-white text-[10px] font-bold text-brand">
+                  {viTri + 1}
+                </span>
+              )}
+              {nhan}
+            </button>
+          )
+        })}
       </div>
     </fieldset>
   )
 }
-

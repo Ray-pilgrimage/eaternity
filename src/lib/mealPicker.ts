@@ -53,8 +53,9 @@ export function diemDinhDuong(m: DinhDuong, muc: MucTieuBua): number {
   return trongSo.buProtein * buP + trongSo.vuaKcal * vuaK
 }
 
-export type LocDinhDuong = 'tat_ca' | 'dam' | 'itkcal' | 'itbeo'
-export type SapXep = 'hop' | 'kcal' | 'dam'
+export type LocDinhDuong = 'dam' | 'itkcal' | 'itbeo'
+/** Tiêu chí sắp xếp. Danh sách rỗng = Hợp nhất (theo điểm). */
+export type TieuChiSapXep = 'dam' | 'kcal' | 'beo'
 
 export type DauVaoChonMon = {
   monAn: readonly MonAn[]
@@ -68,9 +69,12 @@ export type DauVaoChonMon = {
   cachAn?: CachAn
   /** Bật "Nấu từ Kho": chỉ công thức (có trừ Kho), món đủ đồ xếp trước. */
   nauTuKho?: boolean
-  dangMon?: DangMon | 'tat_ca'
-  dinhDuong?: LocDinhDuong
-  sapXep?: SapXep
+  /** Rỗng = tất cả; nhiều dạng = món thuộc một trong các dạng. */
+  dangMon?: readonly DangMon[]
+  /** Rỗng = tất cả; nhiều tiêu chí = món phải đạt hết. */
+  dinhDuong?: readonly LocDinhDuong[]
+  /** Theo thứ tự ưu tiên; rỗng = Hợp nhất. */
+  sapXep?: readonly TieuChiSapXep[]
 }
 
 export type GoiY =
@@ -81,7 +85,7 @@ export type GoiY =
 const laDoUong = (m: MonAn) => m.dangMon === 'uong' || m.nhan.includes('do_uong')
 
 /** Lọc theo dinh dưỡng: nhiều đạm ≥ 20 g, ít kcal ≤ 400, ít béo ≤ 10 g (1 phần). */
-function quaLocDinhDuong(d: DinhDuong, loc: LocDinhDuong): boolean {
+function datTieuChi(d: DinhDuong, loc: LocDinhDuong): boolean {
   if (loc === 'dam') return d.proteinG >= 20
   if (loc === 'itkcal') return d.kcal <= 400
   if (loc === 'itbeo') return d.fatG <= 10
@@ -105,7 +109,7 @@ export function chonMon(v: DauVaoChonMon): GoiY[] {
   // Món có công thức chỉ hiện một lần, ở dạng công thức (để kiểm Kho).
   const monTheoId = new Map(v.monAn.map((m) => [m.id, m]))
   const coCongThuc = new Set(v.congThuc.map((c) => c.monId).filter((id) => id !== null))
-  const dangMonKhop = (d: DangMon | null | undefined) => !v.dangMon || v.dangMon === 'tat_ca' || d === v.dangMon
+  const dangMonKhop = (d: DangMon | null | undefined) => !v.dangMon?.length || (d != null && v.dangMon.includes(d))
 
   const ds: GoiY[] = []
   if (!v.nauTuKho) {
@@ -130,14 +134,21 @@ export function chonMon(v: DauVaoChonMon): GoiY[] {
     }
   }
 
-  const loc = v.dinhDuong ?? 'tat_ca'
-  const sapXep = v.sapXep ?? 'hop'
+  const loc = v.dinhDuong ?? []
+  const sapXep = v.sapXep ?? []
+  const theo = (a: DinhDuong, b: DinhDuong) => {
+    for (const k of sapXep) {
+      const c = k === 'dam' ? b.proteinG - a.proteinG : k === 'kcal' ? a.kcal - b.kcal : a.fatG - b.fatG
+      if (c) return c
+    }
+    return 0
+  }
   const soThieu = (g: GoiY) => (g.kieu === 'tu_nau' ? g.trangThai.thieu.length : 0)
   return ds
-    .filter((g) => quaLocDinhDuong(g.dd, loc))
+    .filter((g) => loc.every((l) => datTieuChi(g.dd, l)))
     .sort(
       (a, b) =>
-        (sapXep === 'kcal' ? a.dd.kcal - b.dd.kcal : sapXep === 'dam' ? b.dd.proteinG - a.dd.proteinG : 0) ||
+        theo(a.dd, b.dd) ||
         (v.nauTuKho ? soThieu(a) - soThieu(b) : 0) ||
         b.diem - a.diem,
     )
