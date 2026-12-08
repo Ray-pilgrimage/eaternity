@@ -1,0 +1,30 @@
+{
+  "cau": "trưa ăn ngoài, tối tự nấu, thèm gà",
+  "lich_su": [
+    { "vai": "nguoi_dung", "noi_dung": "Lên thực đơn hôm nay" },
+    { "vai": "tro_ly", "noi_dung": "Mình lên thực đơn cho bữa trưa, bữa tối, bữa phụ. Hôm nay bạn muốn ăn ngoài hay tự nấu? Có thèm hoặc muốn tránh món gì không?" }
+  ],
+  "boi_canh": {
+    "ngay": "2026-12-08",
+    "muc_tieu": { "kcal": 2000, "protein_g": 80 },
+    "da_an": { "kcal": 420, "protein_g": 14 },
+    "bua_da_ghi": ["sang"],
+    "kho_sap_het": [{ "ten": "Trứng gà", "con_ngay": 1 }, { "ten": "Cà chua", "con_ngay": 2 }],
+    "ung_vien": {
+      "trua": [
+        { "id": "m:mau-com-ga-xoi-mo", "ten": "Cơm gà xối mỡ", "kieu": "an_ngoai", "kcal": 720, "protein_g": 35, "thieu": [], "dung_do_sap_het": [] },
+        { "id": "m:mau-pho-bo", "ten": "Phở bò", "kieu": "an_ngoai", "kcal": 450, "protein_g": 25, "thieu": [], "dung_do_sap_het": [] },
+        { "id": "ct:ct-trung-chien-ca-chua", "ten": "Trứng chiên cà chua + cơm", "kieu": "tu_nau", "kcal": 450, "protein_g": 16, "thieu": [], "dung_do_sap_het": ["Trứng gà", "Cà chua"] }
+      ],
+      "toi": [
+        { "id": "ct:ct-trung-chien-ca-chua", "ten": "Trứng chiên cà chua + cơm", "kieu": "tu_nau", "kcal": 450, "protein_g": 16, "thieu": [], "dung_do_sap_het": ["Trứng gà", "Cà chua"] },
+        { "id": "ct:ct-ga-kho-gung", "ten": "Gà kho gừng + cơm", "kieu": "tu_nau", "kcal": 600, "protein_g": 38, "thieu": ["Thịt gà"], "dung_do_sap_het": [] },
+        { "id": "m:mau-bun-bo", "ten": "Bún bò Huế", "kieu": "an_ngoai", "kcal": 550, "protein_g": 28, "thieu": [], "dung_do_sap_het": [] }
+      ],
+      "phu": [
+        { "id": "m:mau-sua-chua", "ten": "Sữa chua", "kieu": "an_ngoai", "kcal": 100, "protein_g": 4, "thieu": [], "dung_do_sap_het": [] },
+        { "id": "m:mau-chuoi", "ten": "Chuối", "kieu": "an_ngoai", "kcal": 100, "protein_g": 1, "thieu": [], "dung_do_sap_het": [] }
+      ]
+    }
+  }
+}

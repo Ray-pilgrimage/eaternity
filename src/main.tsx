@@ -11,6 +11,7 @@ import { Kho } from './pages/Kho'
 import { LenMon } from './pages/LenMon'
 import { NhatKy } from './pages/NhatKy'
 import { TongQuan } from './pages/TongQuan'
+import { TroLy } from './pages/TroLy'
 
 // Mỗi màn hình một đường dẫn. vercel.json chuyển mọi đường dẫn về index.html
 // để mở thẳng link con (ví dụ /nhat-ky) không bị lỗi 404.
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: '/kho', element: <Kho /> },
       { path: '/len-mon', element: <LenMon /> },
       { path: '/ho-so', element: <HoSo /> },
+      { path: '/tro-ly', element: <TroLy /> },
       { path: '*', element: <KhongTimThay /> },
     ],
   },

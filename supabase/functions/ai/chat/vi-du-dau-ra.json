@@ -1,0 +1,15 @@
+{
+  "loi_nhan": "Thực đơn cho các bữa còn lại hôm nay, có gà như bạn muốn.",
+  "hoi_lai": null,
+  "goi_y_tra_loi": ["Đổi món bữa tối", "Muốn tự lọc"],
+  "thuc_don": [
+    { "bua": "trua", "mon_id": "m:mau-com-ga-xoi-mo", "ly_do": "ăn ngoài · có gà · nhiều đạm" },
+    { "bua": "toi", "mon_id": "ct:ct-ga-kho-gung", "ly_do": "có gà · thiếu thịt gà" },
+    { "bua": "phu", "mon_id": "m:mau-sua-chua", "ly_do": "nhẹ, thêm chút đạm" }
+  ],
+  "loi_khuyen": [
+    "Trứng gà trong tủ còn 1 ngày, mai nấu trứng chiên cà chua cho kịp.",
+    "Bữa tối thêm một đĩa rau luộc cho đủ chất xơ."
+  ],
+  "bo_loc": null
+}

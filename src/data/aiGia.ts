@@ -6,6 +6,7 @@ import type { DinhDuong, MonAn } from '../types'
 import type { AI } from './ai'
 import { monMau } from './monMau'
 import { boDau } from './ngay'
+import { troLyGia } from './troLyGia'
 
 // Bảng số thô cho AI giả của ô "Mình đã ăn gì?". Chỉ để thử giao diện, CHƯA kiểm nguồn.
 // Thứ tự quan trọng: từ khóa cụ thể đứng trước ("trung chien" trước "trung").
@@ -58,6 +59,10 @@ export function taoAIGia({ mon = monMau, choMs = 1200 }: Tuy = {}): AI {
           }
         }),
       }
+    },
+    async troLy(yeuCau) {
+      await cho()
+      return { ok: true, duLieu: troLyGia(yeuCau) }
     },
   }
 }
