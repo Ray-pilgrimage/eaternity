@@ -190,6 +190,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Hàm tính kcal món tự nấu từ nguyên liệu (lượng × kcal mỗi đơn vị), có test.
 - Kiểm nguồn số ngày bảo quản (`so_ngay_bao_quan`) D nhập trong bảng món của D; ghi nguồn vào cột `nguon`.
 
+**Sửa 9/12:** A đã làm thay phần code của Việc 8 (nhánh `feat/trong-so-meal-picker`): giữ trọng số đề xuất (đã ghi chốt ở đầu `src/lib/mealPicker.ts`); thêm test món dùng đồ hết hạn hôm nay xếp trên món tương tự; thêm hàm `dinhDuongTuNguyenLieu` (`src/lib/dinhDuongCongThuc.ts`, 5 test). Nguyên liệu lượng 0 (chỉ cần có) không cộng vào số. Còn lại cho C: kiểm nguồn `so_ngay_bao_quan` trong bảng món của D.
+
 ## Việc 9 (12–13/12): Công thức What-if
 
 **Để làm gì:** What-if là phép tính, không cần AI. C viết thêm vào `src/lib/nutrition.ts`, cùng quy tắc với Việc 2: chỉ phép tính, có test.
