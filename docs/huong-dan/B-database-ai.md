@@ -7,14 +7,27 @@ Viết lại ngày 9/12. Lịch chung: [docs/plan.md](../plan.md). B giữ các 
 - Việc 1–3: 2 project Supabase (dev, prod), đăng nhập ẩn danh, Gemini key trong Secrets.
 - Việc 4: 10 bảng, bật RLS.
 - Việc 5: nạp bảng món (`foods.sql`).
-- Việc 6: `src/data/khoSupabase.ts` (PR #42).
+- Việc 6 (phần code): `src/data/khoSupabase.ts` (PR #42). Link web chưa đọc được database: làm tiếp Việc 6 bên dưới.
 
 ## Lịch
 
-- **Đến 10h30 ngày 12/12:** ôn thi; rảnh thì làm Việc 7 trước.
-- **Chiều 12/12 – 13/12:** Việc 7, rồi Việc 8. Dán `recipes.sql` khi A gửi.
+- **Đến 10h30 ngày 12/12:** ôn thi; rảnh thì làm Việc 6 trước.
+- **Chiều 12/12 – 13/12:** Việc 6 (làm đầu tiên), rồi Việc 7, Việc 8. Dán `recipes.sql` khi A gửi.
 - **14–16/12:** Việc 9 (`scan-menu`, rồi `scan-kho`). Tăng giới hạn đăng nhập trước 15/12.
 - **17–18/12:** Việc 10.
+
+## Việc 6 (làm trước, chiều 12/12): Cho link web đọc được database
+
+Hiện tại link web báo "Không đọc được nhật ký. Thử tải lại trang." Code đã có (PR #42); thiếu phần cài đặt trên Supabase prod hoặc Vercel. Làm lần lượt, xong bước nào thử lại link web:
+
+- **Xem lỗi thật:** mở link web → F12 → tab Console và Network, tải lại trang. Chụp dòng lỗi màu đỏ (không chụp key), gửi A hoặc dán cho Claude Code.
+- **Vercel:** Settings → Environment Variables có `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` của project **prod**, tick Production (Preview trỏ dev). Sửa xong phải Redeploy.
+- **Supabase prod → Authentication → Sign In / Providers:** bật **Allow anonymous sign-ins**.
+- **Supabase prod → SQL Editor:** đã chạy `supabase/migrations/20261209000000_init_schema.sql` (Table Editor thấy 10 bảng), rồi `supabase/seed/foods.sql` (bảng `foods` có 168 dòng).
+- **Supabase prod → Authentication → URL Configuration:** Site URL là link web.
+- Làm giống hệt trên project dev cho link preview.
+
+Đúng khi: trên link web nhập hồ sơ, ghi 1 bữa, tải lại trang vẫn còn; ô tìm món có hơn 100 món.
 
 ## Việc 7: Hàm scan-food
 
