@@ -97,3 +97,52 @@ export function conLai(mucTieu: DinhDuong, daAn: DinhDuong): DinhDuong {
     fatG: mucTieu.fatG - daAn.fatG,
   }
 }
+
+// ---------- What-if (Việc 9 của C) ----------
+// Mô phỏng chênh lệch kcal khi đổi một món, không phải dự đoán y khoa. Kết quả luôn hiện là ước tính.
+// 1 kg mỡ ≈ 7.700 kcal: quy ước phổ biến (Wishnofsky 1958, "3.500 kcal/pound"); cân nặng thật thay đổi
+// chậm dần theo thời gian (Hall và cộng sự, Lancet 2011;378:826–837), nên số kg chỉ để tham khảo.
+
+export const KCAL_MOI_KG = 7700
+/** Một tháng tính 30 ngày. */
+export const NGAY_MOI_THANG = 30
+
+function kiemSoLan(soLanMoiTuan: number) {
+  if (!Number.isInteger(soLanMoiTuan) || soLanMoiTuan < 0 || soLanMoiTuan > 21)
+    throw new RangeError('Số lần mỗi tuần phải là số nguyên từ 0 đến 21')
+}
+
+/** Chênh lệch kcal mỗi tuần = chênh lệch mỗi lần × số lần mỗi tuần. Âm = ăn ít hơn. */
+export function kcalMoiTuan(chenhMoiLan: number, soLanMoiTuan: number): number {
+  kiemSoLan(soLanMoiTuan)
+  return Math.round(chenhMoiLan * soLanMoiTuan) || 0 // bỏ số -0
+}
+
+/** Chênh lệch kcal sau một số ngày = mỗi tuần × số ngày / 7. Dùng cho biểu đồ trước–sau. */
+export function kcalSauSoNgay(chenhMoiLan: number, soLanMoiTuan: number, soNgay: number): number {
+  kiemSoLan(soLanMoiTuan)
+  if (soNgay < 0) throw new RangeError('Số ngày không được âm')
+  return Math.round((chenhMoiLan * soLanMoiTuan * soNgay) / 7) || 0
+}
+
+/** Cân nặng ước tính từ kcal: kcal / 7.700, làm tròn 2 chữ số. */
+export function kgTuKcal(kcal: number): number {
+  return Math.round((kcal / KCAL_MOI_KG) * 100) / 100 || 0
+}
+
+export type KetQuaWhatIf = {
+  /** Món mới trừ món cũ, 1 lần. */
+  moiLan: number
+  moiTuan: number
+  /** 30 ngày. */
+  moiThang: number
+  /** Cân nặng ước tính sau 30 ngày; âm = giảm. */
+  kgMoiThang: number
+}
+
+/** What-if: đổi món cũ (kcalCu) thành món mới (kcalMoi, 0 nếu bỏ hẳn) soLanMoiTuan lần mỗi tuần. */
+export function tinhWhatIf(kcalCu: number, kcalMoi: number, soLanMoiTuan: number): KetQuaWhatIf {
+  const moiLan = Math.round(kcalMoi - kcalCu)
+  const moiThang = kcalSauSoNgay(moiLan, soLanMoiTuan, NGAY_MOI_THANG)
+  return { moiLan, moiTuan: kcalMoiTuan(moiLan, soLanMoiTuan), moiThang, kgMoiThang: kgTuKcal(moiThang) }
+}
