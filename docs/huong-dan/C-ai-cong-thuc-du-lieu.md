@@ -169,6 +169,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Gặp lỗi 429 là chạm giới hạn miễn phí, chờ vài phút rồi thử lại.
 - Thử theo ảnh nhóm tự chụp, không lấy ảnh trên mạng (ảnh mạng thường đẹp hơn thực tế, làm tỉ lệ đúng bị cao giả).
 
+**Sửa 9/12:** A đã làm thay phần viết của Việc 6 (nhánh `feat/prompt-scan-food`): `supabase/functions/scan-food/prompt.md` bản v1 và `vi-du.json`. AI trả `la_do_an` và tối đa 3 món; tên phải chép đúng một dòng trong danh sách món, món lạ kèm `uoc_tinh`. App kiểm JSON bằng `kiemTraKetQuaScan` (`src/lib/scanFood.ts`, có test). Còn lại cho C: đo 30 ảnh + 5 ảnh món lạ của D trên AI Studio theo bảng "Đo" trong `prompt.md`, sửa prompt thành v2 nếu cần (sửa thẳng file trên nhánh mới, mở PR).
+
 ## Việc 7 (10/12): Prompt AI gợi ý (hàm goi-y-loc)
 
 **Để làm gì:** người dùng gõ một câu như "muốn món nhiều đạm, ít béo" ở nút ✦ AI gợi ý; AI chuyển câu đó thành bộ lọc cho màn Gợi ý món.
