@@ -38,7 +38,7 @@ Cả nhóm ôn thi. Ai rảnh thì làm trước, theo đúng thứ tự trong f
 
 - **A:** merge Trợ lý (#37) và deploy hàm `tro-ly`; nối AI thật vào Chụp ảnh, ô chat ở nút +, nút ✦ AI gợi ý (khi B xong hàm tương ứng); màn What-if; chuyển công thức nấu của người phụ giúp vào database.
 - **Phần C (A + bạn cùng tab):** viết prompt `scan-menu`, `scan-kho`; gom kết quả thử AI của người phụ giúp, sửa prompt.
-- **B:** Việc 7 (`scan-food`, `_shared/llm.ts`, `aiSupabase.ts`), Việc 8 (`uoc-tinh`, `goi-y-loc`).
+- **B:** Việc 6 (cho link web đọc được database, làm đầu tiên), Việc 7 (`scan-food`, `_shared/llm.ts`, `aiSupabase.ts`), Việc 8 (`uoc-tinh`, `goi-y-loc`).
 - **Người phụ giúp:** gói 1–7 (ảnh, thử prompt, công thức nấu).
 
 ### 14/12 – 16/12: phần nâng cao, người dùng thử
