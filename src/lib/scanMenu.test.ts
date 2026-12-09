@@ -14,7 +14,7 @@ describe('kiemTraKetQuaMenu', () => {
     expect(kiemTraKetQuaMenu(viDu.menu_quan_pho, bang)).toEqual([
       { ten: 'Phở tái nạm (tô nhỏ)', gia: 40000, monId: 'f1', uocTinh: null },
       { ten: 'Phở gà', gia: 40000, monId: 'f2', uocTinh: null },
-      { ten: 'Gỏi cuốn', gia: 20000, monId: 'f3', uocTinh: null },
+      { ten: 'Gỏi cuốn tôm thịt (2 cuốn)', gia: 20000, monId: 'f3', uocTinh: null },
       { ten: 'Quẩy', gia: 5000, monId: null, uocTinh: { kcal: 150, proteinG: 2.5, carbG: 17, fatG: 8 } },
       { ten: 'Trà tắc', gia: null, monId: null, uocTinh: { kcal: 120, proteinG: 0, carbG: 30, fatG: 0 } },
     ])

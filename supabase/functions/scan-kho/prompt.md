@@ -10,7 +10,7 @@ Màn Nhập Kho bằng ảnh, 3 chế độ (trùng `NguonNhapKho` trong `src/ty
 
 AI **chỉ nhận diện và chọn tên nguyên liệu có sẵn**, kèm số lượng và độ tự tin. AI không đưa số dinh dưỡng hay hạn dùng: hạn dùng app tự tính bằng `so_ngay_bao_quan` của bảng foods. Người dùng luôn xem lại và sửa trước khi lưu.
 
-Đầu vào gửi Gemini: ảnh JPEG (trang web đã thu nhỏ, cạnh dài 1600 px để đọc được chữ trên hóa đơn) + một đoạn chữ:
+Đầu vào gửi Gemini: ảnh JPEG (trang web đã thu nhỏ bằng `thuNhoAnh`, cạnh dài 1024 px) + một đoạn chữ:
 
 ```text
 CHE_DO: hoa_don
@@ -29,6 +29,8 @@ Cấu hình gợi ý: `responseMimeType: "application/json"`, `temperature: 0.2`
 - `ten` có trong danh sách thì lấy mã nguyên liệu; không có thì giữ dòng với mã trống để người dùng chọn tay, bỏ số lượng.
 - Số lượng không phải số dương thì để trống; làm tròn 1 chữ số thập phân. Độ tự tin ngoài 0–1 bị kẹp lại.
 - Giữ thứ tự như trên hóa đơn.
+
+Khi đo mà chữ trên hóa đơn bị đọc sai nhiều, thử gửi ảnh cạnh dài 1600 px (`CANH_DAI_TOI_DA` trong `src/lib/anh.ts` đang cố định 1024, cần thêm tham số).
 
 ## System prompt
 

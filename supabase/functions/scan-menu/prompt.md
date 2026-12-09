@@ -4,7 +4,7 @@ Màn Menu quán: người dùng chụp menu của quán, AI đọc tên món và
 
 Nhãn Nên chọn / Được / Không hợp do app xếp theo dinh dưỡng còn thiếu trong ngày, **không do AI chọn**.
 
-Đầu vào gửi Gemini: ảnh menu JPEG (trang web đã thu nhỏ, cạnh dài 1600 px để đọc được chữ nhỏ) + một đoạn chữ:
+Đầu vào gửi Gemini: ảnh menu JPEG (trang web đã thu nhỏ bằng `thuNhoAnh`, cạnh dài 1024 px) + một đoạn chữ:
 
 ```text
 DANH_SACH_MON:
@@ -19,6 +19,8 @@ Cấu hình gợi ý: `responseMimeType: "application/json"`, `temperature: 0.2`
 - `ten_trong_danh_sach` có trong bảng thì lấy mã món, bỏ số AI. AI quên điền mà `ten_mon` trùng đúng một tên trong bảng thì vẫn khớp.
 - Không khớp mà thiếu hoặc sai số ước tính thì bỏ món đó.
 - Giá không phải số nguyên dương thì để trống. Tên món trùng thì giữ lần đầu. Giữ thứ tự như trên menu.
+
+Khi đo mà chữ nhỏ trên menu bị đọc sai nhiều, thử gửi ảnh cạnh dài 1600 px (`CANH_DAI_TOI_DA` trong `src/lib/anh.ts` đang cố định 1024, cần thêm tham số).
 
 ## System prompt
 

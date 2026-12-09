@@ -4,7 +4,7 @@
     "mon": [
       { "ten_mon": "Phở tái nạm (tô nhỏ)", "gia": 40000, "ten_trong_danh_sach": "Phở bò tái nạm", "uoc_tinh": null },
       { "ten_mon": "Phở gà", "gia": 40000, "ten_trong_danh_sach": "Phở gà", "uoc_tinh": null },
-      { "ten_mon": "Gỏi cuốn", "gia": 20000, "ten_trong_danh_sach": "Gỏi cuốn tôm thịt", "uoc_tinh": null },
+      { "ten_mon": "Gỏi cuốn tôm thịt (2 cuốn)", "gia": 20000, "ten_trong_danh_sach": "Gỏi cuốn tôm thịt", "uoc_tinh": null },
       {
         "ten_mon": "Quẩy",
         "gia": 5000,
