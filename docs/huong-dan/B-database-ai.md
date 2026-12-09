@@ -150,6 +150,8 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 - Nạp vào project dev bằng Table Editor → bảng foods → Import data from CSV, hoặc nhờ Claude Code viết script nạp.
 - Khi dữ liệu ổn, nạp vào prod.
 
+**Sửa 9/12:** bảng món của D chưa đạt kiểm tra (PR #32 đang nháp), nên làm Việc 6 rồi Việc 7 trước, quay lại Việc 5 khi PR #32 hết nháp. Việc 6 chỉ cần Việc 4 xong. Để thử Việc 6 trên dev, thêm tay vài dòng nguyên liệu vào bảng foods trong Table Editor (ví dụ Trứng gà, Sữa tươi, `loai` = nguyen_lieu, có `so_ngay_bao_quan`); xóa các dòng này trước khi nạp file thật. Không thêm dòng tạm vào prod.
+
 ## Việc 6 (10/12): Nối dữ liệu Kho và thực đơn
 
 **Để làm gì:** A viết logic trong `src/lib/kho.ts`, `mealPicker.ts`, `diCho.ts`; các hàm chỉ nhận dữ liệu và trả kết quả, không gọi Supabase. B thêm vào `khoSupabase.ts` phần đọc ghi `kho_lo`, `plan_items`, `user_foods`, `recipes`, để các màn Kho, Gợi ý món, Lên món, Đi chợ chạy bằng dữ liệu thật.
