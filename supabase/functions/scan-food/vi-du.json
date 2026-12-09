@@ -1,0 +1,23 @@
+{
+  "trong_danh_sach": {
+    "la_do_an": true,
+    "mon": [
+      { "ten_mon": "Cơm tấm sườn", "trong_danh_sach": true, "do_tu_tin": 0.86, "uoc_tinh": null },
+      { "ten_mon": "Cơm tấm sườn bì chả", "trong_danh_sach": true, "do_tu_tin": 0.4, "uoc_tinh": null },
+      { "ten_mon": "Cơm gà", "trong_danh_sach": true, "do_tu_tin": 0.12, "uoc_tinh": null }
+    ]
+  },
+  "ngoai_danh_sach": {
+    "la_do_an": true,
+    "mon": [
+      {
+        "ten_mon": "Bánh xèo",
+        "trong_danh_sach": false,
+        "do_tu_tin": 0.78,
+        "uoc_tinh": { "khau_phan": "1 cái lớn", "kcal": 400, "protein_g": 12, "carb_g": 40, "fat_g": 21.5 }
+      },
+      { "ten_mon": "Bánh mì thịt", "trong_danh_sach": true, "do_tu_tin": 0.1, "uoc_tinh": null }
+    ]
+  },
+  "khong_phai_do_an": { "la_do_an": false, "mon": [] }
+}

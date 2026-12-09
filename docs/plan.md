@@ -1,52 +1,64 @@
 # Kế hoạch EATERNITY
 
-> **Cập nhật 7/12:** nhóm đã chốt v2 (Kho thông minh, không ngân sách). Lịch từ 8/12 và phần thay đổi của từng người: [huong-dan/v2-cap-nhat.md](huong-dan/v2-cap-nhat.md).
+Code: [github.com/npunnie/eaternity](https://github.com/npunnie/eaternity)
 
-Hoàn thiện 15/12, nộp 18/12. Giao diện **ưu tiên máy tính** (chiếu khi pitch, người dùng thử trên laptop), vẫn dùng được trên điện thoại; giao diện tiếng Việt.
-Công nghệ và cách làm: xem `docs/tech-stack.md`. Hướng dẫn từng người: `docs/huong-dan/`.
+Viết lại ngày 9/12. Lịch dưới đây thay cho mọi lịch cũ.
 
-## Vai trò
+Làm tính năng đến hết **16/12**, **17/12** chỉ sửa lỗi, nộp **18/12**. Giao diện ưu tiên máy tính (chiếu khi pitch), vẫn dùng được trên điện thoại; giao diện tiếng Việt.
+Công nghệ: `docs/tech-stack.md`. Hướng dẫn từng người: `docs/huong-dan/`.
 
-| Người | Vai trò | Làm trong repo? | Công cụ AI |
-|---|---|---|---|
-| A | Giao diện, deploy, What-if | Có | Claude Code (Claude Pro) |
-| B | Database, Meal Picker, hàm gọi AI, Fridge Scanner | Có | Claude Code (Claude Pro) |
-| C | Prompt và đánh giá AI (Food/Fridge Scanner), công thức dinh dưỡng, script kiểm tra dữ liệu món | Có | Google AI Studio, công cụ AI miễn phí |
-| D | Dữ liệu món, khảo sát, người dùng thử, ảnh thử AI, trích dẫn, pitch | Không | — |
+## Phạm vi (đã chốt)
 
-D làm hoàn toàn trên Google Sheets/Forms/Drive và trình duyệt điện thoại; C là người đưa dữ liệu của D vào repo. Việc của D nhiều nhưng đơn giản; lịch chi tiết ở `docs/huong-dan/D-du-lieu-khao-sat-pitch.md`.
+- **Phần chính (đã có giao diện):** Hồ sơ, Nhật ký chia bữa và ô chat ở nút +, Tổng quan, Chụp ảnh món, Gợi ý món và Bộ lọc, Lên món, Kho và Đi chợ, cảnh báo hạn dùng.
+- **Phần nâng cao (chốt 9/12):** What-if, Trợ lý chat, Menu quán (`scan-menu`), Nhập Kho bằng ảnh (`scan-kho`).
+- **Bỏ:** Công thức AI, thông báo đẩy, ngân sách.
 
-## Mốc chung
+## Ai làm gì
 
-| Ngày | Mốc | Cách kiểm tra |
-|---|---|---|
-| 6/12 | Chốt phạm vi, vai trò, công nghệ | PR tài liệu được duyệt |
-| 8/12 | Tính được mục tiêu dinh dưỡng; có 30 món | Nhập hồ sơ trên link web ra đúng số kcal |
-| 9/12 | Ghi được bữa ăn và nước; có 50 món | Ghi 3 bữa, số trên Tổng quan cập nhật |
-| 10/12 | Gợi ý món đúng ngân sách | 3–5 món, không món nào vượt ngân sách |
-| 11/12 | Food Scanner chạy trên link web | C có tỉ lệ nhận đúng trên 30 ảnh |
-| **Tối 11/12** | **Quyết định tính năng nâng cao** | Theo bảng ở mục 9 trong `tech-stack.md` |
-| 13/12 | Tính năng nâng cao chạy được (nếu làm) | Demo được trên link web |
-| 14/12 | Người dùng thử | Có danh sách lỗi |
-| 15/12 | **Chốt bản hoàn thiện, ngừng thêm tính năng** | Backup dữ liệu xong |
-| 18/12 | Nộp | Link web, pitch, video |
+- **A (kiêm phần của C, cùng 1 bạn):** giao diện, deploy, nối AI vào màn hình, What-if; viết prompt, đo AI, công thức dinh dưỡng. File: [huong-dan/A-giao-dien-deploy.md](huong-dan/A-giao-dien-deploy.md).
+- **B:** Supabase, các hàm AI (Edge Function). File: [huong-dan/B-database-ai.md](huong-dan/B-database-ai.md).
+- **Người phụ giúp (3–7 người):** chụp ảnh, thử prompt, viết công thức nấu, dùng thử, tổng hợp góp ý. Nhóm tự chia gói. File: [huong-dan/phu-giup.md](huong-dan/phu-giup.md).
+- **Bảng món:** đã xong 9/12. Cột, mã và luật để tra cứu: [huong-dan/D-du-lieu-khao-sat-pitch.md](huong-dan/D-du-lieu-khao-sat-pitch.md).
 
-## Lịch từng người
+## Đã xong (đến 9/12)
 
-| Ngày | A | B | C | D |
-|---|---|---|---|---|
-| 7/12 | Khung web, PR đầu tiên | Supabase, Gemini key, bảng database | Cài công cụ; công thức; script kiểm tra dữ liệu | Tạo Sheet món, nhập món; soạn khảo sát |
-| 8/12 | Hồ sơ; nối Vercel cùng chủ repo | Lưu hồ sơ; nạp 30 món | Công thức, script kiểm tra → PR; soát và đưa 30 món vào repo | **Đủ 30 món**; gửi khảo sát |
-| 9/12 | Tổng quan, Nhật ký, nước | Lưu nhật ký, nước | Prompt Food Scanner bản 1 (10 ảnh đầu); soát và đưa 50 món vào repo | **Đủ 50 món**; chụp 10 ảnh món |
-| 10/12 | Gợi ý món | Logic Meal Picker | Thử prompt trên 30 ảnh, chỉnh | Khảo sát giá quán ăn gần trường + chụp đủ 30 ảnh |
-| 11/12 | Màn hình chụp ảnh | Hàm `scan-food` dùng prompt của C | Đo tỉ lệ đúng trên link web | Dùng thử app, ghi lỗi; tổng hợp khảo sát |
-| 12–13/12 | What-if (nếu làm) | Fridge Scanner (nếu làm) | Prompt Fridge Scanner, thử 10 ảnh tủ lạnh | Sửa dữ liệu; mời người thử; kiểm tra trích dẫn; khung pitch |
-| 14/12 | Sửa lỗi giao diện | Sửa lỗi logic; tăng giới hạn đăng nhập | Sửa lỗi công thức/prompt | **Tổ chức người dùng thử** |
-| 15/12 | Chốt | Chốt, backup dữ liệu | Chốt | Chốt bảng món, danh sách lỗi |
-| 16–18/12 | Sửa lỗi; quay demo app | Giữ Supabase hoạt động | Sửa lỗi; số liệu AI cho pitch | **Pitch, video, nộp** |
+- Giao diện đủ các màn hình phần chính, chạy bằng dữ liệu thật trên Supabase (PR #42).
+- Bảng món 168 dòng (117 món, 51 nguyên liệu) đã nạp vào database.
+- Công thức dinh dưỡng có nguồn, công thức What-if, trọng số Meal Picker, script kiểm tra bảng món.
+- Prompt bản đầu của `uoc-tinh`, `goi-y-loc`, `scan-food` (chưa đo bằng AI thật).
+- Trợ lý chat: code xong (PR #37), chờ duyệt và deploy.
 
-## Quy tắc khi trễ hạn
+## Lịch
 
-- Dữ liệu món là việc gấp nhất: thiếu 30 món vào tối 8/12 thì D dừng mọi việc khác để nhập, C hỗ trợ nhập cùng.
-- Phần lõi chưa xong vào tối 11/12 thì không làm tính năng nâng cao.
-- Sau 15/12 chỉ sửa lỗi, không thêm tính năng.
+### Đến 10h30 ngày 12/12
+
+Cả nhóm ôn thi. Ai rảnh thì làm trước, theo đúng thứ tự trong file của mình.
+
+### Chiều 12/12 – 13/12: phần lõi
+
+- **A:** merge Trợ lý (#37) và deploy hàm `tro-ly`; nối AI thật vào Chụp ảnh, ô chat ở nút +, nút ✦ AI gợi ý (khi B xong hàm tương ứng); màn What-if; chuyển công thức nấu của người phụ giúp vào database.
+- **Phần C (A + bạn cùng tab):** viết prompt `scan-menu`, `scan-kho`; gom kết quả thử AI của người phụ giúp, sửa prompt.
+- **B:** Việc 7 (`scan-food`, `_shared/llm.ts`, `aiSupabase.ts`), Việc 8 (`uoc-tinh`, `goi-y-loc`).
+- **Người phụ giúp:** gói 1–7 (ảnh, thử prompt, công thức nấu).
+
+### 14/12 – 16/12: phần nâng cao, người dùng thử
+
+- **A:** màn Menu quán, màn Nhập Kho bằng ảnh.
+- **Phần C:** đo `scan-menu`, `scan-kho` bằng ảnh của người phụ giúp.
+- **B:** Việc 9 (`scan-menu`, rồi `scan-kho`); tăng giới hạn đăng nhập ẩn danh trước 15/12.
+- **Người phụ giúp:** gói 8–12 (thử Trợ lý, dùng thử, **buổi người dùng thử 15/12**, trích dẫn, tổng hợp góp ý).
+
+### 17/12: chỉ sửa lỗi
+
+Sửa lỗi từ danh sách người dùng thử, quay video demo. B xuất dữ liệu prod ra file (Việc 10).
+
+### 18/12: nộp
+
+Link web, pitch, video.
+
+## Quy tắc cắt
+
+- Phần lõi phải chạy trên link web trước khi làm phần nâng cao.
+- **18h ngày 16/12:** phần nâng cao nào chưa chạy trên link web thì bỏ, `scan-kho` bỏ trước.
+- Từ 17/12 không thêm tính năng.
+- Mỗi PR: Vercel build thành công và có ít nhất 1 người duyệt mới merge.

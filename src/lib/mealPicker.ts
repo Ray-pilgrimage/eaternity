@@ -9,7 +9,7 @@ import { trangThaiCongThuc, type TrangThaiCongThuc } from './kho'
 export type { CachAn }
 
 /**
- * Trọng số (bản v2-2 trong demo). CHỜ C: C duyệt và chốt số, viết thêm test trọng số.
+ * Trọng số (bản v2-2 trong demo), chốt 9/12 theo đề xuất ở Việc 8 của C; test ở mealPicker.test.ts.
  * Đổi số ở đây, không đổi trong hàm.
  */
 export const trongSo = {
@@ -24,7 +24,7 @@ export const trongSo = {
   truDoUongBuaChinh: 0.4,
 } as const
 
-/** Phần năng lượng mỗi bữa trong ngày (tổng 1). CHỜ C chốt cùng trọng số. */
+/** Phần năng lượng mỗi bữa trong ngày (tổng 1), chốt 9/12 cùng trọng số. */
 export const tyLeBua: Record<Bua, number> = { sang: 0.25, trua: 0.35, toi: 0.3, phu: 0.1 }
 
 /** Bữa ít nhất bao nhiêu kcal khi tính "vừa kcal", để bữa cuối ngày không về 0. */

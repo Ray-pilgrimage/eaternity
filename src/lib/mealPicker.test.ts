@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { tapCoSan } from './kho'
 import { ct, HOM, lo, mon } from './khoTest.fixture'
-import { chonMon, diemDinhDuong, mucTieuBua, tyLeBua, type DauVaoChonMon } from './mealPicker'
+import { chonMon, diemDinhDuong, mucTieuBua, trongSo, tyLeBua, type DauVaoChonMon } from './mealPicker'
 
 const ngay = { kcal: 2000, proteinG: 80, carbG: 250, fatG: 60 }
 const chuaAn = { kcal: 0, proteinG: 0, carbG: 0, fatG: 0 }
@@ -55,6 +55,15 @@ describe('chonMon', () => {
     const ds = chonMon({ ...dauVao, nauTuKho: true })
     expect(ten(ds)).toEqual(['r_du', 'r_thieu'])
     expect(ds[1].kieu === 'tu_nau' && ds[1].trangThai.thieu.map((t) => t.monId)).toEqual(['ga', 'gung'])
+  })
+  it('món dùng đồ hết hạn hôm nay xếp trên món tương tự không dùng (Việc 8 của C)', () => {
+    // Hai công thức giống hệt số dinh dưỡng và đều đủ đồ; chỉ khác hạn dùng của nguyên liệu chính.
+    const hai = [ct('r_xa', 'Trứng hấp', [['trung_b', 2]]), ct('r_gap', 'Trứng chiên', [['trung', 2]])]
+    const lo2 = [lo('a', 'trung', 2, HOM), lo('c', 'trung_b', 2, '2026-12-20')]
+    const ds = chonMon({ ...dauVao, congThuc: hai, lo: lo2, cachAn: 'tu_nau', nauTuKho: true })
+    expect(ten(ds)).toEqual(['r_gap', 'r_xa'])
+    // 1 dòng nguyên liệu hết hạn hôm nay: doGap = 1, cứu đồ = 1 / 1,2; dòng kia còn 12 ngày: 0.
+    expect(ds[0].diem - ds[1].diem).toBeCloseTo(trongSo.doSapHetHan / 1.2)
   })
   it('đồ uống ở bữa chính bị trừ điểm, ở bữa phụ thì không', () => {
     const trua = chonMon({ ...dauVao, cachAn: 'an_ngoai' })
