@@ -1,0 +1,9 @@
+ten_mon,dang_mon,loai,khau_phan,khau_phan_g,kcal,protein_g,carb_g,fat_g,khu_vuc,nguyen_lieu,nhan,nguon,nhom,so_ngay_bao_quan
+Cơm tấm sườn,com,mon_an,1 dĩa,400,620,30,75,22,an_ngoai,,nhieu_dam,Bảng TPTP VN,,
+Trứng chiên cà chua,com,mon_an,1 đĩa,300,"480,5",20,48,22,tu_nau,Trứng gà;Cà chua;Cơm trắng,,Tính theo nguyên liệu,,
+Phở gà,nuoc,mon_an,1 tô,500,480,10,30,5,quán,,Giàu đạm,,,
+Trứng gà,,nguyen_lieu,1 quả,50,83,7.4,0.3,5.8,,,,Bảng TPTP VN,,14
+Cà chua,,nguyen_lieu,1 quả,100,20,0.6,4.2,0.2,,,,Bảng TPTP VN,,
+Cơm trắng,,nguyen_lieu,1 chén,150,195,4,42,0.5,,,,Bảng TPTP VN,co_san,
+Cơm tấm sườn,com,mon_an,1 dĩa,400,620,30,75,22,an_ngoai,,,Bảng TPTP VN,,
+Mì trứng,nuoc,mon_an,1 tô,400,-20,15,50,14,tu_nau,Mì gói;;Trứng,an_sang,Tính theo nguyên liệu,,
