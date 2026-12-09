@@ -201,6 +201,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Viết test với ví dụ tính tay, ít nhất 3 ví dụ cho mỗi hàm, gồm trường hợp số lần mỗi tuần = 0.
 - Mở PR, nhờ A duyệt.
 
+**Sửa 9/12:** A đã làm thay Việc 9 (nhánh `feat/cong-thuc-what-if`): cuối `src/lib/nutrition.ts` có `kcalMoiTuan`, `kcalSauSoNgay`, `kgTuKcal`, `tinhWhatIf` (1 tháng = 30 ngày, 1 kg ≈ 7.700 kcal, có nguồn). Test tính tay ở `src/lib/whatIf.test.ts`, mỗi hàm 3 ví dụ trở lên, có trường hợp 0 lần mỗi tuần. C chỉ cần đọc lại và duyệt PR.
+
 ## Việc 10 (12–13/12, chọn tối 11/12): Prompt phần nâng cao
 
 Chỉ làm phần nhóm chọn tối 11/12. Nguyên tắc: AI chỉ nhận diện hoặc chọn mã có sẵn, không tự đưa số dinh dưỡng hay hạn dùng. Mỗi prompt lưu vào `supabase/functions/<tên hàm>/prompt.md` kèm ví dụ JSON, mở PR cho B.
