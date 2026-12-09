@@ -87,6 +87,13 @@ describe('kiemTraFoods', () => {
   it('giá trị lớn bất thường', () => {
     expect(loiCua({ ...trung, so_ngay_bao_quan: '90' })).toEqual(['2|so_ngay_bao_quan|90 lớn bất thường (> 60)'])
   })
+  it('số ngày ghi trong nguon phải khớp cột so_ngay_bao_quan, bỏ qua khoảng như 1-4 ngày', () => {
+    expect(loiCua({ ...trung, nguon: 'Bảng TPTP VN; hạn ngăn mát 21 ngày (USDA FoodKeeper)' })).toEqual([
+      '2|so_ngay_bao_quan|Cột ghi 14 ngày nhưng nguon ghi 21 ngày',
+    ])
+    expect(loiCua({ ...trung, nguon: 'Bảng TPTP VN; hạn ngăn mát 14 ngày (rau ăn lá 1-4 ngày)' })).toEqual([])
+    expect(loiCua({ ...trung, nguon: 'Bảng TPTP VN; rau ăn lá 1-4 ngày' })).toEqual([])
+  })
   it('kcal lệch macro > 15%', () => {
     const kq = kiem({ ...monNgoai, kcal: '480', protein_g: '20', carb_g: '30', fat_g: '10' }) // macro = 290
     expect(kq.soLechKcal).toBe(1)

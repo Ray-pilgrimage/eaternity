@@ -172,6 +172,10 @@ export function kiemTraFoods(chu: string): KetQua {
     const ngay = lay('so_ngay_bao_quan')
     if (laNL && nhom !== 'co_san' && !ngay) bao('so_ngay_bao_quan', 'Dòng nguyên liệu thiếu số ngày bảo quản')
     if (!laNL && ngay) bao('so_ngay_bao_quan', 'Chỉ điền cho dòng nguyên liệu')
+    // Sửa số ở cột mà quên sửa chữ trong nguon (hoặc ngược lại) thì báo. Bỏ qua khoảng như "1-4 ngày".
+    const ngayNguon = /(?<![\d-])(\d+) ngày/.exec(lay('nguon'))?.[1]
+    if (ngay && ngayNguon && Number(ngayNguon) !== Number(ngay))
+      bao('so_ngay_bao_quan', `Cột ghi ${ngay} ngày nhưng nguon ghi ${ngayNguon} ngày`)
 
     const nl = lay('nguyen_lieu')
     if (!laNL && khuVuc === 'tu_nau' && !nl) bao('nguyen_lieu', 'Món tự nấu thiếu nguyên liệu')
