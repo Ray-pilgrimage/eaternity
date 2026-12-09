@@ -31,6 +31,12 @@ D làm hoàn toàn trên Google Sheets/Forms/Drive và trình duyệt điện th
 | 15/12 | **Chốt bản hoàn thiện, ngừng thêm tính năng** | Backup dữ liệu xong |
 | 18/12 | Nộp | Link web, pitch, video |
 
+**Sửa 9/12 (chốt lịch mới):** cả nhóm ôn thi đến 10h30 ngày 12/12; ai rảnh thì làm trước, theo đúng thứ tự dưới đây. Làm tính năng đến hết 16/12, 17/12 chỉ sửa lỗi, 18/12 nộp. Phần nâng cao chốt luôn hôm nay, không chờ tối 11/12: What-if, Trợ lý chat, Menu quán (scan-menu), Nhập Kho bằng ảnh (scan-kho). Bỏ: Công thức AI, thông báo đẩy.
+
+- **Chiều 12/12–13/12 (phần lõi).** A: merge PR, deploy hàm tro-ly, nối AI thật vào Chụp ảnh và ô chat, màn What-if. B: (Việc 5 đã xong 9/12) scan-food và _shared/llm.ts (Việc 7), uoc-tinh và goi-y-loc (Việc 8). C: đo prompt scan-food (30 ảnh của D) và goi-y-loc (20 câu); viết prompt scan-menu, scan-kho. D: gửi đủ 30 ảnh món, 10 ảnh menu quán, 10 ảnh hóa đơn hoặc tủ lạnh.
+- **14–16/12 (phần nâng cao).** A: màn Menu quán, màn Nhập Kho bằng ảnh. B: hàm scan-menu, rồi scan-kho. C: đo scan-menu, scan-kho. D: tổ chức người dùng thử ngày 15/12, ghi lỗi; khung pitch.
+- **Quy tắc cắt:** phần lõi phải chạy trên link web trước khi làm nâng cao. 18h ngày 16/12, phần nâng cao nào chưa chạy thì bỏ (scan-kho bỏ trước). 17/12: chỉ sửa lỗi, quay demo. 18/12: nộp.
+
 ## Lịch từng người
 
 | Ngày | A | B | C | D |
