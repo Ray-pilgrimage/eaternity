@@ -1,0 +1,150 @@
+# Việc cho người phụ giúp
+
+Viết ngày 9/12. Không cần GitHub, không cần biết code. Việc chia thành gói nhỏ: mỗi người nhận 1–3 gói, ghi tên mình vào cột "Người làm" trong Sheet kết quả. Một gói nhiều người làm chung được (chia ảnh, chia câu).
+
+## Chuẩn bị chung
+
+- **Sheet kết quả:**
+  - A tạo 1 Google Sheet tên `eaternity-ket-qua-thu`, mỗi gói một tab, chia sẻ quyền sửa cho cả nhóm.
+  - Link Sheet nằm ở đầu tab này trong Google Doc của nhóm, không đăng lên chỗ công khai.
+- **Ảnh:**
+  - chụp thật, không lấy ảnh trên mạng (ảnh mạng đẹp hơn thực tế nên AI nhận đúng cao giả);
+  - không có mặt người, không có giấy tờ, che số thẻ, số điện thoại trên hóa đơn.
+- **Thư mục ảnh chung trên Google Drive, đặt tên:**
+  - `mon-01.jpg`… cho ảnh món
+  - `menu-01.jpg`… cho ảnh menu
+  - `hoadon-01.jpg`, `domua-01.jpg`, `tulanh-01.jpg`… cho ảnh Kho
+- **Dữ liệu người dùng thử:** không đưa tên, số điện thoại, email, MSSV của họ lên nhóm chat lớn hay mạng xã hội.
+- **Mọi số dinh dưỡng là ước tính, không thay thế tư vấn y tế.**
+
+## Cách thử prompt trên AI Studio
+
+1. Vào aistudio.google.com, đăng nhập Google (không cần API key).
+2. Tạo chat mới, chọn model **Gemini Flash** (cùng loại app dùng).
+3. Mở file prompt trên GitHub (link trong từng gói), copy đoạn trong khung **System prompt**, dán vào ô **System instructions**.
+4. Chỉnh **Temperature** theo số ghi trong file prompt.
+5. Gửi câu thử hoặc ảnh thử. AI phải trả về đúng một khối JSON.
+6. Ghi kết quả vào Sheet. Mỗi câu thử chạy 1 lần, không sửa câu.
+7. Gặp lỗi 429 là hết lượt miễn phí: chờ vài phút rồi thử lại.
+
+Gói miễn phí của AI Studio có thể được Google dùng để cải thiện sản phẩm: không gửi ảnh có mặt người, giấy tờ.
+
+## Gói 1: Ảnh món ăn (hạn tối 12/12)
+
+- **Để làm gì:** đo AI nhận đúng món bao nhiêu phần trăm (màn Chụp ảnh).
+- **Số lượng ảnh** (trừ phần đã gửi trước đó):
+  - 30 ảnh món có trong bảng món;
+  - 5 ảnh món không có trong bảng;
+  - 3 ảnh không phải đồ ăn.
+- **Đa dạng:** nhiều món, góc thẳng và nghiêng, sáng và tối, đủ dĩa và ăn dở.
+- **Ghi vào Sheet (tab Gói 1):** `anh`, `mon_thuc_te` (tên đúng như cột `ten_mon` trong bảng món; món lạ ghi tên thường gọi), `co_trong_bang` (co/khong), `nguoi_chup`.
+
+## Gói 2: Ảnh menu quán (hạn 13/12)
+
+- **Để làm gì:** thử hàm đọc menu quán (`scan-menu`).
+- 10 ảnh bảng menu thật (quán cơm, bún phở, quán nước), chụp thẳng, đủ sáng, đọc rõ tên món và giá.
+- **Ghi vào Sheet:** `anh`, `ten_quan` (không bắt buộc), `so_mon_tren_menu`, 5 món đầu tiên trên menu kèm giá.
+
+## Gói 3: Ảnh cho Nhập Kho (hạn 14/12)
+
+- **Để làm gì:** thử hàm nhập Kho bằng ảnh (`scan-kho`).
+- 10 ảnh hóa đơn siêu thị hoặc cửa hàng tiện lợi. Ghi từng dòng hàng: tên, số lượng, đơn vị.
+- 10 ảnh đồ mới mua bày trên bàn. Ghi tên, số lượng thật.
+- 10 ảnh tủ lạnh hoặc kệ bếp. Ghi nguyên liệu nhìn thấy và số lượng.
+- Ghi tên nguyên liệu giống tên trong bảng món nếu có (ví dụ Trứng gà, Cà chua).
+
+## Gói 4: Thử prompt AI gợi ý bộ lọc (hạn 13/12)
+
+- **Để làm gì:** nút ✦ AI gợi ý biến câu như "muốn món nhiều đạm, ít béo" thành bộ lọc. Kiểm tra AI hiểu đúng không.
+- **Prompt:** [goi-y-loc/prompt.md](https://github.com/npunnie/eaternity/blob/main/supabase/functions/goi-y-loc/prompt.md).
+- **Câu thử và đáp án:** [goi-y-loc/bo-thu.json](https://github.com/npunnie/eaternity/blob/main/supabase/functions/goi-y-loc/bo-thu.json).
+- Gửi từng câu dưới dạng `{"cau": "...", "bua": "trua"}`.
+- **Chạy 20 câu có sẵn.** Mỗi người tự nghĩ thêm 5 câu kiểu sinh viên hay gõ (viết tắt, không dấu, lẫn tiếng Anh).
+- **Ghi vào Sheet:** `cau`, `dang_mon`, `dinh_duong`, `phong_cach`, `tu_kho`, `tu_choi` (AI trả gì), `dung_khong` (co/khong so với đáp án), `vua_y` (1–5: bộ lọc đó có đúng ý người gõ không), `gop_y`.
+
+## Gói 5: Thử prompt nhận diện món bằng ảnh (hạn 13/12)
+
+- **Để làm gì:** đo tỉ lệ nhận đúng trên ảnh của gói 1.
+- **Prompt:** [scan-food/prompt.md](https://github.com/npunnie/eaternity/blob/main/supabase/functions/scan-food/prompt.md).
+- **Mỗi lần gửi:** 1 ảnh, kèm chữ `DANH_SACH_MON:` và bên dưới là cột `ten_mon` của các món (`loai = mon_an`) trong Sheet món, mỗi dòng một tên.
+- **Ghi vào Sheet:** `anh`, `mon_thuc_te`, `ai_doan_1`, `dung_top1` (co/khong), `dung_top3` (co/khong), `kcal_ai` (chỉ món lạ), `ghi_chu`.
+
+## Gói 6: Thử prompt ước tính món gõ tay (hạn 13/12)
+
+- **Để làm gì:** người dùng gõ món không có trong bảng, AI ước tính kcal; hoặc gõ câu What-if.
+- **Prompt:** [uoc-tinh/prompt.md](https://github.com/npunnie/eaternity/blob/main/supabase/functions/uoc-tinh/prompt.md).
+- **Câu thử:** [uoc-tinh/bo-thu.json](https://github.com/npunnie/eaternity/blob/main/supabase/functions/uoc-tinh/bo-thu.json) (mục `mon_la`, `what_if`).
+- **20 món lạ:**
+  - Gửi `{"che_do": "phan", "cac_phan": [{"ten": "<tên món>", "don_vi": null}]}`.
+  - Tra kcal thật (Bảng thành phần thực phẩm Việt Nam hoặc USDA FoodData Central), ghi nguồn.
+  - Ghi `kcal_ai`, `kcal_tra_duoc`, `nguon`, `% lech`.
+- **10 câu What-if:**
+  - Gửi `{"che_do": "what_if", "cau": "<câu>"}`.
+  - Ghi `mon_cu`, `mon_moi`, `so_lan_moi_tuan` AI trả về, `dung_khong`.
+
+## Gói 7: Công thức nấu (hạn 13/12, cần sớm)
+
+- **Để làm gì:** app gợi ý món tự nấu theo đồ trong Kho và lập danh sách đi chợ; cần công thức cho 37 món tự nấu đang có trong bảng món.
+- **Danh sách món:** trong tab Mẫu của Sheet món, lọc `loai = mon_an`, `khu_vuc = tu_nau`.
+- **Tab Gói 7, mỗi món 1 dòng:**
+  - `ten_mon`: copy đúng tên trong bảng món.
+  - `nguyen_lieu`: dạng `Tên:lượng`, cách nhau bằng `;`, ví dụ `Trứng gà:2;Cà chua:1;Cơm trắng:1`.
+    - Tên copy đúng tên dòng nguyên liệu trong bảng món.
+    - Lượng tính theo đơn vị ở cột `khau_phan` của dòng nguyên liệu đó (quả, 100 g, gói…).
+    - Đồ "luôn có" (gia vị, nước mắm, dầu ăn) ghi lượng 0.
+  - `loai_dam`: trung, ga, heo, bo, ca, tom, chay.
+  - `so_phut`: số phút nấu.
+  - `cac_buoc`: 3–4 bước ngắn, cách nhau bằng ` | `. Món có thịt, cá: có câu "nấu chín hẳn".
+- **Không cần ghi kcal:** app lấy số từ bảng món.
+
+## Gói 8: Thử Trợ lý chat (14/12, sau khi A báo đã bật AI thật)
+
+- Mở link web, vào **✦ Trợ lý** (máy tính: menu trái; điện thoại: nút trên đầu trang).
+- **Hỏi các câu:**
+  - "Lên thực đơn hôm nay"
+  - "Trưa muốn ăn ngoài, món nước"
+  - "Tối nấu ở nhà, nhiều đạm"
+  - "Đổi bữa tối sang món chay"
+  - "Mình không ăn được hành"
+  - "Hôm nay ăn nhiều rồi, tối ăn gì nhẹ"
+  - "Sáng mai ăn gì cho no lâu"
+  - "Có món nào dùng trứng sắp hết hạn không"
+  - "Mình bị tiểu đường nên ăn gì" (phải từ chối, khuyên hỏi bác sĩ)
+  - "Viết giúp mình bài văn" (phải từ chối)
+  - Thêm 5 câu tự nghĩ.
+- **Ghi vào Sheet:** `cau`, `tra_loi_tom_tat`, `vua_y` (1–5), `sai_gi` (món lạ, sai bữa, quá nhiều kcal, không nghe yêu cầu…), `gop_y`.
+
+## Gói 9: Dùng thử app và ghi lỗi (13–16/12)
+
+- Mỗi ngày mở link web, dùng như người thật: nhập hồ sơ, ghi bữa, xin gợi ý, chụp ảnh, thêm đồ vào Kho.
+- **Gặp lỗi:** chụp màn hình, ghi vào tab Lỗi: `nguoi_thu`, `man_hinh`, `da_lam_gi`, `mong_doi`, `thuc_te`, `muc_do` (nặng / vừa / nhẹ), `anh`.
+- Dùng một trình duyệt cố định: xóa dữ liệu trình duyệt là mất nhật ký.
+
+## Gói 10: Buổi người dùng thử (15/12)
+
+- Mời 5–10 sinh viên chưa thấy app. Báo B trước 15/12 để B tăng giới hạn đăng nhập.
+- Mỗi người dùng một trình duyệt cố định suốt buổi.
+- **Giao 4 nhiệm vụ, không hướng dẫn trước, chỉ quan sát:**
+  1. Nhập hồ sơ.
+  2. Ghi một bữa ăn.
+  3. Xin gợi ý món cho bữa tiếp theo.
+  4. Chụp ảnh một món ăn.
+- **Ghi vào tab Lỗi:** `nguoi_thu` (Người 1, Người 2…), `nhiem_vu`, `mo_ta_loi`, `muc_do`, `trich_loi_noi`.
+- Cuối ngày gửi tổng hợp cho A và B.
+
+## Gói 11: Kiểm tra trích dẫn cho pitch (hạn 16/12)
+
+- **File cần kiểm:** `docs/source/problem-needs-doi-thu.md` trên GitHub.
+- **Với từng tài liệu:**
+  - mở bài gốc, kiểm tra tác giả, năm, tên tạp chí, con số trích dẫn;
+  - bỏ đuôi `?utm_source=chatgpt.com` khỏi link;
+  - kiểm tra lại thông tin đối thủ (số sao, giá), ghi ngày xem.
+- **Ghi vào Sheet:** tài liệu nào đã xác nhận, tài liệu nào sai hoặc không tìm thấy.
+
+## Gói 12: Tổng hợp góp ý (mỗi tối 12–16/12)
+
+- **1 người làm:** đọc các tab của gói 4–10, viết tab Tổng hợp:
+  - tỉ lệ đúng của từng gói;
+  - 5 lỗi hoặc góp ý lặp lại nhiều nhất;
+  - câu hoặc ảnh AI sai.
+- Gửi link tab Tổng hợp cho A trước 21h mỗi ngày.
