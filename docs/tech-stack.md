@@ -38,18 +38,18 @@
 
 Mọi màn hình có số dinh dưỡng phải hiện dòng: *"Số liệu là ước tính, không thay thế tư vấn y tế."*
 
-## 4. Công thức dinh dưỡng (đề xuất, C tìm nguồn để xác nhận và viết thành code)
+## 4. Công thức dinh dưỡng (đã chốt 8/12; nguồn ghi ở đầu `src/lib/nutrition.ts`)
 
 | Bước | Công thức |
 |---|---|
 | BMR (Mifflin-St Jeor) | Nam: 10 × cân nặng (kg) + 6,25 × chiều cao (cm) − 5 × tuổi + 5. Nữ: như trên nhưng −161 thay cho +5 |
 | TDEE | BMR × hệ số vận động: 1,2 (ít) · 1,375 (nhẹ) · 1,55 (vừa) · 1,725 (nhiều) · 1,9 (rất nhiều) |
-| Mục tiêu kcal | Giữ cân: TDEE · Giảm cân: TDEE − 300 đến 500 · Tăng cân/tăng cơ: TDEE + 300 |
+| Mục tiêu kcal | Giữ cân: TDEE · Giảm cân: TDEE − 400 · Tăng cân/tăng cơ: TDEE + 300 |
 | Protein | 1,2 g/kg (mặc định) · 1,6 g/kg (tăng cơ) |
 | Fat | 25% tổng kcal ÷ 9 |
 | Carb | Phần kcal còn lại ÷ 4 |
-| Nước | Khoảng 30–35 ml/kg (cần nguồn xác nhận) |
-| Ngưỡng an toàn | Cảnh báo nếu mục tiêu kcal thấp hơn BMR, hoặc người dùng đặt tốc độ giảm cân quá nhanh |
+| Nước | 33 ml/kg |
+| Ngưỡng an toàn | Mục tiêu gợi ý không xuống dưới BMR. Người dùng tự sửa thấp hơn BMR thì ô báo đỏ và app hỏi lại trước khi lưu |
 
 Con số 2.100 kcal trong ảnh mockup chỉ là minh họa; app luôn tính theo công thức.
 
