@@ -137,7 +137,7 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Chạy script kiểm tra (Việc 4). Có lỗi thì ghi chú vào đúng ô trên Sheet để D sửa, không tự sửa số; D sửa xong thì tải lại CSV và chạy lại.
 - Khi script báo hợp lệ, mở PR cho B duyệt, dán dòng tóm tắt của script vào mô tả PR.
 
-**Sửa 9/12:** A đã làm thay Việc 5 lần đầu (nhánh `data/mon-an-dot-1`, PR nháp): xuất tab Mẫu ra `supabase/seed/foods.csv` và chạy script. Kết quả 0/103 dòng hợp lệ, chủ yếu vì chưa làm xong danh sách sửa ngày 8/12 trong tab D·v2 (thiếu `nguon`, `dang_mon`, cột `nhom`, `so_ngay_bao_quan`, nhãn chữ). Khi D sửa xong: tải lại tab Mẫu ra CSV, chép đè `supabase/seed/foods.csv` trên nhánh đó, chạy `npm run check-foods`, đẩy lên, rồi bỏ trạng thái nháp khi script báo hợp lệ.
+**Sửa 9/12:** A đã làm thay Việc 5 lần đầu (nhánh `data/mon-an-dot-1`, PR nháp): xuất tab Mẫu ra `supabase/seed/foods.csv` và chạy script. Kết quả 0/103 dòng hợp lệ, chủ yếu vì chưa làm xong danh sách sửa ngày 8/12 trong tab D·v2 (thiếu `nguon`, `dang_mon`, cột `nhom`, `so_ngay_bao_quan`, nhãn chữ). Khi D sửa xong: tải lại tab Mẫu ra CSV, chép đè `supabase/seed/foods.csv` trên nhánh đó, chạy `npm run check-foods`, đẩy lên, rồi bỏ trạng thái nháp khi script báo hợp lệ. Cập nhật cùng ngày: bảng đã sửa đạt 168/168 dòng hợp lệ, PR #32 hết nháp.
 
 ## Việc 6 (9–11/12): Prompt Food Scanner
 
