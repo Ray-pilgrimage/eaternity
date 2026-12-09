@@ -1,0 +1,18 @@
+{
+  "phan": {
+    "ket_qua": [
+      { "ten_mon": "Bánh căn", "khau_phan": "1 cái", "kcal": 60, "protein_g": 2.5, "carb_g": 8.5, "fat_g": 1.8 },
+      { "loi": "khong_hieu", "ly_do": "Không nhận ra món ăn nào trong \"asdfgh\"." }
+    ]
+  },
+  "what_if": {
+    "mon_cu": "trà sữa",
+    "mon_moi": "trà không đường",
+    "so_lan_moi_tuan": 5,
+    "uoc_tinh": {
+      "mon_cu": { "ten_mon": "Trà sữa trân châu", "khau_phan": "1 ly (500 ml)", "kcal": 350, "protein_g": 3, "carb_g": 60, "fat_g": 10.5 },
+      "mon_moi": { "ten_mon": "Trà không đường", "khau_phan": "1 ly (500 ml)", "kcal": 5, "protein_g": 0, "carb_g": 1, "fat_g": 0 }
+    }
+  },
+  "what_if_khong_hieu": { "loi": "khong_hieu", "ly_do": "Câu này không phải đổi món này sang món khác." }
+}

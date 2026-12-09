@@ -75,6 +75,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Sửa số nếu cần, sửa test cho khớp, rồi chạy `npm test`. Có thể hỏi trợ lý: "Đổi giảm cân thành −500 kcal trong `src/lib/nutrition.ts` và sửa test trong `nutrition.test.ts` cho khớp, giải thích từng thay đổi."
 - Đẩy lên và mở PR: gõ lần lượt `git add src/lib/nutrition.ts src/lib/nutrition.test.ts`, rồi `git commit -m "Điền nguồn và chốt hệ số công thức dinh dưỡng"`, rồi `git push -u origin feat/chot-cong-thuc`. Mở link GitHub in ra để tạo PR, nhờ A duyệt.
 
+**Sửa 9/12:** A đã làm thay Việc 2 (nhánh `feat/chot-cong-thuc`): nguồn đã ghi ở đầu `src/lib/nutrition.ts`, bảng mục 4 trong `docs/tech-stack.md` đã cập nhật số chốt. Không cần làm lại.
+
 **Quy tắc:** file này chỉ chứa phép tính, không gọi database hay giao diện. Nhờ vậy A và B dùng được ngay, và test chạy không cần mạng.
 
 ## Việc 3 (8/12, đo lại 11/12): Prompt ước tính món nhập tay
@@ -86,6 +88,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Không hiểu câu thì trả về lỗi rõ ràng để app hiện "chưa hiểu, hãy chọn món bằng tay", không đoán bừa.
 - Bộ thử: 20 câu nhiều phần, 20 tên món lạ, 10 câu What-if. Đo: tách đúng bao nhiêu phần, kcal lệch bao nhiêu % so với số tra được.
 - Lưu vào `supabase/functions/uoc-tinh/prompt.md` kèm ví dụ JSON, mở PR cho B.
+
+**Sửa 9/12:** A đã làm thay phần viết của Việc 3 (nhánh `feat/prompt-uoc-tinh`): `supabase/functions/uoc-tinh/prompt.md`, `vi-du.json`, bộ thử `bo-thu.json` (20 câu nhiều phần, 20 món lạ, 10 câu What-if). 20 câu nhiều phần đã tách đúng 20/20 bằng test tự động. Còn lại: đo 20 món lạ và 10 câu What-if bằng AI thật trên link web ngày 11/12, ghi kết quả vào bảng "Đo" trong `prompt.md`.
 
 ## Việc 4 (9/12): Script kiểm tra dữ liệu món
 
