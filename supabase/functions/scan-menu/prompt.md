@@ -55,21 +55,22 @@ Quy tắc:
 
 Xem [vi-du.json](vi-du.json): `menu_quan_pho` (món khớp bảng, món ước tính, món có nhiều cỡ), `khong_phai_menu`.
 
-## Đo (ảnh menu của D)
+## Đo (ảnh menu của người phụ giúp)
 
-Chạy trên AI Studio (model Gemini Flash, dán system prompt, đính kèm ảnh và DANH_SACH_MON), cùng 10 ảnh menu thật cho mọi phiên bản prompt. Trước khi gửi, che số điện thoại, số tài khoản nếu có trên menu. Ghi vào Sheet, mỗi ảnh một dòng:
+Chạy trên AI Studio (model Gemini Flash, dán system prompt, đính kèm ảnh và DANH_SACH_MON), cùng 10 ảnh menu cho mọi phiên bản prompt: gói 2 trong `docs/huong-dan/phu-giup.md` (PR #44), ảnh `menu-01.jpg`… Người phụ giúp đã ghi `so_mon_tren_menu` và 5 món đầu tiên kèm giá; đó là đáp án. Trước khi gửi, che số điện thoại, số tài khoản nếu có trên menu. Ghi vào Sheet, mỗi ảnh một dòng:
 
-| anh | so_mon_tren_menu | doc_dung_ten | khop_dung | khop_sai | gia_dung | phien_ban_prompt |
-|---|---|---|---|---|---|---|
-| menu01.jpg | 12 | 11 | 4 | 0 | 11 | v1 |
+| anh | so_mon_tren_menu | ai_so_mon | doc_dung_ten | gia_dung | khop_dung | khop_sai | phien_ban_prompt |
+|---|---|---|---|---|---|---|---|
+| menu-01.jpg | 12 | 11 | 5 | 4 | 4 | 0 | v1 |
 
-- `doc_dung_ten`: số món AI ghi đúng tên (sai dấu, sai một chữ vẫn tính là đúng nếu đọc ra đúng món).
+- `ai_so_mon`: số món AI trả về.
+- `doc_dung_ten`, `gia_dung`: trong 5 món đầu (có đáp án), số món AI ghi đúng tên (sai dấu, sai một chữ vẫn tính là đúng nếu đọc ra đúng món) và đúng giá.
 - `khop_dung`: số món AI khớp đúng tên trong bảng. `khop_sai`: số món AI khớp nhầm sang món khác (lỗi nặng hơn để null, vì app sẽ lấy số của món khác).
-- Tỉ lệ đọc đúng = tổng `doc_dung_ten` ÷ tổng `so_mon_tren_menu`. Tỉ lệ khớp sai = tổng `khop_sai` ÷ tổng số món AI có khớp.
+- Tỉ lệ đọc đúng tên = tổng `doc_dung_ten` ÷ 50 (10 ảnh × 5 món); tỉ lệ đúng giá tính tương tự. Tỉ lệ đọc đủ món = tổng `ai_so_mon` ÷ tổng `so_mon_tren_menu`. Tỉ lệ khớp sai = tổng `khop_sai` ÷ tổng số món AI có khớp.
 
 | Phần | Kết quả |
 |---|---|
-| 10 ảnh menu: tỉ lệ đọc đúng tên, tỉ lệ đúng giá | Chưa đo, chờ ảnh của D |
+| 10 ảnh menu: tỉ lệ đọc đúng tên, tỉ lệ đúng giá | Chưa đo, chờ ảnh gói 2 (hạn 13/12) |
 | Khớp bảng: số món khớp đúng, số món khớp sai | Chưa đo |
 | 5 món ước tính: % lệch kcal so với số tra được (ghi nguồn) | Chưa đo |
 | 1–2 ảnh không phải menu: `la_menu` = false | Chưa đo |
