@@ -122,6 +122,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - Thử script bằng một file mẫu có cố tình vài lỗi, xem script bắt đủ chưa.
 - Mở PR, nhờ B duyệt. Ngưỡng 15% là đề xuất, nhóm có thể đổi.
 
+**Sửa 9/12:** A đã làm thay Việc 4 (nhánh `feat/kiem-tra-du-lieu`). Cách chạy, trong thư mục repo: `npm run check-foods` (kiểm `supabase/seed/foods.csv`) hoặc `npm run check-foods -- <đường dẫn file>`. Cần Node 22.18 trở lên (`node --version`). Code ở `scripts/kiemTraFoods.ts`, file mẫu cố tình sai ở `scripts/mau-loi.csv`, test ở `scripts/kiemTraFoods.test.ts`. Ngoài các mục trong bảng, script còn kiểm cột `dang_mon` (món phải có, dòng nguyên liệu để trống) và báo cột thừa (`gia_vnd`, `quan`, `ghi_chu`).
+
 ## Việc 5 (9/12): Đưa dữ liệu món của D vào repo
 
 **Để làm gì:** D không dùng GitHub; C chuyển bảng món thành file để B nạp vào database.
