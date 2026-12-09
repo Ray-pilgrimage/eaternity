@@ -1,19 +1,17 @@
 # Hướng dẫn chung cho cả nhóm
 
 Đọc file này trước, sau đó đọc file của vai trò mình:
-[A – giao diện, deploy](A-giao-dien-deploy.md) · [B – database, logic, AI](B-database-ai.md) · [C – prompt AI, công thức, kiểm tra dữ liệu](C-ai-cong-thuc-du-lieu.md) · [D – dữ liệu món, khảo sát, pitch](D-du-lieu-khao-sat-pitch.md)
+[A + C – giao diện, deploy, prompt AI, công thức](A-giao-dien-deploy.md) · [B – database, hàm AI](B-database-ai.md) · [Người phụ giúp](phu-giup.md) · [Bảng món – tra cứu](D-du-lieu-khao-sat-pitch.md)
 
 Lịch chi tiết từng người: [`docs/plan.md`](../plan.md).
 
-## 0. Đang ở đâu, bắt đầu từ đâu (cập nhật 7/12)
+## 0. Đang ở đâu, bắt đầu từ đâu (viết lại 9/12)
 
-**Nhóm đã chốt v2 (Kho thông minh, không ngân sách).** A, B, C đọc file của mình từ trên xuống: phần v2 đã gộp vào, các việc đánh số theo thứ tự thời gian. D đọc thêm [v2-cap-nhat.md](v2-cap-nhat.md).
-
-PR [#6](https://github.com/npunnie/eaternity/pull/6) đến [#10](https://github.com/npunnie/eaternity/pull/10) đã vào `main` (qua [#14](https://github.com/npunnie/eaternity/pull/14)): Hồ sơ, Nhật ký, công thức mục tiêu (bản tạm), Tổng quan, Chụp ảnh (AI giả lập). Các màn hình chạy bằng **dữ liệu tạm trên trình duyệt** và **AI giả lập**, nên B và C không phải chờ nhau.
+Phần chính đã chạy bằng dữ liệu thật trên Supabase; bảng món đã xong. Việc còn lại và lịch từ 12/12: [`docs/plan.md`](../plan.md). Mỗi người đọc file của mình ở dòng trên.
 
 **Cách duyệt một PR trên GitHub:** mở link PR → tab **Files changed** → đọc → bấm **Review changes** → chọn **Approve** (đồng ý) hoặc **Request changes** (cần sửa, ghi lý do) → **Submit review**. Có câu hỏi thì bấm dấu **+** cạnh dòng code để bình luận ngay dòng đó.
 
-**Hỏi AI "giờ làm gì":** trợ lý AI không tự biết nhóm đang ở đâu. Đính kèm file này và file của vai trò mình (B: Claude Code tự đọc được repo, chỉ cần nói "đọc `docs/huong-dan/00-chung.md` và `B-database-ai.md`"; C: xem mục "Cách hỏi trợ lý AI" trong file của C), rồi nói mình là ai và đang ở việc nào.
+**Hỏi AI "giờ làm gì":** trợ lý AI không tự biết nhóm đang ở đâu. Đính kèm file này và file của vai trò mình (B: Claude Code tự đọc được repo, chỉ cần nói "đọc `docs/huong-dan/00-chung.md` và `B-database-ai.md`"; bạn làm phần C: xem mục "Tra cứu" trong file A + C), rồi nói mình là ai và đang ở việc nào.
 
 ## 1. Tạo tài khoản gì, để làm gì
 

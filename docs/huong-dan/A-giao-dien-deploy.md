@@ -1,92 +1,124 @@
-# Hướng dẫn cho A – Giao diện và deploy
+# Hướng dẫn cho A + C – Giao diện, deploy, prompt AI, công thức
 
-Đọc [00-chung.md](00-chung.md) trước. Mọi việc dưới đây làm trên nhánh riêng và mở PR.
+Viết lại ngày 9/12. Từ 9/12 phần của C gộp vào đây: A làm cùng 1 bạn. Lịch chung: [docs/plan.md](../plan.md).
 
-Đã chốt v2 (Kho thông minh, không ngân sách). File này gồm **toàn bộ việc của A**, đã gộp phần v2 (cập nhật 7/12): đọc từ trên xuống.
+## Đã xong (đến 9/12)
 
-### Lịch của A (các việc đánh số theo đúng thứ tự này, đọc hết đến Việc 8)
+- **Giao diện:** đủ màn hình phần chính, chạy bằng dữ liệu thật trên Supabase sau PR #42 (B).
+- **Logic:** `src/lib/kho.ts`, `mealPicker.ts` (trọng số đã chốt), `diCho.ts`, `dinhDuongCongThuc.ts`.
+- **Công thức:** `src/lib/nutrition.ts` có nguồn, kèm What-if (`tinhWhatIf`, `kcalSauSoNgay`).
+- **Bảng món:** `supabase/seed/foods.csv` đạt kiểm tra, đã nạp vào database. Sửa bảng món: xem mục "Tra cứu" cuối file.
+- **Prompt bản đầu:**
+  - `supabase/functions/uoc-tinh/` (kèm 50 câu thử)
+  - `goi-y-loc/` (kèm 20 câu thử)
+  - `scan-food/`
+  - Cả 3 chưa đo bằng AI thật.
+- **Hàm kiểm JSON AI trả về:** `kiemTraBoLocAI` (`src/lib/goiYLoc.ts`), `kiemTraKetQuaScan` (`src/lib/scanFood.ts`).
+- **Trợ lý chat:** trang `/tro-ly` và hàm `supabase/functions/tro-ly/` (PR #37, chờ duyệt).
 
-- **8/12:** Việc 2 (nhận URL và key Supabase từ B), Việc 4: Nhật ký chia bữa, ô chat ở nút +.
-- **9/12:** Việc 4: Gợi ý món, Bộ lọc, Lên món; bắt đầu Việc 5 (logic Kho).
-- **10/12:** Việc 4: Kho, Đi chợ, cảnh báo hạn dùng; xong Việc 5.
-- **11/12:** Việc 6 (nối AI thật). Tối 11/12 cả nhóm chọn phần nâng cao.
-- **12–13/12:** Việc 7 (phần nâng cao đã chọn). **14–15/12:** sửa lỗi, chốt. Việc 8 (theo dõi deploy) làm sau mỗi PR.
+## Quy tắc giao diện
 
-## Việc 1 (7/12): Tạo khung web
+- Chữ tiếng Việt gom vào `src/i18n/vi.ts`.
+- Chỗ nào có số dinh dưỡng thì có dòng "Số liệu là ước tính, không thay thế tư vấn y tế."
+- Làm cho máy tính trước (menu bên trái), rồi kiểm tra trên điện thoại (thanh điều hướng dưới).
+- Ít chữ. Hướng dẫn để sau nút 💡. Phần dùng AI có dấu ✦.
 
-**Để làm gì:** tạo bộ khung React để cả nhóm có chỗ ghép tính năng vào, và để Vercel có code mà đưa lên mạng.
+## Việc 1 (chiều 12/12): Trợ lý chat chạy AI thật
 
-1. Tải repo về máy (chỉ lần đầu): `git clone https://github.com/npunnie/eaternity` rồi `cd eaternity`.
-2. Tạo nhánh: `git checkout -b feat/khung-web`.
-3. Mở Claude Code trong thư mục repo và yêu cầu:
-   > Tạo khung web React + Vite + TypeScript + Tailwind CSS theo `docs/tech-stack.md`. Có thanh điều hướng dưới cùng cho điện thoại với các mục: Tổng quan, Nhật ký, Gợi ý món, Hồ sơ. Thêm `.gitignore` chặn `.env*` (trừ `.env.example`), thêm `.env.example` và `vercel.json` để mở thẳng link con không bị lỗi 404.
-4. Chạy thử: `npm install` rồi `npm run dev`. Mở link hiện ra (thường là `http://localhost:5173`).
-5. Đọc lại danh sách file trước khi commit: **không có file `.env`**.
-6. Mở PR, nhờ B duyệt. Sau khi merge, cùng chủ repo làm mục 3.4 trong `00-chung.md` (kết nối Vercel).
+1. Nhờ B hoặc người trong nhóm duyệt PR #37 (main đang khóa, cần 1 người duyệt), rồi merge.
+2. Deploy hàm lên dev, sau đó lên prod. Thay `<ref>` bằng mã project:
+   - `npx supabase login`
+   - `npx supabase functions deploy tro-ly --project-ref <ref>`
+3. Mở ✦ Trợ lý trên link web, gõ "trưa muốn ăn bún". Đúng khi: không còn dòng "AI giả lập", bữa trưa đổi sang món bún.
+4. Báo người phụ giúp làm gói 8 (thử Trợ lý).
 
-**Vì sao cần `vercel.json`:** app có nhiều trang (ví dụ `/nhat-ky`). Nếu không cấu hình, mở thẳng link đó hoặc bấm tải lại trang sẽ ra lỗi 404 trên Vercel.
+## Việc 2 (12–13/12): Nối AI thật vào màn hình
 
-## Việc 2 (trưa 8/12): Nhận thông tin Supabase từ B
+Làm từng phần khi B xong hàm tương ứng.
 
-**Để làm gì:** để web trên máy A đọc/ghi được database.
+- **Chụp ảnh (sau Việc 7 của B):** B viết `aiSupabase.ts` và đổi dòng `ai` trong `src/data/index.ts`. A kiểm tra màn Chụp ảnh:
+  - không còn nhãn giả lập;
+  - món lạ có nhãn ✦ AI ước tính, được sửa số trước khi lưu.
+- **Ô chat ở nút + (sau Việc 8 của B):** phần không có trong bảng món gọi hàm `uoc-tinh`.
+- **Nút ✦ AI gợi ý (sau Việc 8 của B):**
+  - gọi hàm `goi-y-loc`, kiểm kết quả bằng `kiemTraBoLocAI`, đặt bộ lọc cho Gợi ý món;
+  - lỗi thì tự lọc bằng từ khóa.
 
-1. B gửi 2 giá trị: `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` (gửi qua tin nhắn riêng, không đăng lên nhóm công khai).
-2. Trong thư mục repo, copy `.env.example` thành `.env.local`, điền 2 giá trị vào.
-3. `.env.local` chỉ nằm trên máy A, Git đã được cấu hình để không đẩy lên.
+## Việc 3 (12–13/12): Màn What-if
 
-**Quan trọng:** mọi biến bắt đầu bằng `VITE_` sẽ bị đưa vào trang web và ai cũng xem được. Hai giá trị trên được thiết kế để công khai nên không sao. **Không bao giờ đặt Gemini key thành biến `VITE_...`**: Gemini key chỉ nằm ở Supabase (B lo).
+- Người dùng chọn hoặc gõ một thay đổi, ví dụ "đổi trà sữa thành trà không đường, 5 lần/tuần".
+- Câu gõ tay gọi `uoc-tinh` (chế độ `what_if`) để tách món cũ, món mới, số lần.
+- Số tính bằng `tinhWhatIf` trong `nutrition.ts`.
+- Biểu đồ trước–sau 30 ngày (Recharts) dùng `kcalSauSoNgay`.
+- Ghi rõ: mô phỏng, không phải dự đoán y khoa.
+- Kiểm tra số: −140 kcal/ngày × 30 ngày = −4.200 kcal.
 
-## Việc 3 (7/12): Đã xong
+## Việc 4 (13/12): Công thức nấu vào database
 
-Đã merge: khung web, kiểu dữ liệu chung (`src/types.ts`), lớp dữ liệu `src/data/` (dữ liệu tạm, AI giả lập), Hồ sơ, Nhật ký, Tổng quan, Chụp ảnh. 54/54 test qua.
+- Bảng `recipes` đang trống, nên Tự nấu, Nấu từ Kho và Đi chợ chưa có công thức.
+- Người phụ giúp viết công thức cho 37 món tự nấu (gói 7, Sheet chung).
+- A nhờ Claude Code viết script giống `npm run foods-sql`: đọc CSV của gói 7, tạo `supabase/seed/recipes.sql` (recipes + recipe_ingredients, tìm `food_id` và `mon_id` theo tên).
+- Script phải báo tên nguyên liệu không khớp bảng món.
+- B dán file SQL vào SQL Editor (dev rồi prod).
 
-**Quy tắc giao diện** (giữ cho mọi màn hình):
+## Việc 5 (phần C, 12–13/12): Prompt scan-menu và scan-kho
 
-- Chữ tiếng Việt, gom vào `src/i18n/vi.ts`.
-- Mọi chỗ có số dinh dưỡng có dòng "Số liệu là ước tính, không thay thế tư vấn y tế."
-- Thiết kế cho máy tính trước (1280–1440 px, menu bên trái), rồi kiểm tra trên điện thoại (375 px, thanh điều hướng dưới). Khung chung tự đổi ở mốc 1024 px.
-- Ít chữ: không ghi chú kiểu "đây là demo"; hướng dẫn để sau nút 💡; danh sách dùng gạch đầu dòng.
-- Xem trên điện thoại khi đang làm: `npm run dev -- --host`, điện thoại và máy tính cùng wifi, mở `http://<IP máy tính>:5173`.
+Mỗi prompt lưu vào `supabase/functions/<tên hàm>/prompt.md` kèm `vi-du.json`, cùng dạng với `scan-food`. Nguyên tắc: AI chỉ nhận diện hoặc chọn tên có sẵn, không tự đưa số dinh dưỡng hay hạn dùng.
 
-## Việc 4 (8–10/12): Màn hình v2 theo demo
+- **scan-menu:**
+  - AI đọc chữ trên ảnh menu, trả danh sách món. Mỗi món có `ten_mon`, `gia` (nếu đọc được, chỉ để hiện), `ten_trong_danh_sach` (tên khớp bảng món, không khớp thì null).
+  - Món không khớp kèm `uoc_tinh` như `scan-food`.
+  - App xếp Nên chọn / Được / Không hợp bằng Meal Picker.
+- **scan-kho**, 3 chế độ:
+  - **Hóa đơn:** từng dòng hàng quy về tên nguyên liệu + số lượng + đơn vị (ví dụ 1 kg cà chua ≈ 8 quả); bỏ đồ không phải thực phẩm.
+  - **Ảnh đồ mới mua:** đếm và ước lượng; thịt, cá luôn kèm độ tự tin thấp.
+  - **Kiểm kê tủ lạnh:** số lượng nhìn thấy để app so với Kho.
+  - Chỉ dùng tên nguyên liệu có trong bảng món (`loai = nguyen_lieu`). Mỗi dòng có độ tự tin 0–1. AI không đọc hạn in trên bao bì.
+- Viết thêm hàm kiểm JSON trong `src/lib/` kèm test, giống `kiemTraKetQuaScan`.
 
-**Để làm gì:** dựng các màn hình theo demo v2. Màu sắc và trang trí còn có thể đổi. Cách làm với Claude Code: mô tả từng màn hình, làm từng phần nhỏ, chạy thử sau mỗi phần.
+## Việc 6 (phần C, 12–16/12): Đo AI, sửa prompt, số liệu cho pitch
 
-- **Nhật ký (8/12):** chia 4 bữa (sáng, trưa, tối, phụ), mỗi bữa có nút + Thêm. Calo 7 ngày nằm cuối trang, nút "Xem chi tiết" mở cửa sổ riêng.
-- **Nút + là ô chat "Mình đã ăn gì?" (8/12):** gõ tự do như "2 trứng chiên + 1 chén cơm", ra kcal từng phần và tổng, rồi Ghi vào bữa hoặc Lưu vào danh sách món. Có chọn bữa, chụp ảnh, thêm nước. Không làm "Ăn lại". Khi AI quét món, khẩu phần có Nửa / 1 / 1,5 / 2 / 3 phần và ô nhập số (0,25 đến 20).
-- **Gợi ý món (9/12):** hiện đủ món; chip Tất cả / Ăn ngoài / Tự nấu; ô "Nấu từ Kho"; nút Bộ lọc mở cửa sổ riêng (loại món, phong cách, dinh dưỡng, sắp xếp); nút ✦ AI gợi ý. Bấm thẻ món mở cửa sổ phóng to: kcal, % mục tiêu ngày, thanh protein/carb/fat, kcal còn lại sau khi ăn; nút Ăn món này / Nấu món này / Thêm vào Đi chợ nằm trong cửa sổ đó.
-- **Lên món (9/12):** 2 tab Tự nấu (công thức xếp theo đồ nhà có; lọc loại thịt, Á/Âu, thời gian) và Ăn ngoài (ô tìm món, chọn hôm nay hoặc ngày mai và bữa, Thêm vào thực đơn). Món ăn ngoài trong thực đơn có nút Ăn thay cho Nấu. Thẻ Hôm nay nấu trên Tổng quan.
-- **Kho (10/12):** 2 tab Đang có và Đi chợ. Lô xếp theo hạn dùng (quá hạn, dùng ngay, trong 3 ngày, còn dài); mỗi lô có − / +, Dùng hết, Bỏ đi, sửa hạn. Không hiện đồ co_san (gạo, gia vị, hành tỏi). Thêm đồ bằng tay: chọn số lượng trước khi thêm (ví dụ 4 hộp sữa), hạn dùng tự điền.
-- **Đi chợ (10/12):** nguyên liệu còn thiếu của các món đã lên, nút Đã mua.
-- **Cảnh báo hạn dùng trong app (10/12):** thẻ đầu Tổng quan đổi màu khi có đồ hết hạn hôm nay hoặc ngày mai; số đỏ trên mục Kho.
+- Người phụ giúp thử prompt (gói 4–6, 8) và ghi vào Sheet kết quả.
+- Mỗi tối, đọc bảng tổng hợp (gói 12). Sai lặp lại thì sửa `prompt.md`: tăng số phiên bản ở dòng đầu, mở PR.
+- Chạy lại đúng bộ thử cũ để so sánh công bằng.
+- Ghi kết quả vào bảng "Đo" trong từng `prompt.md`.
+- **Số cho pitch:**
+  - tỉ lệ `scan-food` đúng top 1 và top 3 trên 30 ảnh;
+  - % lệch kcal của món lạ;
+  - tỉ lệ `goi-y-loc` hiểu đúng.
+- Kiểm nguồn cột `so_ngay_bao_quan` trong bảng món; sai thì sửa theo mục "Tra cứu".
 
-## Việc 5 (9–10/12): Logic Kho, Meal Picker, Đi chợ
+## Việc 7 (14–16/12): Màn Menu quán và Nhập Kho bằng ảnh
 
-**Để làm gì:** chuyển logic đã chạy trong demo sang code thật, để B chỉ cần nối dữ liệu.
+- **Menu quán:**
+  - nút trong Gợi ý món: chụp menu, ra danh sách món kèm nhãn Nên chọn / Được / Không hợp;
+  - bấm một món thì ghi vào Nhật ký hoặc lên món.
+- **Nhập Kho bằng ảnh:**
+  - nút trong Kho, chọn 1 trong 3 chế độ;
+  - bảng xác nhận: bỏ dòng sai, sửa số lượng và hạn dùng; dòng AI không chắc có cảnh báo;
+  - chỉ ghi vào Kho sau khi người dùng bấm xác nhận.
+- 18h ngày 16/12 chưa chạy trên link web thì bỏ (bỏ Nhập Kho bằng ảnh trước).
 
-- Viết `src/lib/kho.ts` (trừ Kho theo lô hết hạn sớm nhất trước; món đủ đồ hay thiếu gì), `src/lib/mealPicker.ts` (chấm điểm theo trọng số C chốt), `src/lib/diCho.ts` (nguyên liệu thiếu của các món đã lên, trừ đồ đang có và đồ co_san), kèm test như các file `src/lib/*.test.ts` hiện có.
-- Các hàm chỉ nhận dữ liệu và trả kết quả, không gọi Supabase.
-- Cập nhật `src/types.ts`: thêm kiểu cho kho_lo, recipes, plan_items và cột nhom, so_ngay_bao_quan; bỏ giaVnd, nganSachNgay; thêm nhãn mon_tay.
-- Mở PR; B xem các hàm cần dữ liệu dạng nào, C viết thêm test trọng số.
+## Việc 8 (mỗi PR): Deploy và duyệt
 
-## Việc 6 (11/12): Nối AI thật
+- **Mỗi PR:**
+  - Vercel để lại link xem thử. Ghi bước kiểm tra (thao tác | đúng khi thấy) trong mô tả PR.
+  - Chờ Vercel báo thành công.
+- **Duyệt PR của B:** Files changed → Review changes → Approve.
+- **Deploy lỗi:** Vercel → Deployments → bản lỗi → Build Logs, dán đoạn lỗi cho Claude Code.
+- **Đổi biến môi trường trên Vercel:** phải deploy lại mới có hiệu lực.
 
-- Chụp ảnh: dùng `aiSupabase.ts` của B (hàm scan-food) thay AI giả lập.
-- Ô chat ở nút +: gọi hàm uoc-tinh cho phần không có trong foods và user_foods. Món AI ước tính luôn có nhãn ✦ AI ước tính, cho sửa số trước khi lưu.
-- Nút ✦ AI gợi ý: gọi hàm goi-y-loc; lỗi thì tự lọc bằng từ khóa.
+## Tra cứu
 
-## Việc 7 (12–13/12, chọn tối 11/12): Phần nâng cao
-
-- **Nhập Kho bằng ảnh:** chụp hóa đơn, chụp đồ mới mua, kiểm kê tủ lạnh (hàm scan-kho). Bảng xác nhận: bỏ dòng sai, sửa số lượng và hạn dùng; dòng AI không chắc hiện cảnh báo.
-- **Menu quán:** nút trong Gợi ý món; danh sách món kèm nhãn Nên chọn / Được / Không hợp (hàm scan-menu).
-- **Công thức AI:** ô ✦ "Muốn nấu với…" trong Lên món gọi hàm tao-cong-thuc; công thức có nhãn ✦.
-- **What-if:** người dùng gõ hoặc chọn một thay đổi (ví dụ "thay trà sữa bằng nước lọc trong 30 ngày") và xem chênh lệch kcal bằng biểu đồ trước–sau (Recharts). Câu gõ tay gọi hàm uoc-tinh để tách món, rồi tính bằng hàm What-if của C. Ghi rõ đây là mô phỏng, không phải dự đoán y khoa. Kiểm tra số: giảm 140 kcal/ngày × 30 ngày = 4.200 kcal.
-- **Trợ lý chat:** làm sau cùng, chỉ khi xong phần chính. Hỏi vài câu trước, ra thực đơn chia theo bữa kèm lời khuyên và nút tạo bộ lọc cho từng bữa (theo demo). Gọi Gemini qua `_shared/llm.ts` của B, không gọi thẳng từ trang web. Câu trả lời về dinh dưỡng ghi rõ là ước tính.
-- **Thông báo đẩy:** làm cuối cùng, bỏ nếu không kịp. Hồ sơ có bật hoặc tắt nhắc, giờ nhắc, nút xin quyền thông báo.
-
-## Việc 8 (mỗi PR): Theo dõi deploy
-
-- Mỗi PR: Vercel tự để lại bình luận có link xem thử. Gửi link này cho người duyệt.
-- Sau khi merge: kiểm tra link chính có cập nhật chưa (vài phút).
-- Deploy lỗi: mở Vercel → project → Deployments → bấm bản lỗi → đọc Build Logs, dán đoạn lỗi cho Claude Code hỏi cách sửa.
-- Đổi biến môi trường trên Vercel thì phải deploy lại mới có hiệu lực.
+- **Sửa bảng món:**
+  1. Sửa trong tab Mẫu của Sheet món.
+  2. Tải tab đó về dạng CSV, chép đè `supabase/seed/foods.csv`.
+  3. Chạy `npm run check-foods`, rồi `npm run foods-sql`.
+  4. Mở PR; B dán `supabase/seed/foods.sql` vào SQL Editor.
+- **Chạy code trên máy:**
+  - `git clone https://github.com/npunnie/eaternity`, `cd eaternity`, `npm install`, `npm test`
+  - cần Node 22.18 trở lên.
+- **Bạn cùng làm phần C không có Claude Code:** dùng trợ lý AI trong VS Code (Copilot Free hoặc Gemini Code Assist).
+  - Đính kèm `docs/huong-dan/00-chung.md` và file này.
+  - Nói "Tôi làm phần C, đang ở Việc ___, hướng dẫn từng bước".
+- **Thử prompt không cần code:** AI Studio, cách làm ở [phu-giup.md](phu-giup.md), mục "Cách thử prompt trên AI Studio".
