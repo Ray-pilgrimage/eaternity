@@ -1,14 +1,25 @@
 // Công thức mục tiêu dinh dưỡng mỗi ngày, theo bảng ở docs/tech-stack.md mục 4.
 // File này chỉ chứa phép tính: không gọi database, không đụng giao diện.
 //
-// A viết; nhóm đã chốt số (8/12): giảm cân −400 kcal, nước 33 ml/kg, mục tiêu tự động không xuống dưới BMR
-// (người dùng tự sửa thấp hơn thì app cảnh báo và hỏi lại). C còn ghi nguồn cho từng hệ số vào đây.
+// Nhóm chốt số ngày 8/12: giảm cân −400 kcal, nước 33 ml/kg, mục tiêu tự động không xuống dưới BMR
+// (người dùng tự sửa thấp hơn thì app cảnh báo và hỏi lại).
 //
-// Nguồn (C điền):
-// - BMR Mifflin-St Jeor: …
-// - Hệ số vận động: …
-// - Protein g/kg: …
-// - Nước ml/kg: …
+// Nguồn (điền 9/12):
+// - BMR Mifflin-St Jeor: Mifflin MD và cộng sự, Am J Clin Nutr 1990;51(2):241–247. Tổng quan hệ thống
+//   Frankenfield và cộng sự, J Am Diet Assoc 2005;105(5):775–789: công thức sát thực tế nhất trong các công thức
+//   phổ biến ở người lớn khỏe mạnh.
+// - Hệ số vận động 1,2 / 1,375 / 1,55 / 1,725 / 1,9: bộ hệ số dùng phổ biến (thường dẫn từ McArdle, Katch & Katch,
+//   Exercise Physiology). Đối chiếu: FAO/WHO/UNU 2004, Human energy requirements, mức vận động (PAL) 1,40–2,40.
+// - Giảm cân −400 kcal: NHLBI 1998, Clinical Guidelines on Overweight and Obesity in Adults, khuyên thâm hụt
+//   500–1.000 kcal/ngày; nhóm chọn mức nhẹ hơn (khoảng 0,35 kg/tuần, tính 1 kg mỡ ≈ 7.700 kcal).
+// - Không xuống dưới BMR: quy ước an toàn của nhóm, không lấy từ một nguồn riêng.
+// - Protein g/kg: mức tối thiểu cho người lớn 0,8 g/kg (IOM 2005, Dietary Reference Intakes). Người tập luyện
+//   1,4–2,0 g/kg (ISSN, Jäger và cộng sự, J Int Soc Sports Nutr 2017;14:20); tăng cơ khoảng 1,6 g/kg
+//   (Morton và cộng sự, Br J Sports Med 2018;52(6):376–384). App dùng 1,2 mặc định, 1,6 khi tăng cơ.
+// - Fat 25% kcal: nằm trong khoảng 20–35% (IOM 2005, AMDR); carb là phần còn lại (AMDR 45–65%).
+// - Nước ml/kg: EFSA 2010, Dietary Reference Values for water (EFSA Journal 8(3):1459): tổng nước 2,0 L/ngày
+//   với nữ, 2,5 L với nam. 33 ml/kg cho 60 kg ra khoảng 2,0 L, cùng mức đó. Số của EFSA tính cả nước trong
+//   thức ăn (khoảng 20%), nên đây là mức tham khảo, không phải lượng bắt buộc phải uống.
 
 import type { DinhDuong, HoSo, MucTieu, MucTieuNgay, MucVanDong } from '../types'
 
