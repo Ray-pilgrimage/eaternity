@@ -1,5 +1,7 @@
 # Kế hoạch EATERNITY
 
+Code: [github.com/npunnie/eaternity](https://github.com/npunnie/eaternity)
+
 Viết lại ngày 9/12. Lịch dưới đây thay cho mọi lịch cũ.
 
 Làm tính năng đến hết **16/12**, **17/12** chỉ sửa lỗi, nộp **18/12**. Giao diện ưu tiên máy tính (chiếu khi pitch), vẫn dùng được trên điện thoại; giao diện tiếng Việt.
