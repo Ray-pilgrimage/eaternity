@@ -1,0 +1,23 @@
+{
+  "menu_quan_pho": {
+    "la_menu": true,
+    "mon": [
+      { "ten_mon": "Phở tái nạm (tô nhỏ)", "gia": 40000, "ten_trong_danh_sach": "Phở bò tái nạm", "uoc_tinh": null },
+      { "ten_mon": "Phở gà", "gia": 40000, "ten_trong_danh_sach": "Phở gà", "uoc_tinh": null },
+      { "ten_mon": "Gỏi cuốn", "gia": 20000, "ten_trong_danh_sach": "Gỏi cuốn tôm thịt", "uoc_tinh": null },
+      {
+        "ten_mon": "Quẩy",
+        "gia": 5000,
+        "ten_trong_danh_sach": null,
+        "uoc_tinh": { "khau_phan": "1 cái", "kcal": 150, "protein_g": 2.5, "carb_g": 17, "fat_g": 8 }
+      },
+      {
+        "ten_mon": "Trà tắc",
+        "gia": null,
+        "ten_trong_danh_sach": null,
+        "uoc_tinh": { "khau_phan": "1 ly 500 ml", "kcal": 120, "protein_g": 0, "carb_g": 30, "fat_g": 0 }
+      }
+    ]
+  },
+  "khong_phai_menu": { "la_menu": false, "mon": [] }
+}

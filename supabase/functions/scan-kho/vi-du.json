@@ -1,0 +1,28 @@
+{
+  "hoa_don": {
+    "doc_duoc": true,
+    "dong": [
+      { "chu_goc": "TRUNG GA HOP 10", "ten": "Trứng gà", "so_luong": 10, "do_tu_tin": 0.92 },
+      { "chu_goc": "THIT BA ROI 0.52KG", "ten": "Thịt ba rọi", "so_luong": 5.2, "do_tu_tin": 0.9 },
+      { "chu_goc": "CA CHUA 1KG", "ten": "Cà chua", "so_luong": 10, "do_tu_tin": 0.8 },
+      { "chu_goc": "XUC XICH TIET TRUNG 5C", "ten": null, "so_luong": null, "do_tu_tin": 0.85 },
+      { "chu_goc": "RAU ... 0.3", "ten": null, "so_luong": null, "do_tu_tin": 0 }
+    ]
+  },
+  "anh_do_moi": {
+    "doc_duoc": true,
+    "dong": [
+      { "chu_goc": "Vỉ trứng 10 quả", "ten": "Trứng gà", "so_luong": 10, "do_tu_tin": 0.85 },
+      { "chu_goc": "Khay thịt heo khoảng 300 g", "ten": "Thịt heo", "so_luong": 3, "do_tu_tin": 0.4 },
+      { "chu_goc": "2 gói mì", "ten": "Mì gói", "so_luong": 2, "do_tu_tin": 0.95 }
+    ]
+  },
+  "kiem_ke": {
+    "doc_duoc": true,
+    "dong": [
+      { "chu_goc": "4 quả trứng ở cửa tủ", "ten": "Trứng gà", "so_luong": 4, "do_tu_tin": 0.8 },
+      { "chu_goc": "Nửa bắp cải khoảng 500 g", "ten": "Bắp cải", "so_luong": 5, "do_tu_tin": 0.4 }
+    ]
+  },
+  "khong_doc_duoc": { "doc_duoc": false, "dong": [] }
+}
