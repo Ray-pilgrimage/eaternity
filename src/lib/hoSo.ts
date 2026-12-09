@@ -112,8 +112,8 @@ export function sangNhap(hoSo: HoSo): HoSoNhap {
   }
 }
 
-// Lưu tạm trên trình duyệt. Lớp dữ liệu (src/data/khoTam.ts) dùng chung khóa và hàm đọc này.
-// Khi B xong bảng `profiles`, màn hình chuyển sang dùng `kho` trong src/data.
+// Khóa lưu hồ sơ trên trình duyệt, dùng trong lớp dữ liệu tạm (src/data/khoTam.ts).
+// Màn hình đọc ghi hồ sơ qua `kho` trong src/data, không gọi thẳng localStorage.
 export const KHOA_HO_SO = 'eaternity.hoSo'
 
 /** Đọc hồ sơ đã lưu (chuỗi JSON); dữ liệu hỏng hoặc không hợp lệ trả về null. */
@@ -125,12 +125,4 @@ export function docHoSoTuChuoi(raw: string | null): HoSo | null {
   } catch {
     return null
   }
-}
-
-export function docHoSoDaLuu(): HoSo | null {
-  return docHoSoTuChuoi(localStorage.getItem(KHOA_HO_SO))
-}
-
-export function luuHoSo(hoSo: HoSo): void {
-  localStorage.setItem(KHOA_HO_SO, JSON.stringify(hoSo))
 }

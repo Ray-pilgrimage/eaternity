@@ -68,7 +68,7 @@ export function tachCau(cau: string): PhanCau[] {
     .map((s) => s.trim())
     .filter(Boolean)
 
-  const khongDau = boDau(cau) === cau.toLowerCase()
+  const khongDau = boDau(cau) === cau.trim().toLowerCase() // boDau có trim; bàn phím điện thoại hay thêm dấu cách cuối
   const kq: PhanCau[] = []
   for (const k of khuc) {
     // "2 trứng 1 chén cơm": cắt trước mỗi số viết bằng chữ số đứng sau chữ.

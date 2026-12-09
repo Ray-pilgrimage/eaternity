@@ -1,12 +1,11 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { EstimateNote } from '../components/EstimateNote'
 import { Modal } from '../components/Modal'
 import { TheMucTieu } from '../components/TheMucTieu'
+import { kho } from '../data'
 import {
-  docHoSoDaLuu,
   hoSoTrong,
   kiemTraHoSo,
-  luuHoSo,
   sangNhap,
   type CheDoAn,
   type GioiTinh,
@@ -23,13 +22,23 @@ const t = vi.pages.hoSo
 const f = t.form
 
 export function HoSo() {
-  const [nhap, setNhap] = useState<HoSoNhap>(() => {
-    const daLuu = docHoSoDaLuu()
-    return daLuu ? sangNhap(daLuu) : hoSoTrong
-  })
+  const [nhap, setNhap] = useState<HoSoNhap>(hoSoTrong)
   const [loi, setLoi] = useState<LoiHoSo>({})
-  const [trangThai, setTrangThai] = useState<'' | 'daLuu' | 'conLoi'>('')
+  const [trangThai, setTrangThai] = useState<'' | 'daLuu' | 'conLoi' | 'loiKetNoi'>('')
   const [hoiLai, setHoiLai] = useState(false)
+
+  // Đọc qua `kho` như các màn khác (Supabase khi đã cấu hình), không đọc thẳng localStorage.
+  useEffect(() => {
+    let huy = false
+    kho
+      .docHoSo()
+      // Người dùng đã gõ trước khi tải xong thì giữ chữ đang gõ.
+      .then((hs) => !huy && hs && setNhap((cu) => (cu === hoSoTrong ? sangNhap(hs) : cu)))
+      .catch(() => !huy && setTrangThai('loiKetNoi'))
+    return () => {
+      huy = true
+    }
+  }, [])
 
   function doi<K extends keyof HoSoNhap>(k: K, v: HoSoNhap[K]) {
     setNhap((cu) => ({ ...cu, [k]: v }))
@@ -42,9 +51,16 @@ export function HoSo() {
   const kqXemTruoc = xemTruoc ? tinhMucTieu(xemTruoc) : null
 
   function ghi(hoSo: HoSo) {
-    luuHoSo(hoSo)
-    setTrangThai('daLuu')
-    setHoiLai(false)
+    kho.luuHoSo(hoSo).then(
+      () => {
+        setTrangThai('daLuu')
+        setHoiLai(false)
+      },
+      () => {
+        setTrangThai('loiKetNoi')
+        setHoiLai(false)
+      },
+    )
   }
 
   function luu(e: React.FormEvent) {
@@ -147,8 +163,8 @@ export function HoSo() {
           >
             {f.luu}
           </button>
-          <p role="status" className={`-mt-2 text-sm ${trangThai === 'conLoi' ? 'text-red-700' : 'text-brand'}`}>
-            {trangThai === 'daLuu' ? f.daLuu : trangThai === 'conLoi' ? f.conLoi : ''}
+          <p role="status" className={`-mt-2 text-sm ${trangThai === 'daLuu' ? 'text-brand' : 'text-red-700'}`}>
+            {trangThai === 'daLuu' ? f.daLuu : trangThai === 'conLoi' ? f.conLoi : trangThai === 'loiKetNoi' ? f.loiKetNoi : ''}
           </p>
         </form>
 

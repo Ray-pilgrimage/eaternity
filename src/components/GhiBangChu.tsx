@@ -126,6 +126,8 @@ export function GhiBangChu(props: { ngay: Ngay; onDaLuu: () => void }) {
           soKhauPhan: docSoLuong(d.soLuong)!,
           cachNhap: laUocTinh(d) ? 'uoc_tinh' : 'tay',
         })
+        // Bỏ dòng đã ghi: lỗi giữa chừng rồi bấm Ghi lại thì không ghi trùng dòng trước.
+        setDs((x) => x && x.filter((y) => y.key !== d.key))
       }
       setDs(null)
       setCau('')

@@ -41,6 +41,9 @@ describe('tachCau', () => {
     expect(gon('hai trung op la')).toEqual([[2, null, 'trung op la']])
     expect(gon('ba roi nuong')).toEqual([[1, null, 'ba roi nuong']])
   })
+  it('câu không dấu có dấu cách ở đầu hoặc cuối vẫn đọc số bằng chữ', () => {
+    expect(gon('nam banh bao ')).toEqual([[5, null, 'banh bao']])
+  })
   it('không có số thì mặc định 1, bỏ phần rỗng', () => {
     expect(gon('phở bò +  + ')).toEqual([[1, null, 'phở bò']])
     expect(tachCau('   ')).toEqual([])

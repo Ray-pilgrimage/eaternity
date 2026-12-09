@@ -56,13 +56,18 @@ export function ChupAnh() {
   async function nhanDien() {
     if (!anh) return
     setTt({ buoc: 'dangNhan' })
-    const kq = await ai.nhanDienMon(anh.blob)
-    if (!kq.ok) return setTt({ buoc: 'loi', thongBao: kq.thongBao })
-    const tatCa = await kho.danhSachMon()
-    const ds = kq.duLieu.map((d) => ({ ...d, mon: tatCa.find((m) => m.id === d.monId) ?? null }))
-    setChon(0)
-    setSoKhauPhan(1)
-    setTt({ buoc: 'ketQua', ds })
+    try {
+      const kq = await ai.nhanDienMon(anh.blob)
+      if (!kq.ok) return setTt({ buoc: 'loi', thongBao: kq.thongBao })
+      const tatCa = await kho.danhSachMon()
+      const ds = kq.duLieu.map((d) => ({ ...d, mon: tatCa.find((m) => m.id === d.monId) ?? null }))
+      setChon(0)
+      setSoKhauPhan(1)
+      setTt({ buoc: 'ketQua', ds })
+    } catch {
+      // Mất mạng hoặc hàm AI lỗi: báo lỗi thay vì kẹt ở "Đang nhận diện".
+      setTt({ buoc: 'loi', thongBao: t.loiNhanDien })
+    }
   }
 
   async function luu(d: Doan) {
