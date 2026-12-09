@@ -1,104 +1,169 @@
-ten_mon,dang_mon,loai,khau_phan,khau_phan_g,kcal,protein_g,carb_g,fat_g,khu_vuc,nguyen_lieu,nhan,nguon,ghi_chu
-Cơm thịt kho trứng,,mon_an,1 phần cơm + 1 phần thịt kho trứng,430,590,27,67,22,an_ngoai,,nhieu_dam,,
-Cơm cá kho rau muống,,mon_an,1 phần cơm trắng + 1 phần cá kho + rau muống xào,420,480,28,65,11,an_ngoai,,nhieu_dam; nhieu_rau,,
-Cơm gà kho sả,,mon_an,1 phần cơm trắng + 1 phần gà kho sả,420,520,31,65,14,an_ngoai,,nhieu_dam,,
-Cơm trứng chiên mặn canh rau,,mon_an,1 phần cơm trắng + 1 trứng chiên mặn + 1 canh rau,400,470,19,65,13,an_ngoai,,nhieu_rau,,
-Cơm thịt băm sốt cà chua,,mon_an,1 phần cơm trắng + 1 phần thịt băm sốt cà chua,420,520,27,68,15,an_ngoai,,nhieu_dam; nhieu_rau,,
-Cơm đậu hũ sốt cà chua ,,mon_an,1 phần cơm trắng + 1 phần đậu hũ sốt cà chua,430,450,17,66,9,an_ngoai,,chay; nhieu_rau,,
-Cơm cá chiên rau luộc,,mon_an,1 phần cơm trắng + 1 phần cá chiên + 1 phần rau luộc,420,550,29,65,17,an_ngoai,,nhieu_dam; nhieu_rau,,
-Cơm sườn rim mặn ngọt,,mon_an,1 phần cơm trắng + 1 phần sườn rim mặn ngọt ,430,600,30,68,20,an_ngoai,,nhieu_dam,,
-Cơm canh khổ qua nhồi thịt,,mon_an,1 phần cơm trắng + 1 phần canh khổ qua nhồi thịt,450,470,24,65,11,an_ngoai,,nhieu_rau,,
-Cơm thịt luộc rau luộc,,mon_an,1 phần cơm trắng + 1 phần thịt luộc + 1 phần rau luộc,430,530,27,66,16,an_ngoai,,nhieu_dam; nhieu_rau,,
-Cơm bò xào hành tây ,,mon_an,1 phần cơm trắng + 1 phần bò xào hành tây,420,520,29,65,13,an_ngoai,,nhieu_dam; nhieu_rau,,
-Phở bò tái nạm,,mon_an,1 tô,550,410,26,56,9,an_ngoai,,an_sang;nhieu_dam,,
-Phở gà,,mon_an,1 tô,520,365,24,54,6,an_ngoai,,an_sang;it_dau_mo,,
-Bún bò Huế,,mon_an,1 tô,600,505,28,62,16,an_ngoai,,an_sang;nhieu_dam,,
-Bún riêu cua,,mon_an,1 tô,550,440,22,56,14,an_ngoai,,an_sang,,
-Bún mắm,,mon_an,1 tô,600,470,28,60,13,an_ngoai,,an_sang;nhieu_dam,,
-Bún mọc,,mon_an,1 tô,550,410,22,54,12,an_ngoai,,an_sang,,
-Bún măng vịt,,mon_an,1 tô,600,465,26,56,15,an_ngoai,,an_sang;nhieu_dam,,
-Bún cá,,mon_an,1 tô,550,390,24,55,8,an_ngoai,,an_sang;it_dau_mo,,
-Bún Thái hải sản,,mon_an,1 tô,600,415,24,60,9,an_ngoai,,it_dau_mo,,
-Hủ tiếu Nam Vang,,mon_an,1 tô,550,425,24,57,11,an_ngoai,,an_sang,,
-Hủ tiếu mực,,mon_an,1 tô,550,400,22,56,10,an_ngoai,,an_sang,,
-Mì Quảng,,mon_an,1 tô,450,470,26,58,15,an_ngoai,,nhieu_dam,,
-Bánh canh cua,,mon_an,1 tô,550,450,22,66,11,an_ngoai,,an_sang,,
-Miến gà,,mon_an,1 tô,450,395,22,52,11,an_ngoai,,an_sang,,
-Mì hoành thánh,,mon_an,1 tô,450,350,22,50,7,an_ngoai,,an_sang;it_dau_mo,,
-Mì vịt tiềm,,mon_an,1 tô,600,520,30,55,20,an_ngoai,,nhieu_dam,,
-Cơm trứng chiên cà chua,,mon_an,1 đĩa cơm + trứng cà chua,380,482,20.2,48.6,22.4,tu_nau,Trứng gà; Cà chua; Hành lá; Cơm trắng,,,
-Thịt kho trứng mini,,mon_an,1 đĩa cơm + thịt kho,442,564,29.9,46.7,27.8,tu_nau,"Thịt ba rọi; Trứng gà; Hành tím, tỏi; Nước mắm; Cơm trắng",,,
-Rau muống xào tỏi,,mon_an,1 đĩa cơm + rau xào,335,336,9.7,48,11.1,tu_nau,"Rau muống; Hành tím, tỏi; Dầu ăn; Nước mắm; Cơm trắng",nhieu_rau,,
-Đậu hũ sốt cà chua,,mon_an,1 đĩa cơm + đậu sốt,545,474,22.7,52.3,19,tu_nau,"Đậu hũ trắng; Cà chua; Hành lá; Hành tím, tỏi; Cơm trắng",,,
-Canh cà chua trứng,,mon_an,1 tô canh + 1 chén cơm,582,356,13.2,48.5,11.6,tu_nau,Cà chua; Trứng gà; Hành lá; Cơm trắng,an_sang,,
-Mì gói trứng cải,,mon_an,1 tô,635,449,16.8,49.8,20.2,tu_nau,Mì gói; Trứng gà; Cải ngọt; Hành lá,an_sang;nhieu_rau,,
-Bánh mì ốp la,,mon_an,1 ổ,238,443,22.3,45.9,18.6,tu_nau,Bánh mì không; Trứng gà; Dưa leo,an_sang,,
-Cơm chiên trứng hành,,mon_an,1 đĩa,312,480,14.3,66,16.6,tu_nau,"Cơm trắng; Trứng gà; Hành lá; Hành tím, tỏi ",,,
-Gà xào sả ớt,,mon_an,1 đĩa cơm + gà xào,375,534,34.1,46.1,22.6,tu_nau,"Đùi gà bỏ da; Sả, ớt; Hành tím, tỏi ; Cơm trắng",nhieu_dam,,
-Cá basa kho tiêu,,mon_an,1 đĩa cơm + cá kho,428,442,31.4,46.4,13.8,tu_nau,"Cá basa phi lê; Hành tím, tỏi; Cơm trắng",it_dau_mo,,
-Trứng hấp thịt xay,,mon_an,1 đĩa cơm + trứng hấp,400,464,28.1,44.5,18.6,tu_nau,Trứng gà; Thịt heo xay; Hành lá ; Cơm trắng,,,
-Canh cải ngọt thịt bằm,,mon_an,1 tô canh + 1 chén cơm,675,324,15.9,47.2,7.3,tu_nau,"Cải ngọt; Thịt heo xay; Hành tím, tỏi; Cơm trắng",nhieu_rau,,
-Bún cà chua trứng,,mon_an,1 tô,740,388,17.8,48.4,14.1,tu_nau,"Bún tươi; Cà chua; Trứng gà; Đậu hũ trắng; Hành lá; Hành tím, tỏi",an_sang,,
-Thịt ba rọi xào cải ngọt,,mon_an,1 đĩa cơm + thịt xào,400,459,18.9,47.2,20.8,tu_nau,"Thịt ba rọi; Cải ngọt; Hành tím, tỏi; Nước mắm; Dầu ăn; ; Cơm trắng",nhieu_rau,,
-Dưa leo trộn trứng luộc,,mon_an,1 đĩa,278,206,17.2,7.7,11.8,tu_nau,"Dưa leo; Trứng gà; Hành tím, tỏi; Nước mắm; ",it_dau_mo,,
-Gà luộc xé rau muống luộc,,mon_an,1 đĩa cơm + gà luộc,778,471,38.5,47.3,13.2,tu_nau,Đùi gà bỏ da; Rau muống; Nước mắm; Cơm trắng,nhieu_dam;nhieu_rau,,
-Gà luộc xé rau muống luộc,,mon_an,1 đĩa cơm + gà luộc,778,471,38.5,47.3,13.2,tu_nau,Đùi gà bỏ da; Rau muống; Nước mắm; Cơm trắng,nhieu_dam;nhieu_rau,,
-Burger bò hai lớp,,mon_an,1 cái,220,550,26,45,30,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều chất béo; Nhiều calo,,
-Burger bò phô mai,,mon_an,1 cái,150,310,15,33,14,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều chất béo,,
-Gà rán giòn truyền thống,,mon_an,2 miếng,250,550,38,25,32,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều chất béo; Món chiên,,
-Gà rán giòn kiểu Philippines,,mon_an,2 miếng,250,560,36,28,34,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều chất béo; Món chiên,,
-Khoai tây chiên vàng giòn,,mon_an,1 phần,150,450,5,60,22,an_ngoai,,Đồ ăn nhanh; Nhiều tinh bột; Nhiều chất béo; Món chiên,,
-Gà viên chiên giòn,,mon_an,6 miếng,100,280,16,17,17,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều chất béo; Món chiên,,
-Pizza xúc xích pepperoni,,mon_an,2 miếng,220,580,25,65,24,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều tinh bột; Nhiều chất béo,,
-Pizza giăm bông và dứa,,mon_an,2 miếng,220,500,22,62,19,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều tinh bột,,
-Mì Ý sốt bò bằm,,mon_an,1 đĩa,300,480,25,65,13,an_ngoai,,Giàu đạm; Nhiều tinh bột; Bữa chính,,
-Mì Ý sốt kem và thịt xông khói,,mon_an,1 đĩa,300,550,22,60,23,an_ngoai,,Giàu đạm; Nhiều tinh bột; Nhiều chất béo; Nhiều calo,,
-Bò bít tết ăn kèm khoai tây chiên,,mon_an,1 phần,350,650,40,40,32,an_ngoai,,Giàu đạm; Nhiều chất béo; Nhiều calo; Bữa chính,,
-Gà áp chảo ăn kèm sốt và rau củ,,mon_an,1 phần,300,430,38,35,15,an_ngoai,,Giàu đạm; Ít chất béo; Bữa chính,,
-Salad gà sốt Caesar,,mon_an,1 tô,280,350,30,18,15,an_ngoai,,Giàu đạm; Ít tinh bột; Rau củ; Bữa nhẹ,,
-Sandwich gà nhiều lớp,,mon_an,1 phần,250,430,25,40,18,an_ngoai,,Giàu đạm; Nhiều tinh bột; Bữa nhẹ,,
-Cá chiên giòn ăn kèm khoai tây,,mon_an,1 phần,300,520,25,55,22,an_ngoai,,Đồ ăn nhanh; Giàu đạm; Nhiều tinh bột; Nhiều chất béo; Món chiên,,
-Cơm gà luộc dưa leo,,mon_an,1 phần,300,368,35.2,44.8,4.1,tu_nau,Cơm trắng;Ức gà luộc;Dưa leo,healthy;nhieu_dam;it_dau_mo,,
-Cơm cá hấp rau muống,,mon_an,1 dĩa,370,342,30.9,46.1,3.1,tu_nau,Cơm trắng;Cá hấp;Rau muống luộc,healthy;nhieu_dam;it_dau_mo;nhieu_rau,,
-Cơm đậu hũ sốt cà chua,,mon_an,1 đĩa,375,375,17.9,47.8,12.1,tu_nau,Cơm trắng;Đậu hũ;Cà chua;Dầu ăn,healthy;nhieu_rau,,
-Cơm bò xào bông cải,,mon_an,1 dĩa,335,367,23.1,48,8.9,an_ngoai,,healthy;nhieu_rau,,
-Cơm trứng luộc sốt cà chua,,mon_an,1 đĩa,350,371,17.3,47.6,12,an_ngoai,,healthy;nhieu_rau,,
-Phở gà ít béo,,mon_an,1 tô,540,350,29.6,48.3,3.6,an_ngoai,,healthy;nhieu_dam;it_dau_mo,,
-Phở bò tái nạc,,mon_an,1 tô,540,326,24.1,48.3,4.1,an_ngoai,,healthy;it_dau_mo,,
-Gỏi cuốn tôm thịt,,mon_an,3 cuốn,230,244,21.2,31.3,3.6,tu_nau,Bánh tráng;Bún tươi;Tôm luộc;Thịt nạc heo luộc;Rau sống,healthy;it_dau_mo;it_kcal,,
-Salad ức gà trứng,,mon_an,1 dĩa,295,313,38.9,4.5,14.5,tu_nau,Ức gà luộc;Xà lách;Cà chua;Trứng gà;Dầu ô liu,healthy;nhieu_dam;it_carb;nhieu_rau;it_kcal,,
-Yến mạch sữa chua chuối,,mon_an,1 tô,240,309,9.8,53.2,6.4,tu_nau,Yến mạch;Sữa chua không đường;Chuối,healthy;it_dau_mo;it_kcal,,
-Bánh mì trứng ốp la,,mon_an,1 ổ,155,309,12.4,37.8,12.1,tu_nau,Bánh mì;Trứng gà;Dầu ăn;Dưa leo,healthy;it_kcal,,
-Khoai lang luộc trứng luộc,,mon_an,1 phần,250,298,9.2,51.4,6.1,tu_nau,Khoai lang luộc;Trứng gà,healthy;it_dau_mo;it_kcal,,
-Cơm tôm luộc cải xanh,,mon_an,1 dĩa,370,309,27.5,45,1.7,tu_nau,Cơm trắng;Tôm luộc;Cải xanh luộc,healthy;nhieu_dam;it_dau_mo;nhieu_rau;it_kcal,,
-Cháo gà,,mon_an,1 tô,400,291,25.8,38.6,3,an_ngoai,,healthy;nhieu_dam;it_dau_mo;it_kcal,,
-Bún thịt nạc luộc rau sống,,mon_an,1 tô,380,344,18.2,55.7,5.3,an_ngoai,,healthy;it_dau_mo;nhieu_rau,,
-Chè Thái,,mon_an,1 ly,350,310,4,48,12,an_ngoai,,nhieu_duong,,
-Chè Thái sầu riêng,,mon_an,1 ly,400,410,5,55,19,an_ngoai,,nhieu_duong,,
-Tàu hũ flan sương sáo sữa dừa,,mon_an,1 phần,300,335,8,43,14,an_ngoai,,nhieu_duong,,
-Chè khúc bạch,,mon_an,1 ly,250,280,6,38,11,an_ngoai,,nhieu_duong,,
-Chè thập cẩm đậu,,mon_an,1 ly,300,320,8,57,6,an_ngoai,,nhieu_duong,,
-Chè chuối,,mon_an,1 ly,300,295,3,48,10,an_ngoai,,nhieu_duong,,
-Chè bạch quả,,mon_an,1 ly,250,190,2,42,2,an_ngoai,,nhieu_duong,,
-Chè củ năng,,mon_an,1 ly,250,175,1,41,1,an_ngoai,,nhieu_duong,,
-Trà sữa handmade,,mon_an,1 ly (500 mL),500,330,6,56,8,an_ngoai,,do_uong;nhieu_duong,,
-Trà sữa Thái xanh,,mon_an,1 ly (500mL),500,345,7,57,10,an_ngoai,,do_uong;nhieu_duong,,
-Milo dầm,,mon_an,1 ly,450,455,10,72,15,an_ngoai,,do_uong;nhieu_duong,,
-Matcha latte,,mon_an,1 ly,400,240,8,32,8,an_ngoai,,do_uong,,
-Trà vải,,mon_an,1 ly,500,170,0,42,0,an_ngoai,,do_uong;nhieu_duong,,
-Tiramisu,,mon_an,1 miếng (120g),120,390,6,38,24,an_ngoai,,nhieu_duong,,
-Panna cotta,,mon_an,1 hũ (120g),120,220,4,25,12,an_ngoai,,nhieu_duong,,
-Trứng gà,,nguyen_lieu,1 quả,50,83,7.4,0.3,5.8,,,,,
-Cơm trắng,,nguyen_lieu,1 chén,150,195,4,42,0.5,,,,,
-Thịt ba rọi,,nguyen_lieu,100 g,100,260,16.5,0,21.5,,,,,
-Thịt heo xay,,nguyen_lieu,100 g,100,185,17,0,13,,,,,
-Đùi gà bỏ da,,nguyen_lieu,100 g,100,150,19,0,8,,,,,
-Cá basa phi lê,,nguyen_lieu,100 g,100,118,17,0,5.5,,,,,
-Đậu hũ trắng,,nguyen_lieu,1 bìa,100,95,10.9,0.7,5.4,,,,,
-Cà chua,,nguyen_lieu,1 quả vừa,100,20,0.6,4.2,0.2,,,,,
-Rau muống,,nguyen_lieu,1 phần,150,36,4.8,3,0.6,,,,,
-Cải ngọt,,nguyen_lieu,1 phần,150,23,2.2,2.9,0.3,,,,,
-Dưa leo,,nguyen_lieu,1 phần,100,14,0.7,2.5,0.1,,,,,
-Mì gói,,nguyen_lieu,1 gói,75,340,7,46,14,,,,,
-Bún tươi,,nguyen_lieu,1 phần,150,165,2.6,38.5,0.2,,,,,
-Bánh mì không,,nguyen_lieu,1 ổ,80,220,7,43,2,,,,,
+ten_mon,dang_mon,loai,khau_phan,khau_phan_g,kcal,protein_g,carb_g,fat_g,khu_vuc,nguyen_lieu,nhan,nhom,so_ngay_bao_quan,nguon
+Cơm thịt kho trứng,com,mon_an,1 phần cơm + 1 phần thịt kho trứng,430,590,27,67,22,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm cá kho rau muống,com,mon_an,1 phần cơm trắng + 1 phần cá kho + rau muống xào,420,480,28,65,11,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm gà kho sả,com,mon_an,1 phần cơm trắng + 1 phần gà kho sả,420,520,31,65,14,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm trứng chiên mặn canh rau,com,mon_an,1 phần cơm trắng + 1 trứng chiên mặn + 1 canh rau,400,470,19,65,13,an_ngoai,,nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm thịt băm sốt cà chua,com,mon_an,1 phần cơm trắng + 1 phần thịt băm sốt cà chua,420,520,27,68,15,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm đậu hũ sốt cà chua,com,mon_an,1 phần cơm trắng + 1 phần đậu hũ sốt cà chua,430,450,17,66,9,an_ngoai,,chay;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm cá chiên rau luộc,com,mon_an,1 phần cơm trắng + 1 phần cá chiên + 1 phần rau luộc,420,550,29,65,17,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm sườn rim mặn ngọt,com,mon_an,1 phần cơm trắng + 1 phần sườn rim mặn ngọt,430,600,30,68,20,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm canh khổ qua nhồi thịt,com,mon_an,1 phần cơm trắng + 1 phần canh khổ qua nhồi thịt,450,470,24,65,11,an_ngoai,,nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm thịt luộc rau luộc,com,mon_an,1 phần cơm trắng + 1 phần thịt luộc + 1 phần rau luộc,430,530,27,66,16,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Cơm bò xào hành tây,com,mon_an,1 phần cơm trắng + 1 phần bò xào hành tây,420,520,29,65,13,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần quán cơm bình dân
+Phở bò tái nạm,nuoc,mon_an,1 tô,550,410,26,56,9,an_ngoai,,an_sang;nhieu_dam,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Phở gà,nuoc,mon_an,1 tô,520,365,24,54,6,an_ngoai,,an_sang;it_dau_mo,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún bò Huế,nuoc,mon_an,1 tô,600,505,28,62,16,an_ngoai,,an_sang;nhieu_dam,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún riêu cua,nuoc,mon_an,1 tô,550,440,22,56,14,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún mắm,nuoc,mon_an,1 tô,600,470,28,60,13,an_ngoai,,an_sang;nhieu_dam,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún mọc,nuoc,mon_an,1 tô,550,410,22,54,12,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún măng vịt,nuoc,mon_an,1 tô,600,465,26,56,15,an_ngoai,,an_sang;nhieu_dam,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún cá,nuoc,mon_an,1 tô,550,390,24,55,8,an_ngoai,,an_sang;it_dau_mo,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bún Thái hải sản,nuoc,mon_an,1 tô,600,415,24,60,9,an_ngoai,,it_dau_mo,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Hủ tiếu Nam Vang,nuoc,mon_an,1 tô,550,425,24,57,11,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Hủ tiếu mực,nuoc,mon_an,1 tô,550,400,22,56,10,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Mì Quảng,nuoc,mon_an,1 tô,450,470,26,58,15,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Bánh canh cua,nuoc,mon_an,1 tô,550,450,22,66,11,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Mì hoành thánh,nuoc,mon_an,1 tô,450,395,22,52,11,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Miến gà,nuoc,mon_an,1 tô,450,350,22,50,7,an_ngoai,,an_sang;it_dau_mo,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Mì vịt tiềm,nuoc,mon_an,1 tô,600,520,30,55,20,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính theo khẩu phần 1 tô
+Cơm trứng chiên cà chua,com,mon_an,1 đĩa cơm + trứng cà chua,380,482,20.2,48.6,22.4,tu_nau,Trứng gà;Cà chua;Hành lá;Cơm trắng,,,,Bảng TPTP VN + tính theo nguyên liệu (nấu ~10 phút)
+Thịt kho trứng mini,com,mon_an,1 đĩa cơm + thịt kho,442,564,29.9,46.7,27.8,tu_nau,Thịt ba rọi;Trứng gà;Hành tỏi;Nước mắm;Cơm trắng,,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~100 ml nước nấu)
+Rau muống xào tỏi,com,mon_an,1 đĩa cơm + rau xào,335,336,9.7,48,11.1,tu_nau,Rau muống;Hành tỏi;Dầu ăn;Nước mắm;Cơm trắng,nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu
+Đậu hũ sốt cà chua,com,mon_an,1 đĩa cơm + đậu sốt,545,474,22.7,52.3,19,tu_nau,Đậu hũ trắng;Cà chua;Hành lá;Hành tỏi;Cơm trắng,chay,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~50 ml nước nấu)
+Canh cà chua trứng,nuoc,mon_an,1 tô canh + 1 chén cơm,582,356,13.2,48.5,11.6,tu_nau,Cà chua;Trứng gà;Hành lá;Cơm trắng,an_sang,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~250 ml nước nấu)
+Mì gói trứng cải,nuoc,mon_an,1 tô,635,449,16.8,49.8,20.2,tu_nau,Mì gói;Trứng gà;Cải ngọt;Hành lá,an_sang;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~350 ml nước nấu)
+Bánh mì ốp la,banh,mon_an,1 ổ,238,443,22.3,45.9,18.6,tu_nau,Bánh mì không;Trứng gà;Dưa leo,an_sang,,,Bảng TPTP VN + tính theo nguyên liệu
+Cơm chiên trứng hành,com,mon_an,1 đĩa,312,480,14.3,66,16.6,tu_nau,Cơm trắng;Trứng gà;Hành lá;Hành tỏi,,,,Bảng TPTP VN + tính theo nguyên liệu
+Gà xào sả ớt,com,mon_an,1 đĩa cơm + gà xào,375,534,34.1,46.1,22.6,tu_nau,Đùi gà bỏ da;Sả ớt;Hành tỏi;Cơm trắng,nhieu_dam,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~20 ml nước nấu)
+Cá basa kho tiêu,com,mon_an,1 đĩa cơm + cá kho,428,442,31.4,46.4,13.8,tu_nau,Cá basa phi lê;Hành tỏi;Cơm trắng,it_dau_mo,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~80 ml nước nấu)
+Trứng hấp thịt xay,com,mon_an,1 đĩa cơm + trứng hấp,400,464,28.1,44.5,18.6,tu_nau,Trứng gà;Thịt heo xay;Hành lá;Cơm trắng,,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~80 ml nước nấu)
+Canh cải ngọt thịt bằm,nuoc,mon_an,1 tô canh + 1 chén cơm,675,324,15.9,47.2,7.3,tu_nau,Cải ngọt;Thịt heo xay;Hành tỏi;Cơm trắng,nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~300 ml nước nấu)
+Bún cà chua trứng,nuoc,mon_an,1 tô,740,388,17.8,48.4,14.1,tu_nau,Bún tươi;Cà chua;Trứng gà;Đậu hũ trắng;Hành lá;Hành tỏi,an_sang,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~300 ml nước nấu)
+Thịt ba rọi xào cải ngọt,com,mon_an,1 đĩa cơm + thịt xào,400,459,18.9,47.2,20.8,tu_nau,Thịt ba rọi;Cải ngọt;Hành tỏi;Nước mắm;Dầu ăn;Cơm trắng,nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu
+Dưa leo trộn trứng luộc,nhe,mon_an,1 đĩa,278,206,17.2,7.7,11.8,tu_nau,Dưa leo;Trứng gà;Hành tỏi;Nước mắm,it_dau_mo,,,Bảng TPTP VN + tính theo nguyên liệu
+Gà luộc xé rau muống luộc,com,mon_an,1 đĩa cơm + gà luộc,778,471,38.5,47.3,13.2,tu_nau,Đùi gà bỏ da;Rau muống;Nước mắm;Cơm trắng,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu (gồm ~300 ml nước nấu)
+Kimbap bò,com,mon_an,1 cuộn,250,430,18,58,14,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần món Hàn
+Tokbokki phô mai,nhe,mon_an,1 phần,300,480,12,75,15,an_ngoai,,,,,Bảng TPTP VN + ước tính khẩu phần món Hàn
+Bibimbap bò,com,mon_an,1 tô,400,620,28,82,18,an_ngoai,,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần món Hàn
+Gà rán sốt mật ong,nhe,mon_an,1 phần,250,650,32,55,34,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính khẩu phần món Hàn
+Canh kimchi đậu phụ,nuoc,mon_an,1 tô,350,280,18,18,14,an_ngoai,,nhieu_dam;it_dau_mo,,,Bảng TPTP VN + ước tính khẩu phần món Hàn
+Miến trộn Japchae bò,nuoc,mon_an,1 đĩa,300,460,19,62,15,tu_nau,Miến Hàn Quốc;Thịt bò;Cà rốt;Rau bina;Nấm;Hành tây,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu
+Cơm chiên kimchi trứng,com,mon_an,1 đĩa,350,520,16,75,16,tu_nau,Cơm trắng;Kim chi;Trứng gà;Thịt heo;Hành tây,nhieu_dam,,,Bảng TPTP VN + tính theo nguyên liệu
+Sushi cá hồi,com,mon_an,6 miếng,220,390,18,58,10,an_ngoai,,nhieu_dam;it_dau_mo,,,USDA FoodData Central + ước tính khẩu phần món Nhật
+Sashimi cá hồi,nhe,mon_an,1 phần,150,310,30,0,20,an_ngoai,,nhieu_dam,,,USDA FoodData Central + ước tính khẩu phần món Nhật
+Ramen thịt heo,nuoc,mon_an,1 tô,500,650,28,78,23,an_ngoai,,nhieu_dam,,,USDA FoodData Central + ước tính khẩu phần món Nhật
+Udon bò,nuoc,mon_an,1 tô,450,560,25,78,14,an_ngoai,,nhieu_dam;it_dau_mo,,,USDA FoodData Central + ước tính khẩu phần món Nhật
+Cơm gà sốt teriyaki,com,mon_an,1 phần,400,590,35,78,10,tu_nau,Ức gà;Gạo;Bông cải xanh;Cà rốt;Nước tương;Mật ong,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu
+Trứng cuộn Tamagoyaki,nhe,mon_an,1 phần,180,230,14,8,15,tu_nau,Trứng gà;Sữa tươi không đường;Đường,nhieu_dam;an_sang,,,Bảng TPTP VN + tính theo nguyên liệu
+Cá hồi áp chảo ăn kèm cơm,com,mon_an,1 phần,350,580,32,65,20,tu_nau,Cá hồi;Gạo;Bông cải xanh;Cà rốt,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu
+Gyoza nhân thịt heo,banh,mon_an,6 cái,200,420,18,45,18,tu_nau,Thịt heo;Bắp cải;Bột mì;Nấm,nhieu_dam,,,Bảng TPTP VN + tính theo nguyên liệu
+Bánh tráng trộn,nhe,mon_an,1 đĩa,159,812,42.1,112.3,21.6,an_ngoai,,,,,Bảng TPTP VN + ước tính khẩu phần ăn vặt
+Bánh tráng nướng,nhe,mon_an,1 cái,100,300,10,35,13.3,an_ngoai,,,,,Bảng TPTP VN + ước tính khẩu phần ăn vặt
+Gỏi cuốn tôm thịt,nhe,mon_an,3 cuốn,150,198,11.3,27,5.3,an_ngoai,,nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần 3 cuốn
+Bánh bột lọc,nhe,mon_an,6 cái,150,206,10.2,26.6,6.5,an_ngoai,,,,,Bảng TPTP VN + ước tính khẩu phần 6 cái
+Bánh bèo,nhe,mon_an,1 đĩa (6 chén),180,266,8.1,45,6.7,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính khẩu phần 6 chén
+Bò bía mặn,nhe,mon_an,2 cuốn,75,139,4.5,16,6.5,an_ngoai,,nhieu_rau,,,Bảng TPTP VN + ước tính khẩu phần 2 cuốn
+Bột chiên,nhe,mon_an,1 đĩa,185,422,10,55,18,an_ngoai,,,,,Bảng TPTP VN + ước tính khẩu phần 1 đĩa
+Bắp xào,nhe,mon_an,1 hộp,150,212,5,30,8,an_ngoai,,chay,,,Bảng TPTP VN + ước tính khẩu phần 1 hộp
+Gỏi khô bò,nhe,mon_an,1 đĩa,145,257,17.9,19.7,12.2,an_ngoai,,nhieu_rau;nhieu_dam,,,Bảng TPTP VN + ước tính khẩu phần 1 đĩa
+Hột vịt lộn,nhe,mon_an,1 quả,100,182,13.6,4,12.4,an_ngoai,,nhieu_dam,,,Bảng TPTP VN (Viện Dinh dưỡng)
+Bánh căn,nhe,mon_an,1 phần (6 cái),100,138,12.5,4.2,8.6,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính khẩu phần 6 cái
+Bánh nậm,nhe,mon_an,2 cái,200,506,24.2,64.4,17,an_ngoai,,an_sang,,,Bảng TPTP VN + ước tính khẩu phần 2 cái
+Nem chua rán,nhe,mon_an,5 miếng,150,450,22.5,30,26.7,an_ngoai,,nhieu_dam,,,Bảng TPTP VN + ước tính khẩu phần 5 miếng
+Bắp nướng mỡ hành,nhe,mon_an,1 trái,67,128,3,20,4,an_ngoai,,chay,,,Bảng TPTP VN + ước tính khẩu phần 1 trái
+Burger bò hai lớp,banh,mon_an,1 cái,220,550,26,45,30,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Burger bò phô mai,banh,mon_an,1 cái,150,310,15,33,14,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Gà rán giòn truyền thống,nhe,mon_an,2 miếng,250,550,38,25,32,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Gà rán giòn kiểu Philippines,nhe,mon_an,2 miếng,250,560,36,28,34,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Khoai tây chiên vàng giòn,nhe,mon_an,1 phần,150,450,5,60,22,an_ngoai,,mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Gà viên chiên giòn,nhe,mon_an,6 miếng,100,280,16,17,17,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Pizza xúc xích pepperoni,banh,mon_an,2 miếng,220,580,25,65,24,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Pizza giăm bông và dứa,banh,mon_an,2 miếng,220,500,22,62,19,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần thức ăn nhanh
+Mì Ý sốt bò bằm,com,mon_an,1 đĩa,300,480,25,65,13,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Mì Ý sốt kem và thịt xông khói,com,mon_an,1 đĩa,300,550,22,60,23,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Bò bít tết ăn kèm khoai tây chiên,com,mon_an,1 phần,350,650,40,40,32,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Gà áp chảo ăn kèm sốt và rau củ,com,mon_an,1 phần,300,430,38,35,15,an_ngoai,,nhieu_dam;it_dau_mo;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Salad gà sốt Caesar,nhe,mon_an,1 tô,280,350,30,18,15,an_ngoai,,nhieu_dam;nhieu_rau;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Sandwich gà nhiều lớp,banh,mon_an,1 phần,250,430,25,40,18,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Cá chiên giòn ăn kèm khoai tây,com,mon_an,1 phần,300,520,25,55,22,an_ngoai,,nhieu_dam;mon_tay,,,USDA FoodData Central + ước tính khẩu phần chuẩn
+Cơm gạo lứt ức gà áp chảo bông cải,com,mon_an,1 hộp,405,492,52.8,39.5,12.2,tu_nau,Gạo lứt nấu chín;Ức gà;Bông cải xanh;Dầu ăn,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Gạo lứt nấu chín 150g (166) + Ức gà áp chảo 150g (248) + Bông cải xanh luộc 100g (33) + Dầu ăn 5g (45) = 492 kcal
+Ức gà áp chảo khoai lang dưa leo,com,mon_an,1 hộp,435,524,50.1,53.9,10.9,tu_nau,Ức gà;Khoai lang;Dưa leo;Dầu ăn,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Ức gà áp chảo 150g (248) + Khoai lang luộc 200g (220) + Dưa leo 80g (12) + Dầu ăn 5g (45) = 524 kcal
+Cá hồi áp chảo khoai lang bông cải,com,mon_an,1 dĩa,370,438,31,43.2,15.1,tu_nau,Cá hồi;Khoai lang;Bông cải xanh,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Cá hồi áp chảo 120g (240) + Khoai lang luộc 150g (165) + Bông cải xanh luộc 100g (33) = 438 kcal
+Salad cá ngừ trứng luộc,nhe,mon_an,1 tô,315,261,33.7,4.9,11.8,tu_nau,Cá ngừ ngâm nước;Xà lách;Cà chua;Trứng gà;Dầu ô liu,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Cá ngừ ngâm nước 100g (110) + Xà lách 100g (16) + Cà chua 60g (13) + Trứng gà 50g (78) + Dầu ô liu 5g (45) = 261 kcal
+Bò xào bông cải gạo lứt,com,mon_an,1 hộp,345,336,27,33.6,10.4,tu_nau,Bò nạc;Bông cải xanh;Gạo lứt nấu chín;Dầu ăn,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Bò nạc 100g (118) + Bông cải xanh luộc 120g (40) + Gạo lứt nấu chín 120g (133) + Dầu ăn 5g (45) = 336 kcal
+Yến mạch sữa tươi chuối trứng luộc,nhe,mon_an,1 tô,450,562,26.5,65.2,21.7,tu_nau,Yến mạch;Sữa tươi không đường;Chuối;Trứng gà,nhieu_dam;an_sang,,,Bảng TPTP VN + tính theo nguyên liệu: Yến mạch 50g (190) + Sữa tươi không đường 200g (122) + Chuối 100g (95) + Trứng gà 100g (155) = 562 kcal
+Overnight oats sữa chua Hy Lạp chuối,nhe,mon_an,1 hũ,390,396,24.5,58.6,7,tu_nau,Yến mạch;Sữa chua Hy Lạp không đường;Chuối;Sữa tươi không đường,it_dau_mo;an_sang,,,Bảng TPTP VN + tính theo nguyên liệu: Yến mạch 40g (152) + Sữa chua Hy Lạp không đường 150g (88) + Chuối 100g (95) + Sữa tươi không đường 100g (61) = 396 kcal
+Overnight oats whey chuối,nhe,mon_an,1 ly,320,442,36.1,49.9,11,tu_nau,Yến mạch;Whey protein;Sữa tươi không đường;Chuối,nhieu_dam;an_sang,,,Bảng TPTP VN + tính theo nguyên liệu: Yến mạch 40g (152) + Whey protein 30g (120) + Sữa tươi không đường 200g (122) + Chuối 50g (48) = 442 kcal
+Tôm áp chảo bún gạo lứt xà lách,nuoc,mon_an,1 tô,405,349,32.5,38.2,7.8,tu_nau,Tôm;Bún gạo lứt;Xà lách;Dầu ô liu,nhieu_dam;it_dau_mo;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Tôm luộc 150g (123) + Bún gạo lứt luộc 150g (165) + Xà lách 100g (16) + Dầu ô liu 5g (45) = 349 kcal
+Đậu hũ áp chảo bông cải gạo lứt,com,mon_an,1 hộp,455,396,28,31.9,17.3,tu_nau,Đậu hũ trắng;Bông cải xanh;Gạo lứt nấu chín;Dầu ăn,nhieu_dam;nhieu_rau;chay,,,Bảng TPTP VN + tính theo nguyên liệu: Đậu hũ 200g (190) + Bông cải xanh luộc 150g (50) + Gạo lứt nấu chín 100g (111) + Dầu ăn 5g (45) = 396 kcal
+Bánh mì nguyên cám ức gà trứng,banh,mon_an,1 ổ,270,418,42.1,35,11.4,tu_nau,Bánh mì nguyên cám;Ức gà;Trứng gà;Xà lách;Cà chua,nhieu_dam;an_sang,,,Bảng TPTP VN + tính theo nguyên liệu: Bánh mì nguyên cám 80g (198) + Ức gà áp chảo 80g (132) + Trứng gà 50g (78) + Xà lách 30g (5) + Cà chua 30g (6) = 418 kcal
+Salad ức gà khoai lang,nhe,mon_an,1 tô,365,378,40.4,29.6,9.8,tu_nau,Ức gà;Xà lách;Khoai lang;Cà chua;Dầu ô liu,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Ức gà áp chảo 120g (198) + Xà lách 80g (13) + Khoai lang luộc 100g (110) + Cà chua 60g (13) + Dầu ô liu 5g (45) = 378 kcal
+Bún gạo lứt trộn ức gà xà lách,nuoc,mon_an,1 tô,405,431,42.2,39.7,10.8,tu_nau,Bún gạo lứt;Ức gà;Xà lách;Cà chua;Dầu ô liu,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Bún gạo lứt luộc 150g (165) + Ức gà áp chảo 120g (198) + Xà lách 80g (13) + Cà chua 50g (10) + Dầu ô liu 5g (45) = 431 kcal
+Cơm gạo lứt ức gà bông cải (bulking),com,mon_an,1 hộp lớn,608,729,72.1,65,18.1,tu_nau,Gạo lứt nấu chín;Ức gà;Bông cải xanh;Dầu ăn,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Gạo lứt nấu chín 250g (278) + Ức gà áp chảo 200g (330) + Bông cải xanh luộc 150g (50) + Dầu ăn 8g (72) = 729 kcal
+Cá phi lê áp chảo gạo lứt rau,com,mon_an,1 hộp,405,394,36.3,39.5,9.8,tu_nau,Cá phi lê thịt trắng;Gạo lứt nấu chín;Bông cải xanh;Dầu ăn,nhieu_dam;nhieu_rau,,,Bảng TPTP VN + tính theo nguyên liệu: Cá phi lê thịt trắng 150g (150) + Gạo lứt nấu chín 150g (166) + Bông cải xanh luộc 100g (33) + Dầu ăn 5g (45) = 394 kcal
+Chè Thái,nhe,mon_an,1 ly,350,310,4,48,12,an_ngoai,,nhieu_duong,,,"Ước tính theo nước cốt dừa, mít, thạch, trái cây và đường trong khẩu phần 350 g."
+Chè Thái sầu riêng,nhe,mon_an,1 ly,400,410,5,55,19,an_ngoai,,nhieu_duong,,,"Ước tính theo nước cốt dừa, sầu riêng, mít, thạch và đường trong khẩu phần 400 g."
+Tàu hũ flan sương sáo sữa dừa,nhe,mon_an,1 phần,300,335,8,43,14,an_ngoai,,nhieu_duong,,,"Ước tính theo tàu hũ, bánh flan, sương sáo, sữa dừa và đường."
+Chè khúc bạch,nhe,mon_an,1 ly,250,280,6,38,11,an_ngoai,,nhieu_duong,,,"Ước tính theo khúc bạch từ sữa/kem, nước đường, hạnh nhân và trái cây."
+Chè thập cẩm đậu,nhe,mon_an,1 ly,300,320,8,57,6,an_ngoai,,nhieu_duong,,,"Ước tính theo các loại đậu, nước cốt dừa, đường và topping trong khẩu phần 300 g."
+Chè chuối,nhe,mon_an,1 ly,300,295,3,48,10,an_ngoai,,nhieu_duong,,,"Ước tính theo chuối, bột báng, nước cốt dừa và đường trong khẩu phần 300 g."
+Chè bạch quả,nhe,mon_an,1 ly,250,190,2,42,2,an_ngoai,,nhieu_duong,,,"Ước tính theo bạch quả, nước đường và các thành phần chè cơ bản."
+Chè củ năng,nhe,mon_an,1 ly,250,175,1,41,1,an_ngoai,,nhieu_duong,,,"Ước tính theo củ năng, nước đường và đá trong khẩu phần 250 g."
+Trà sữa handmade,uong,mon_an,1 ly (500 ml),500,330,6,56,8,an_ngoai,,do_uong;nhieu_duong,,,"Ước tính theo trà, sữa, đường và topping cơ bản trong khẩu phần 500 ml."
+Trà sữa Thái xanh,uong,mon_an,1 ly (500 ml),500,345,7,57,10,an_ngoai,,do_uong;nhieu_duong,,,"Ước tính theo trà Thái xanh, sữa và đường; khẩu phần 500 ml."
+Milo dầm,uong,mon_an,1 ly (450 g),450,455,10,72,15,an_ngoai,,do_uong;nhieu_duong,,,"Ước tính theo bột Milo, sữa, đá và topping ngọt trong khẩu phần 450 g."
+Matcha latte,uong,mon_an,1 ly (400 ml),400,240,8,32,8,an_ngoai,,do_uong,,,"Ước tính theo bột matcha, sữa tươi/sữa yến mạch và syrup trong khẩu phần 400 ml."
+Trà vải,uong,mon_an,1 ly (500 ml),500,170,0,42,0,an_ngoai,,do_uong;nhieu_duong,,,"Ước tính theo trà, vải ngâm và syrup/đường; khẩu phần 500 ml."
+Tiramisu,nhe,mon_an,1 miếng (120 g),120,390,6,38,24,an_ngoai,,nhieu_duong;mon_tay,,,"Ước tính theo mascarpone/kem, trứng, đường, bánh ladyfinger và cà phê (120 g)."
+Panna cotta,nhe,mon_an,1 hũ (120 g),120,220,4,25,12,an_ngoai,,nhieu_duong;mon_tay,,,"Ước tính theo kem/sữa, đường và lớp sốt trái cây; khẩu phần 120 g."
+Trứng gà,,nguyen_lieu,1 quả,50,83,7.4,0.3,5.8,,,,,21,Bảng TPTP VN; hạn ngăn mát 21 ngày (USDA FoodKeeper)
+Cơm trắng,,nguyen_lieu,1 chén,150,195,4,42,0.5,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Thịt ba rọi,,nguyen_lieu,100 g,100,260,16.5,0,21.5,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày (USDA FoodKeeper)
+Thịt heo xay,,nguyen_lieu,100 g,100,185,17,0,13,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Đùi gà bỏ da,,nguyen_lieu,100 g,100,150,19,0,8,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Cá basa phi lê,,nguyen_lieu,100 g,100,118,17,0,5.5,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Đậu hũ trắng,,nguyen_lieu,1 bìa,100,95,10.9,0.7,5.4,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày (USDA FoodKeeper)
+Cà chua,,nguyen_lieu,1 quả vừa,100,20,0.6,4.2,0.2,,,,,7,Bảng TPTP VN; hạn ngăn mát 7 ngày (USDA FoodKeeper)
+Rau muống,,nguyen_lieu,1 phần,150,36,4.8,3,0.6,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày (ATTP rau ăn lá)
+Cải ngọt,,nguyen_lieu,1 phần,150,23,2.2,2.9,0.3,,,,,4,Bảng TPTP VN; hạn ngăn mát 4 ngày (USDA FoodKeeper)
+Dưa leo,,nguyen_lieu,1 phần,100,14,0.7,2.5,0.1,,,,,7,Bảng TPTP VN; hạn ngăn mát 7 ngày (USDA FoodKeeper)
+Mì gói,,nguyen_lieu,1 gói,75,340,7,46,14,,,,,60,Bảng TPTP VN + bao bì NSX (giới hạn <= 60 ngày)
+Bún tươi,,nguyen_lieu,1 phần,150,165,2.6,38.5,0.2,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày
+Bánh mì không,,nguyen_lieu,1 ổ,80,220,7,43,2,,,,,3,Bảng TPTP VN; hạn bảo quản 3 ngày (USDA FoodKeeper)
+Nước mắm,,nguyen_lieu,1 muỗng canh,15,10,1.5,1,0,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Dầu ăn,,nguyen_lieu,1 muỗng cà phê,5,45,0,0,5,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Hành lá,,nguyen_lieu,10 g,10,4,0.2,0.7,0,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Hành tỏi,,nguyen_lieu,10 g,10,12,0.5,2.5,0,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Sả ớt,,nguyen_lieu,10 g,10,8,0.2,1.8,0.1,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Miến Hàn Quốc,,nguyen_lieu,100 g,100,345,0.2,85,0.1,,,,,60,USDA FoodData Central (giới hạn <= 60 ngày)
+Thịt bò,,nguyen_lieu,100 g,100,143,21,0,6,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày (USDA FoodKeeper)
+Cà rốt,,nguyen_lieu,100 g,100,39,1.5,8,0.2,,,,,14,Bảng TPTP VN; hạn ngăn mát 14 ngày (USDA FoodKeeper)
+Rau bina,,nguyen_lieu,100 g,100,23,2.9,2,0.4,,,,,4,USDA FoodData Central; hạn ngăn mát 4 ngày (USDA FoodKeeper)
+Nấm,,nguyen_lieu,100 g,100,25,3.1,3.3,0.3,,,,,5,Bảng TPTP VN; hạn ngăn mát 5 ngày (USDA FoodKeeper)
+Hành tây,,nguyen_lieu,100 g,100,40,1.1,9.3,0.1,,,,,14,Bảng TPTP VN; hạn nơi thoáng mát 14 ngày (USDA FoodKeeper)
+Kim chi,,nguyen_lieu,100 g,100,20,1.5,2.5,0.5,,,,,30,USDA FoodData Central; hạn ngăn mát 30 ngày
+Thịt heo,,nguyen_lieu,100 g,100,175,18.5,0,11,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày (USDA FoodKeeper)
+Gạo,,nguyen_lieu,100 g,100,345,7.6,76.2,1,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Nước tương,,nguyen_lieu,1 muỗng canh,15,8,1.3,0.8,0,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Mật ong,,nguyen_lieu,1 muỗng cà phê,7,21,0,5.8,0,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Đường,,nguyen_lieu,1 muỗng cà phê,5,20,0,5,0,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Bắp cải,,nguyen_lieu,100 g,100,29,1.8,5.4,0.1,,,,,7,Bảng TPTP VN; hạn ngăn mát 7 ngày (USDA FoodKeeper)
+Bột mì,,nguyen_lieu,100 g,100,346,10.3,73.6,1.1,,,,co_san,,Bảng TPTP VN (Viện Dinh dưỡng)
+Ức gà,,nguyen_lieu,100 g,100,165,31,0,3.6,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Tôm,,nguyen_lieu,100 g,100,82,18,0,0.9,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Bò nạc,,nguyen_lieu,100 g,100,118,21,0,3.8,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày (USDA FoodKeeper)
+Cá hồi,,nguyen_lieu,100 g,100,200,20,0,13,,,,,2,USDA FoodData Central; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Cá ngừ ngâm nước,,nguyen_lieu,100 g,100,110,25,0,1,,,,,3,USDA FoodData Central; hạn ngăn mát sau mở hộp 3 ngày (USDA FoodKeeper)
+Cá phi lê thịt trắng,,nguyen_lieu,100 g,100,100,20,0,2,,,,,2,Bảng TPTP VN; hạn ngăn mát 2 ngày (USDA FoodKeeper)
+Khoai lang,,nguyen_lieu,100 g,100,110,1.6,25,0.1,,,,,14,Bảng TPTP VN; hạn nơi thoáng mát 14 ngày (USDA FoodKeeper)
+Bông cải xanh,,nguyen_lieu,100 g,100,33,2.8,5,0.4,,,,,4,Bảng TPTP VN; hạn ngăn mát 4 ngày (USDA FoodKeeper)
+Xà lách,,nguyen_lieu,100 g,100,16,1.4,2.3,0.2,,,,,5,Bảng TPTP VN; hạn ngăn mát 5 ngày (USDA FoodKeeper)
+Gạo lứt nấu chín,,nguyen_lieu,1 chén,150,166,3.8,34.5,1.4,,,,,3,Bảng TPTP VN; cơm nấu chín ngăn mát 3 ngày (USDA FoodKeeper)
+Bún gạo lứt,,nguyen_lieu,1 phần,150,165,3.5,36,0.5,,,,,3,Bảng TPTP VN; hạn ngăn mát 3 ngày
+Bánh mì nguyên cám,,nguyen_lieu,1 ổ,80,198,8,36,2.5,,,,,4,USDA FoodData Central; hạn bảo quản 4 ngày (USDA FoodKeeper)
+Yến mạch,,nguyen_lieu,50 g,50,190,6.5,33,3.5,,,,,60,USDA FoodData Central (giới hạn <= 60 ngày)
+Sữa tươi không đường,,nguyen_lieu,200 ml,200,122,6.4,9.6,6.6,,,,,7,Bảng TPTP VN; hạn ngăn mát sau mở hộp 7 ngày (USDA FoodKeeper)
+Sữa chua Hy Lạp không đường,,nguyen_lieu,150 g,150,88,15,5.4,0.6,,,,,10,USDA FoodData Central; hạn ngăn mát 10 ngày (USDA FoodKeeper)
+Whey protein,,nguyen_lieu,1 muỗng,30,120,24,3,1.5,,,,,60,Nhãn dinh dưỡng NSX (giới hạn <= 60 ngày)
+Chuối,,nguyen_lieu,1 quả vừa,100,95,1.1,22.8,0.3,,,,,5,Bảng TPTP VN; hạn bảo quản 5 ngày (USDA FoodKeeper)
+Dầu ô liu,,nguyen_lieu,1 muỗng cà phê,5,45,0,0,5,,,,co_san,,USDA FoodData Central
