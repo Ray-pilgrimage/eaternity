@@ -27,3 +27,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Supabase CLI: thông tin liên kết trên máy từng người, không commit
+supabase/.temp
+supabase/.branches

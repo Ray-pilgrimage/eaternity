@@ -150,6 +150,13 @@ Chỉ xóa file khỏi repo là không đủ, vì lịch sử Git vẫn còn key
 - Nạp vào project dev bằng Table Editor → bảng foods → Import data from CSV, hoặc nhờ Claude Code viết script nạp.
 - Khi dữ liệu ổn, nạp vào prod.
 
+**Sửa 9/12 (lần 2):** bảng món đã hợp lệ (PR #32 đã merge). Không nạp CSV bằng Table Editor: cột `nguyen_lieu`, `nhan` trong bảng là mảng `text[]`, Table Editor không tách được dấu `;`. Thay vào đó:
+1. `git pull` trên main. Thư mục `supabase/.temp` sẽ bị xóa khỏi máy (không còn commit nữa), nên chạy lại `npx supabase link --project-ref <mã project dev>`.
+2. Supabase dev → **SQL Editor** → **New query** → dán toàn bộ nội dung `supabase/seed/foods.sql` → **Run**. Thấy "Success" là xong; Table Editor → foods có 168 dòng.
+3. Xóa các dòng nguyên liệu tạm (nếu đã thêm) trước bước 2.
+4. Ổn thì làm lại bước 2 trên prod.
+File SQL chạy lại nhiều lần được (món trùng tên thì cập nhật số). Khi bảng món đổi: `npm run check-foods`, rồi `npm run foods-sql` để tạo lại file.
+
 **Sửa 9/12:** bảng món của D chưa đạt kiểm tra (PR #32 đang nháp), nên làm Việc 6 rồi Việc 7 trước, quay lại Việc 5 khi PR #32 hết nháp. Việc 6 chỉ cần Việc 4 xong. Để thử Việc 6 trên dev, thêm tay vài dòng nguyên liệu vào bảng foods trong Table Editor (ví dụ Trứng gà, Sữa tươi, `loai` = nguyen_lieu, có `so_ngay_bao_quan`); xóa các dòng này trước khi nạp file thật. Không thêm dòng tạm vào prod.
 
 ## Việc 6 (10/12): Nối dữ liệu Kho và thực đơn
