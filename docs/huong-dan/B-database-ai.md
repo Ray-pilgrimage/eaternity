@@ -181,6 +181,7 @@ File SQL chạy lại nhiều lần được (món trùng tên thì cập nhật
   - CORS: chỉ cho trang web của nhóm (localhost khi dev và link Vercel) gọi hàm.
   - Món AI nhận ra nhưng không có trong bảng foods: hàm trả kèm kcal, protein, carb, fat ước tính và `la_uoc_tinh = true`. Khi người dùng xác nhận (có thể sửa số), lưu món đó vào user_foods để lần sau không phải gọi AI.
 - Prompt và ví dụ JSON trả về do C viết. B không tự sửa prompt, cần đổi thì báo C.
+  - **Sửa 9/12:** prompt bản v1 và ví dụ đã có ở `supabase/functions/scan-food/` (`prompt.md`, `vi-du.json`). Gửi Gemini ảnh kèm đoạn `DANH_SACH_MON:` (mỗi dòng một `ten_mon` của món `loai = mon_an`). Trong `aiSupabase.ts`, đổi kết quả sang `MonAIDoan[]` bằng `kiemTraKetQuaScan` (`src/lib/scanFood.ts`); hàm trả null thì báo "chưa nhận ra, hãy chọn món từ danh sách".
 - Đưa hàm lên dev: `supabase functions deploy scan-food`.
 - **Sau đó làm `aiSupabase.ts`.** Trang web đã thu nhỏ ảnh còn JPEG cạnh dài 1024 px trước khi gửi. Nhờ Claude Code: "Đọc `src/data/ai.ts`, `src/data/aiGia.ts` và kiểu MonAIDoan, KetQuaAI trong `src/types.ts`. Viết `src/data/aiSupabase.ts` gọi Edge Function `scan-food`, trả về `KetQuaAI<MonAIDoan[]>`; mọi lỗi (hết lượt, mất mạng, JSON sai) trả `{ ok: false, thongBao }` bằng tiếng Việt, không ném lỗi; laGia là false. Rồi sửa dòng ai trong `src/data/index.ts`." Kiểm tra: màn Chụp ảnh không còn banner vàng "giả lập", chụp 1 món thật ra đúng tên.
 - C thử lại 30 ảnh qua app thật và báo tỉ lệ đúng trước tối 11/12.
