@@ -1,0 +1,32 @@
+{
+  "binh_thuong": {
+    "dang_mon": ["nuoc"],
+    "phong_cach": null,
+    "dinh_duong": ["dam", "itbeo"],
+    "sap_xep": [],
+    "tu_kho": false,
+    "tim": null,
+    "hieu_la": "Món nước, nhiều đạm, ít béo.",
+    "tu_choi": null
+  },
+  "kho_hieu": {
+    "dang_mon": [],
+    "phong_cach": null,
+    "dinh_duong": [],
+    "sap_xep": [],
+    "tu_kho": false,
+    "tim": null,
+    "hieu_la": "Chưa rõ bạn muốn món thế nào.",
+    "tu_choi": null
+  },
+  "tu_choi": {
+    "dang_mon": [],
+    "phong_cach": null,
+    "dinh_duong": [],
+    "sap_xep": [],
+    "tu_kho": false,
+    "tim": null,
+    "hieu_la": "Câu hỏi về bệnh.",
+    "tu_choi": "Mình không tư vấn chế độ ăn cho bệnh. Bạn hỏi bác sĩ nhé."
+  }
+}
