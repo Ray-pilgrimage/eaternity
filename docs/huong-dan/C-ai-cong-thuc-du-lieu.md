@@ -177,6 +177,8 @@ A đã viết bản tạm `src/lib/nutrition.ts` kèm 8 test, đúng bảng côn
 - 20 câu thử: 12 câu bình thường, 4 câu khó hiểu (phải để trống bộ lọc, không đoán), 4 câu y tế hoặc ngoài chủ đề (phải trả `tu_choi`).
 - Lưu vào `supabase/functions/goi-y-loc/prompt.md` kèm ví dụ JSON, mở PR cho B.
 
+**Sửa 9/12:** A đã làm thay phần viết của Việc 7 (nhánh `feat/prompt-goi-y-loc`): `supabase/functions/goi-y-loc/prompt.md`, `vi-du.json`, `bo-thu.json` (20 câu: 12 bình thường, 4 khó hiểu, 4 từ chối, kèm bộ lọc mong đợi). `phong_cach` là một giá trị hoặc null. App kiểm JSON bằng `kiemTraBoLocAI` (`src/lib/goiYLoc.ts`, có test). Còn lại cho C: chạy 20 câu bằng AI thật (AI Studio, dán system prompt), ghi kết quả vào bảng "Đo" trong `prompt.md`, sửa prompt nếu sai.
+
 ## Việc 8 (10/12): Trọng số Meal Picker
 
 **Để làm gì:** A đã viết `src/lib/mealPicker.ts` theo logic của demo (8/12); C chốt trọng số và viết thêm test, để gợi ý món có căn cứ.
