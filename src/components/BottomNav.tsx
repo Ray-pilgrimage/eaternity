@@ -11,7 +11,7 @@ export function BottomNav() {
       className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white lg:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
-        {navItems.map(({ to, label, Icon, activeBg }) => (
+        {navItems.filter((n) => !('chiMayTinh' in n)).map(({ to, label, Icon, activeBg }) => (
           <li key={to}>
             <NavLink
               to={to}

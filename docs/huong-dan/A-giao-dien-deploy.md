@@ -82,6 +82,7 @@
 - **Công thức AI:** ô ✦ "Muốn nấu với…" trong Lên món gọi hàm tao-cong-thuc; công thức có nhãn ✦.
 - **What-if:** người dùng gõ hoặc chọn một thay đổi (ví dụ "thay trà sữa bằng nước lọc trong 30 ngày") và xem chênh lệch kcal bằng biểu đồ trước–sau (Recharts). Câu gõ tay gọi hàm uoc-tinh để tách món, rồi tính bằng hàm What-if của C. Ghi rõ đây là mô phỏng, không phải dự đoán y khoa. Kiểm tra số: giảm 140 kcal/ngày × 30 ngày = 4.200 kcal.
 - **Trợ lý chat:** làm sau cùng, chỉ khi xong phần chính. Hỏi vài câu trước, ra thực đơn chia theo bữa kèm lời khuyên và nút tạo bộ lọc cho từng bữa (theo demo). Gọi Gemini qua `_shared/llm.ts` của B, không gọi thẳng từ trang web. Câu trả lời về dinh dưỡng ghi rõ là ước tính.
+  - **Sửa 9/12:** đã làm sớm (nhánh `feat/tro-ly`): trang `/tro-ly` (máy tính: menu trái; điện thoại: nút ✦ Trợ lý trên đầu trang) và hàm `supabase/functions/tro-ly/`. AI chỉ chọn mã món trong danh sách app gửi lên; số kcal, protein lấy từ bảng. Chưa có Supabase thì chạy chế độ giả lập. Cần deploy hàm `tro-ly` lên dev để thử AI thật. Khi B xong `_shared/llm.ts`, đổi hàm sang dùng file đó.
 - **Thông báo đẩy:** làm cuối cùng, bỏ nếu không kịp. Hồ sơ có bật hoặc tắt nhắc, giờ nhắc, nút xin quyền thông báo.
 
 ## Việc 8 (mỗi PR): Theo dõi deploy

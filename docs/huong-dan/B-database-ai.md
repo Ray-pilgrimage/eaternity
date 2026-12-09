@@ -205,6 +205,7 @@ Chỉ làm khi phần chính đã chạy trên link web. Nguyên tắc: AI chỉ
 - **scan-menu** (menu quán): nhận ảnh menu, trả danh sách món kèm giá in trên menu (chỉ để hiện). Món khớp foods dùng số của D, món lạ kèm số ước tính (`la_uoc_tinh = true`). Trang web xếp Nên chọn / Được / Không hợp bằng Meal Picker.
 - **tao-cong-thuc** (công thức AI): nhận nguyên liệu người dùng muốn nấu; AI trả tên món, mã nguyên liệu + lượng, các bước; app tự tính kcal từ foods. Lưu vào recipes (`nguon = ai`) để lần sau không gọi AI.
 - **Trợ lý chat:** làm sau cùng, chỉ khi xong phần chính; hướng dẫn riêng khi đến lúc.
+  - **Sửa 9/12:** A đã làm hàm `supabase/functions/tro-ly/` (gọi Gemini trực tiếp, đọc secret `GEMINI_API_KEY`, `LLM_CHAIN` nếu có). B không cần làm lại. Khi xong `_shared/llm.ts` ở Việc 7, thay hàm `goiGemini` trong `tro-ly/index.ts` bằng hàm dùng chung.
 - **Nhắc hạn dùng bằng thông báo đẩy (Web Push):** làm cuối cùng, bỏ nếu không kịp. Edge Function `nhac-han-dung` chạy theo giờ bằng pg_cron, gửi thông báo nếu có đồ sắp hết hạn. Cần bảng `push_subscriptions` và cột nhắc hạn trong profiles. Khóa VAPID để trong Secrets như Gemini key, không đặt vào biến `VITE_`. Cảnh báo hạn dùng trong app vẫn có (A làm).
 
 ## Việc 10 (14–18/12): Giữ dữ liệu an toàn đến ngày nộp

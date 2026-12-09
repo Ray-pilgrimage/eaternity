@@ -10,6 +10,7 @@ import { lapDanhSachDiCho } from '../lib/diCho'
 import { buaTheoGio, type Bua, type CachAn } from '../lib/goiYMon'
 import { tapCoSan, trangThaiCongThuc } from '../lib/kho'
 import { chonMon, type GoiY, type LocDinhDuong, type TieuChiSapXep } from '../lib/mealPicker'
+import { docBoLoc } from '../lib/troLy'
 import { tongDinhDuong } from '../lib/nhatKy'
 import { tinhMucTieu } from '../lib/nutrition'
 import type { CongThuc, DangMon, DinhDuong, HoSo, LoKho, MonAn } from '../types'
@@ -26,12 +27,16 @@ const locMacDinh: Loc = { dangMon: [], dinhDuong: [], sapXep: [] }
 
 export function GoiYMon() {
   const ngay = homNay()
-  const [bua, setBua] = useState<Bua>(() => buaTheoGio(new Date().getHours()))
-  const [cachAn, setCachAn] = useState<CachAn>('tat_ca')
   // Mở từ thẻ "cần dùng ngay" ở Tổng quan (?kho=1): bật sẵn Nấu từ Kho.
+  // Mở từ ✦ Trợ lý (?tu=tro-ly&bua=…&cach=…&dang=…&dd=…): lọc sẵn.
   const [thamSo] = useSearchParams()
+  const [tuTroLy] = useState(() => docBoLoc(thamSo))
+  const [bua, setBua] = useState<Bua>(() => tuTroLy?.bua ?? buaTheoGio(new Date().getHours()))
+  const [cachAn, setCachAn] = useState<CachAn>(() => tuTroLy?.cachAn ?? 'tat_ca')
   const [nauTuKho, setNauTuKho] = useState(() => thamSo.get('kho') === '1')
-  const [loc, setLoc] = useState<Loc>(locMacDinh)
+  const [loc, setLoc] = useState<Loc>(() =>
+    tuTroLy ? { dangMon: tuTroLy.dangMon, dinhDuong: tuTroLy.dinhDuong, sapXep: [] } : locMacDinh,
+  )
   const [mo, setMo] = useState<'' | 'bua' | 'loc'>('')
   const [chiTiet, setChiTiet] = useState<GoiY | null>(null)
   const [dl, setDl] = useState<DuLieu | null>(null)
@@ -42,7 +47,10 @@ export function GoiYMon() {
   useEffect(() => {
     let huy = false
     Promise.all([kho.danhSachMon(), kho.danhSachCongThuc(), kho.danhSachLo(), kho.docHoSo(), kho.nhatKyTheoNgay(ngay)])
-      .then(([mon, congThuc, lo, hoSo, nk]) => !huy && (setDl({ mon, congThuc, lo, hoSo, daAn: tongDinhDuong(nk) }), setLoi('')))
+      .then(
+        ([mon, congThuc, lo, hoSo, nk]) =>
+          !huy && (setDl({ mon, congThuc, lo, hoSo, daAn: tongDinhDuong(nk) }), setLoi('')),
+      )
       .catch(() => !huy && setLoi(t.loiTai))
     return () => {
       huy = true
@@ -69,7 +77,9 @@ export function GoiYMon() {
         sapXep: loc.sapXep,
       })
     : null
-  const soMonDuDo = dl ? dl.congThuc.filter((c) => trangThaiCongThuc(c, dl.lo, coSan, ngay).thieu.length === 0).length : 0
+  const soMonDuDo = dl
+    ? dl.congThuc.filter((c) => trangThaiCongThuc(c, dl.lo, coSan, ngay).thieu.length === 0).length
+    : 0
   const soLoc = loc.dangMon.length + loc.dinhDuong.length + loc.sapXep.length
 
   const xong = (thongBao: string) => {
@@ -91,6 +101,9 @@ export function GoiYMon() {
         {t.lenMon}
       </Link>
 
+      {tuTroLy && (
+        <p className="rounded-xl bg-[#EEF5FA] px-4 py-3 text-sm text-[#235673] lg:max-w-3xl">{t.locTuTroLy}</p>
+      )}
       {loi && (
         <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
           {loi}
@@ -137,7 +150,10 @@ export function GoiYMon() {
             nauTuKho ? 'border-brand bg-brand-soft' : 'border-line bg-white hover:border-brand'
           }`}
         >
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E1EEF7] text-2xl" aria-hidden="true">
+          <span
+            className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E1EEF7] text-2xl"
+            aria-hidden="true"
+          >
             🧊
           </span>
           <span className="flex flex-1 flex-col">
@@ -163,7 +179,13 @@ export function GoiYMon() {
                   cachAn === k ? 'border-brand bg-brand text-white' : 'border-line bg-white'
                 }`}
               >
-                <input type="radio" name="cachAn" className="sr-only" checked={cachAn === k} onChange={() => setCachAn(k)} />
+                <input
+                  type="radio"
+                  name="cachAn"
+                  className="sr-only"
+                  checked={cachAn === k}
+                  onChange={() => setCachAn(k)}
+                />
                 {nhan}
               </label>
             ))}
@@ -276,9 +298,17 @@ export function GoiYMon() {
 function nhanKho(g: GoiY, tenMon: ReadonlyMap<string, string>): { chu: string; mau: string } | null {
   if (g.kieu === 'mon') return null
   const { thieu, dung } = g.trangThai
-  if (thieu.length) return { chu: t.thieu(thieu.map((x) => (tenMon.get(x.monId) ?? x.monId).toLowerCase()).join(', ')), mau: 'bg-[#FCEFD6]' }
+  if (thieu.length)
+    return {
+      chu: t.thieu(thieu.map((x) => (tenMon.get(x.monId) ?? x.monId).toLowerCase()).join(', ')),
+      mau: 'bg-[#FCEFD6]',
+    }
   const gap = dung.filter((x) => x.conNgay !== null && x.conNgay <= 1)
-  if (gap.length) return { chu: t.dungDoSapHet(gap.map((x) => (tenMon.get(x.monId) ?? x.monId).toLowerCase()).join(', ')), mau: 'bg-brand-soft' }
+  if (gap.length)
+    return {
+      chu: t.dungDoSapHet(gap.map((x) => (tenMon.get(x.monId) ?? x.monId).toLowerCase()).join(', ')),
+      mau: 'bg-brand-soft',
+    }
   return { chu: t.duDo, mau: 'bg-brand-soft' }
 }
 
@@ -296,7 +326,9 @@ function TheMon({ g, tenMon, onMo }: { g: GoiY; tenMon: ReadonlyMap<string, stri
       <span className="flex items-start gap-2">
         <span className="flex-1 font-semibold">
           {ten}
-          {g.kieu === 'mon' && g.mon.laUocTinh && <span className="ml-2 text-xs font-medium text-brand">{t.uocTinh}</span>}
+          {g.kieu === 'mon' && g.mon.laUocTinh && (
+            <span className="ml-2 text-xs font-medium text-brand">{t.uocTinh}</span>
+          )}
         </span>
         <span className="text-sm font-bold whitespace-nowrap">{so(g.dd.kcal)} kcal</span>
       </span>
@@ -497,7 +529,12 @@ function NhomChip<T extends string>(props: {
     <fieldset>
       <legend className="text-sm font-semibold">{props.nhan}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
-        <button type="button" onClick={() => props.onDoi([])} aria-pressed={!props.giaTri.length} className={chip(!props.giaTri.length)}>
+        <button
+          type="button"
+          onClick={() => props.onDoi([])}
+          aria-pressed={!props.giaTri.length}
+          className={chip(!props.giaTri.length)}
+        >
           {props.tatCa}
         </button>
         {(Object.entries(props.luaChon) as [T, string][]).map(([k, nhan]) => {
