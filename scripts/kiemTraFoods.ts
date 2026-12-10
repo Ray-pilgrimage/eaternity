@@ -83,7 +83,7 @@ export function docCsv(chu: string): string[][] {
 }
 
 const tach = (o: string) => o.split(';').map((x) => x.trim())
-const chuan = (ten: string) => ten.trim().toLowerCase().normalize('NFC')
+export const chuan = (ten: string) => ten.trim().toLowerCase().normalize('NFC')
 
 /** Kiểm tra toàn bộ file. Số dòng tính như trên Sheet: dòng tiêu đề là dòng 1. */
 export function kiemTraFoods(chu: string): KetQua {

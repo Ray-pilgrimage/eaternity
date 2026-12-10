@@ -3,7 +3,7 @@
 // Chạy lại được nhiều lần: món trùng ten_mon thì cập nhật số, không tạo dòng mới (giữ nguyên id).
 import { COT, docCsv } from './kiemTraFoods.ts'
 
-const chu = (s: string) => (s === '' ? 'null' : `'${s.replaceAll("'", "''")}'`)
+export const chu = (s: string) => (s === '' ? 'null' : `'${s.replaceAll("'", "''")}'`)
 const so = (s: string) => (s === '' ? 'null' : String(Number(s)))
 const mang = (s: string) => {
   const ds = s

@@ -57,9 +57,11 @@ Làm từng phần khi B xong hàm tương ứng.
 
 - Bảng `recipes` đang trống, nên Tự nấu, Nấu từ Kho và Đi chợ chưa có công thức.
 - Người phụ giúp viết công thức cho 37 món tự nấu (gói 7, Sheet chung).
-- A nhờ Claude Code viết script giống `npm run foods-sql`: đọc CSV của gói 7, tạo `supabase/seed/recipes.sql` (recipes + recipe_ingredients, tìm `food_id` và `mon_id` theo tên).
-- Script phải báo tên nguyên liệu không khớp bảng món.
-- B dán file SQL vào SQL Editor (dev rồi prod).
+- Script đã có (`npm run recipes-sql`):
+  1. Tải tab Gói 7 về dạng CSV, lưu thành `supabase/seed/recipes.csv`.
+  2. Chạy `npm run recipes-sql`. Script báo từng ô sai (tên không khớp bảng món, lượng không phải số, món thịt cá thiếu câu "nấu chín hẳn"…); sửa trên Sheet, tải lại, chạy lại tới khi tạo được `supabase/seed/recipes.sql`.
+  3. Có dòng "Cảnh báo" kcal thì xem lại lượng và đơn vị của dòng đó (thường do ghi gram cho nguyên liệu tính theo quả).
+  4. Mở PR. B dán `foods.sql` trước, rồi `recipes.sql` vào SQL Editor (dev rồi prod). Chạy lại nhiều lần được: công thức trùng tên được cập nhật, thực đơn người dùng đã lên không mất.
 
 ## Việc 5 (phần C, 12–13/12): Prompt scan-menu và scan-kho
 
