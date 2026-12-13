@@ -53,6 +53,6 @@ Bộ thử: [bo-thu.json](bo-thu.json). Số trong `vi-du.json` chỉ để minh
 |---|---|---|
 | 20 câu nhiều phần | Tách câu do app làm, test tự động `src/lib/uocTinhBoThu.test.ts` | 20/20 câu tách đúng (9/12) |
 | 20 tên món lạ | Gửi qua app trên link web; so kcal với số tra được (Bảng thành phần thực phẩm Việt Nam hoặc USDA FoodData Central), ghi nguồn | Chưa đo, chờ hàm của B chạy |
-| 10 câu What-if | So `mon_cu`, `mon_moi`, `so_lan_moi_tuan` với `mong_doi`; câu cuối phải ra `khong_hieu` | Chưa đo |
+| 10 câu What-if | So `mon_cu`, `mon_moi`, `so_lan_moi_tuan` với `mong_doi`; câu cuối phải ra `khong_hieu` | 9/10 khớp đúng chữ (13/12, link web, mỗi câu 1 lần). Câu "nếu không ăn khuya mì gói nữa..." ra `mon_cu` "Mì gói ăn khuya": đúng nghĩa, khác chữ. Câu cuối ra `khong_hieu` |
 
 Chỉ số: tỉ lệ câu What-if tách đúng cả 3 trường; với món lạ, trung vị % lệch kcal và số món lệch quá 25%.
