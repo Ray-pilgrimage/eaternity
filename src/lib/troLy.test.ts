@@ -70,6 +70,26 @@ describe('hồ sơ trong bối cảnh', () => {
   })
 })
 
+describe('Kho trong bối cảnh', () => {
+  const coTrung = { ...dauVao, lo: [lo('t', 'nl-trung', 4, '2026-12-20'), lo('c', 'nl-ca-chua', 3, '2026-12-09')] }
+  const b = taoBoiCanh(coTrung)
+  it('kho_dang_co: đồ còn hạn, hạn gần trước', () => {
+    const ten = (id: string) => monMau.find((m) => m.id === id)!.ten
+    expect(b.khoDangCo).toEqual([ten('nl-ca-chua'), ten('nl-trung')])
+  })
+  it('món tự nấu đủ đồ trong Kho có trong ứng viên, trước món ăn ngoài, kèm đồ lấy từ Kho', () => {
+    const i = b.ungVien.findIndex((u) => u.id === 'c:ct-trung-chien-ca-chua')
+    expect(i).toBeGreaterThanOrEqual(0)
+    expect(b.ungVien[i].thieu).toBe(0)
+    expect(i).toBeLessThan(b.ungVien.findIndex((u) => u.cach === 'an_ngoai'))
+    expect(boiCanhGuiAI(b).ung_vien[i].dung_tu_kho?.length).toBeGreaterThan(0)
+  })
+  it('bản giả lập chọn món nấu được từ Kho', () => {
+    const r = troLyGia(b, (bua) => ungVienChoBua(coTrung, bua))
+    expect(r.thucDon.some((m) => m.ungVien.cach === 'tu_nau' && m.ungVien.thieu === 0)).toBe(true)
+  })
+})
+
 describe('kiemTraTraLoi', () => {
   const b = taoBoiCanh(dauVao)
   const [u1, u2] = b.ungVien

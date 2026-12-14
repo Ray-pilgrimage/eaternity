@@ -119,7 +119,7 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
 
 - Mở link web, vào **✦ Trợ lý** (máy tính: menu trái; điện thoại: nút trên đầu trang).
 - **Hỏi các câu:**
-  - "Lên thực đơn hôm nay"
+  - "Lên thực đơn hôm nay" (thêm vài đồ vào Kho trước; phải có bữa nấu từ đồ trong Kho, bữa còn lại mới ăn ngoài)
   - "Trưa muốn ăn ngoài, món nước"
   - "Tối nấu ở nhà, nhiều đạm"
   - "Đổi bữa tối sang món chay"
