@@ -275,6 +275,10 @@ export const vi = {
       daLen: 'Đã thêm vào thực đơn hôm nay.',
       loiTai: 'Không đọc được dữ liệu. Thử tải lại trang.',
       loiGhi: 'Chưa lưu được, thử lại.',
+      khac: 'Khác…',
+      tuGo: 'Tự gõ câu trả lời',
+      chonNhieu: '(chọn được nhiều)',
+      guiTraLoi: 'Gửi trả lời',
     },
     lenMon: {
       title: 'Lên món',
