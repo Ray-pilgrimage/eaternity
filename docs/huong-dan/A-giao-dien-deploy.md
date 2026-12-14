@@ -82,6 +82,8 @@ Yêu cầu ban đầu giữ dưới đây để đối chiếu.
 
 **Xong 12/12:** prompt bản v1, ví dụ và hàm kiểm JSON đã có (`supabase/functions/scan-menu/`, `scan-kho/`, `src/lib/scanMenu.ts`, `scanKho.ts`). Còn lại: đo bằng ảnh thật (Việc 6). Yêu cầu ban đầu giữ dưới đây để đối chiếu.
 
+**Sửa 14/12 (scan-kho v2):** thử ảnh tủ lạnh thật thì AI chỉ ra 3 món và đổi củ cải trắng thành Khoai lang. Prompt v2: không bao giờ đổi sang thứ khác loại (không có thì null), kiểm kê quét từng ngăn và ghi cả đồ đóng gói, trái cây, đồ uống (không có trong danh sách thì hiện ở dòng "không nhập"), ước lượng cỡ thường (1 bắp cải khoảng 800 g). Sau khi merge, B deploy lại `scan-kho`.
+
 Mỗi prompt lưu vào `supabase/functions/<tên hàm>/prompt.md` kèm `vi-du.json`, cùng dạng với `scan-food`. Nguyên tắc: AI chỉ nhận diện hoặc chọn tên có sẵn, không tự đưa số dinh dưỡng hay hạn dùng.
 
 - **scan-menu:**
