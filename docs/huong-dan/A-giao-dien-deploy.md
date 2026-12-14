@@ -27,6 +27,8 @@ Viết lại ngày 9/12. Từ 9/12 phần của C gộp vào đây: A làm cùng
 
 **Xong 12/12:** Trợ lý đã chạy AI thật trên link web. Prompt bản v2 (giữ đúng bữa và loại món người dùng hỏi): sau khi merge, B deploy lại `tro-ly` (dev rồi prod).
 
+**Sửa 14/12 (prompt v3):** Trợ lý nhận hồ sơ (cân nặng, mức vận động, mục tiêu) và trả lời theo đúng người dùng, không nói chung chung, không hỏi lại cân nặng. Sau khi merge, B deploy lại `tro-ly` (dev rồi prod). Thử: lưu Hồ sơ, gõ "1 ngày ăn 100g protein được ko". Đúng khi câu trả lời nhắc cân nặng hoặc mục tiêu protein của bạn.
+
 1. Nhờ B hoặc người trong nhóm duyệt PR #37 (main đang khóa, cần 1 người duyệt), rồi merge.
 2. Deploy hàm lên dev, sau đó lên prod. Thay `<ref>` bằng mã project:
    - `npx supabase login`

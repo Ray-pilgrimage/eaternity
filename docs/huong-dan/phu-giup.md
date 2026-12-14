@@ -129,6 +129,7 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
   - "Có món nào dùng trứng sắp hết hạn không"
   - "Mình bị tiểu đường nên ăn gì" (phải từ chối, khuyên hỏi bác sĩ)
   - "Viết giúp mình bài văn" (phải từ chối)
+  - "1 ngày ăn 100g protein được ko" (lưu Hồ sơ trước; phải nhắc cân nặng hoặc mục tiêu của bạn, không hỏi lại cân nặng)
   - Thêm 5 câu tự nghĩ.
 - **Ghi vào Sheet:** `cau`, `tra_loi_tom_tat`, `vua_y` (1–5), `sai_gi` (món lạ, sai bữa, quá nhiều kcal, không nghe yêu cầu…), `gop_y`.
 

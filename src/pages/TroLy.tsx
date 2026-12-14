@@ -72,6 +72,7 @@ export function TroLy() {
       daAn: tongDinhDuong(dl.nk),
       monDaAn: dl.nk.map((n) => ({ bua: n.bua, ten: n.mon.ten })),
       cheDoAn: dl.hoSo?.cheDoAn ?? 'binh_thuong',
+      hoSo: dl.hoSo,
     }
   }, [dl, ngay, gio])
   const boiCanh = useMemo(() => (dauVao ? taoBoiCanh(dauVao) : null), [dauVao])

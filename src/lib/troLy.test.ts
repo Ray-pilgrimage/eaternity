@@ -9,6 +9,7 @@ import {
   monKhopCau,
   docBoLoc,
   duongDanBoLoc,
+  boiCanhGuiAI,
   kiemTraTraLoi,
   taoBoiCanh,
   troLyGia,
@@ -49,6 +50,23 @@ describe('taoBoiCanh', () => {
   it('còn lại = mục tiêu − đã ăn; đồ hết hạn trong 3 ngày vào kho_can_dung', () => {
     expect(b.conLai).toEqual({ kcal: 2000, protein_g: 70 })
     expect(b.khoCanDung).toEqual([{ ten: nguyenLieu.ten, con_ngay: 1 }])
+  })
+})
+
+describe('hồ sơ trong bối cảnh', () => {
+  it('chưa lưu hồ sơ: ho_so = null', () => {
+    expect(boiCanhGuiAI(taoBoiCanh(dauVao)).ho_so).toBeNull()
+  })
+  it('có hồ sơ: gửi cân nặng, mục tiêu… theo tên cột snake_case', () => {
+    const hoSo = { gioiTinh: 'nam', tuoi: 20, chieuCaoCm: 170, canNangKg: 60, mucVanDong: 'vua', mucTieu: 'tang_co', cheDoAn: 'binh_thuong' } as const
+    expect(boiCanhGuiAI(taoBoiCanh({ ...dauVao, hoSo })).ho_so).toEqual({
+      gioi_tinh: 'nam',
+      tuoi: 20,
+      chieu_cao_cm: 170,
+      can_nang_kg: 60,
+      muc_van_dong: 'vua',
+      muc_tieu: 'tang_co',
+    })
   })
 })
 

@@ -4,7 +4,7 @@
 // và tự lấy số kcal, protein từ bảng món (AI không tự đưa số).
 
 import { boDau } from '../data/ngay'
-import type { Bua, CongThuc, DangMon, DinhDuong, LoKho, MonAn, Ngay } from '../types'
+import type { Bua, CongThuc, DangMon, DinhDuong, HoSo, LoKho, MonAn, Ngay } from '../types'
 import type { CachAn } from './goiYMon'
 import { soNgayGiua } from './kho'
 import { chonMon, type GoiY, type LocDinhDuong } from './mealPicker'
@@ -27,8 +27,12 @@ export type UngVien = {
   dungDoSapHet?: boolean
 }
 
+/** Hồ sơ gửi AI để trả lời theo đúng người dùng. null: chưa lưu hồ sơ, mục tiêu đang là mức chung. */
+export type HoSoGuiAI = Pick<HoSo, 'gioiTinh' | 'tuoi' | 'chieuCaoCm' | 'canNangKg' | 'mucVanDong' | 'mucTieu'>
+
 export type BoiCanh = {
   ngay: Ngay
+  hoSo: HoSoGuiAI | null
   gio: number
   mucTieu: { kcal: number; protein_g: number }
   daAn: { kcal: number; protein_g: number; mon: { bua: Bua; ten: string }[] }
@@ -131,6 +135,8 @@ export type DauVaoBoiCanh = {
   cheDoAn: 'binh_thuong' | 'chay'
   /** Câu người dùng vừa gửi: lấy bữa được hỏi và món khớp loại món người dùng gõ. */
   cau?: string
+  /** Hồ sơ đã lưu; không có thì AI biết mục tiêu đang là mức chung. */
+  hoSo?: HoSo | null
 }
 
 /**
@@ -163,8 +169,12 @@ export function taoBoiCanh(v: DauVaoBoiCanh): BoiCanh {
     .filter((l) => l.ten && l.con_ngay >= 0 && l.con_ngay <= 3)
     .sort((a, b) => a.con_ngay - b.con_ngay)
     .slice(0, 8)
+  const h = v.hoSo
   return {
     ngay: v.ngay,
+    hoSo: h
+      ? { gioiTinh: h.gioiTinh, tuoi: h.tuoi, chieuCaoCm: h.chieuCaoCm, canNangKg: h.canNangKg, mucVanDong: h.mucVanDong, mucTieu: h.mucTieu }
+      : null,
     gio: v.gio,
     mucTieu: { kcal: Math.round(v.mucTieuNgay.kcal), protein_g: Math.round(v.mucTieuNgay.proteinG) },
     daAn: { kcal: Math.round(v.daAn.kcal), protein_g: Math.round(v.daAn.proteinG), mon: v.monDaAn },
@@ -185,6 +195,14 @@ export function boiCanhGuiAI(b: BoiCanh) {
   return {
     ngay: b.ngay,
     gio: b.gio,
+    ho_so: b.hoSo && {
+      gioi_tinh: b.hoSo.gioiTinh,
+      tuoi: b.hoSo.tuoi,
+      chieu_cao_cm: b.hoSo.chieuCaoCm,
+      can_nang_kg: b.hoSo.canNangKg,
+      muc_van_dong: b.hoSo.mucVanDong,
+      muc_tieu: b.hoSo.mucTieu,
+    },
     muc_tieu: b.mucTieu,
     da_an: b.daAn,
     con_lai: b.conLai,
