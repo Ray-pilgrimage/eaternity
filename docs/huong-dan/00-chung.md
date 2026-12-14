@@ -109,6 +109,14 @@ Các bước:
 
 **Đặt tên nhánh:** `feat/...` (tính năng), `fix/...` (sửa lỗi), `data/...` (dữ liệu món), `docs/...` (tài liệu).
 
+**Hàm AI (Supabase Edge Function) tự deploy** (từ 14/12, `.github/workflows/deploy-functions.yml`):
+- PR có sửa `supabase/functions/`: tự deploy các hàm bị sửa lên **dev**. Mở link Preview của PR (Preview nối dev) để thử AI thật. Hai PR cùng sửa một hàm thì PR đẩy sau đè bản trên dev: thử PR nào thì đẩy lại PR đó trước.
+- Merge vào main: tự deploy lên **prod**. Sửa `_shared/` thì deploy lại mọi hàm.
+- Chạy tay: GitHub → **Actions → Deploy Edge Functions → Run workflow**, chọn dev hoặc prod, gõ tên hàm hoặc `all`.
+- Xem kết quả ở tab **Actions**; lỗi thì dấu ✗ đỏ, bấm vào để xem log.
+- Secret (chủ repo thêm 1 lần, **Settings → Secrets and variables → Actions**): `SUPABASE_ACCESS_TOKEN` (Supabase → Account → Access Tokens), `SUPABASE_REF_DEV`, `SUPABASE_REF_PROD` (mã project, trong Project Settings → General). Gemini key vẫn chỉ nằm trong Supabase Secrets.
+- PR từ fork không tự deploy (GitHub không cho fork đọc secret).
+
 ## 5. Khi duyệt PR của người khác, kiểm tra gì
 
 - [ ] Mở link xem thử của Vercel trên **máy tính**, rồi trên điện thoại: màn hình có vỡ không?

@@ -1,0 +1,110 @@
+# Tự deploy Supabase Edge Function.
+# - PR có sửa supabase/functions/: deploy các hàm bị sửa lên DEV (thử bằng link Preview của Vercel, Preview nối dev).
+# - Merge vào main: deploy các hàm bị sửa lên PROD.
+# - Chạy tay (Actions → Deploy Edge Functions → Run workflow): chọn dev/prod và tên hàm (hoặc all).
+# Sửa _shared/ thì deploy lại mọi hàm.
+# Secret cần có (Settings → Secrets and variables → Actions):
+#   SUPABASE_ACCESS_TOKEN, SUPABASE_REF_DEV, SUPABASE_REF_PROD.
+# Gemini key nằm trong Supabase Secrets của từng project, không đưa vào đây.
+
+name: Deploy Edge Functions
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['supabase/functions/**']
+  push:
+    branches: [main]
+    paths: ['supabase/functions/**']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Deploy lên đâu'
+        type: choice
+        options: [dev, prod]
+        default: dev
+      ham:
+        description: 'Tên hàm (vd tro-ly) hoặc all'
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+# Không deploy chồng lên nhau trên cùng một project.
+concurrency:
+  group: deploy-functions-${{ github.event_name == 'push' && 'prod' || (github.event_name == 'workflow_dispatch' && inputs.target) || 'dev' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # PR từ fork không đọc được secret: bỏ qua.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Chọn project và các hàm cần deploy
+        id: chon
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          TARGET_TAY: ${{ inputs.target }}
+          HAM_TAY: ${{ inputs.ham }}
+        run: |
+          set -euo pipefail
+          # Mọi hàm có index.ts (bỏ _shared).
+          tat_ca=$(find supabase/functions -mindepth 2 -maxdepth 2 -name index.ts | cut -d/ -f3 | grep -v '^_' | sort)
+
+          if [ "$EVENT" = "pull_request" ]; then
+            target=dev
+            doi=$(git diff --name-only "origin/$BASE_REF...HEAD" -- supabase/functions)
+          elif [ "$EVENT" = "push" ]; then
+            target=prod
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              doi="supabase/functions/_shared/x"
+            else
+              doi=$(git diff --name-only "$BEFORE" HEAD -- supabase/functions)
+            fi
+          else
+            target="$TARGET_TAY"
+            if [ "$HAM_TAY" = "all" ]; then doi="supabase/functions/_shared/x"; else doi="supabase/functions/$HAM_TAY/x"; fi
+          fi
+
+          if echo "$doi" | grep -q '^supabase/functions/_shared/'; then
+            ham="$tat_ca"
+          else
+            ham=$(echo "$doi" | cut -d/ -f3 | sort -u | grep -Fx -f <(echo "$tat_ca") || true)
+          fi
+
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "ham=$(echo $ham)" >> "$GITHUB_OUTPUT"
+          echo "Deploy lên $target: ${ham:-(không có hàm nào)}"
+
+      - name: Deploy
+        if: steps.chon.outputs.ham != ''
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          REF: ${{ steps.chon.outputs.target == 'prod' && secrets.SUPABASE_REF_PROD || secrets.SUPABASE_REF_DEV }}
+          HAM: ${{ steps.chon.outputs.ham }}
+          TARGET: ${{ steps.chon.outputs.target }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$REF" ]; then
+            echo "::error::Thiếu secret SUPABASE_ACCESS_TOKEN hoặc SUPABASE_REF_${TARGET^^}."
+            exit 1
+          fi
+          for h in $HAM; do
+            echo "::group::$h → $TARGET"
+            supabase functions deploy "$h" --project-ref "$REF" --use-api
+            echo "::endgroup::"
+          done
+          echo "### Đã deploy lên $TARGET" >> "$GITHUB_STEP_SUMMARY"
+          for h in $HAM; do echo "- $h" >> "$GITHUB_STEP_SUMMARY"; done

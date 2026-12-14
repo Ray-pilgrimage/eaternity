@@ -32,7 +32,7 @@ Viết lại ngày 9/12. Từ 9/12 phần của C gộp vào đây: A làm cùng
 1. Nhờ B hoặc người trong nhóm duyệt PR #37 (main đang khóa, cần 1 người duyệt), rồi merge.
 2. Deploy hàm lên dev, sau đó lên prod. Thay `<ref>` bằng mã project:
    - `npx supabase login`
-   - `npx supabase functions deploy tro-ly --project-ref <ref>`
+   - `npx supabase functions deploy tro-ly --project-ref <ref> --use-api` (từ 14/12 có GitHub Action tự deploy, xem `00-chung.md` mục 4)
 3. Mở ✦ Trợ lý trên link web, gõ "trưa muốn ăn bún". Đúng khi: không còn dòng "AI giả lập", bữa trưa đổi sang món bún.
 4. Báo người phụ giúp làm gói 8 (thử Trợ lý).
 

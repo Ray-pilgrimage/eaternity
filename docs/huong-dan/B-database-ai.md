@@ -46,7 +46,7 @@ Hiện tại link web báo "Không đọc được nhật ký. Thử tải lại
   - Gọi `scan-food`, đổi kết quả sang `MonAIDoan[]` bằng `kiemTraKetQuaScan` (`src/lib/scanFood.ts`); hàm đó trả null thì báo "chưa nhận ra, hãy chọn món từ danh sách".
   - Mọi lỗi trả `{ ok: false, thongBao }` bằng tiếng Việt; `laGia` là false.
   - Đổi dòng `ai` trong `src/data/index.ts`.
-- **Deploy:** `supabase functions deploy scan-food` (dev, rồi prod sau khi PR merge).
+- **Deploy:** từ 14/12 tự deploy bằng GitHub Action (xem `00-chung.md` mục 4). Lệnh tay nếu cần: `supabase functions deploy scan-food` (dev, rồi prod sau khi PR merge).
 - **Kiểm tra:** màn Chụp ảnh không còn nhãn giả lập, chụp 1 món thật ra đúng tên.
 - **Nếu kịp:** đổi hàm `goiGemini` trong `tro-ly/index.ts` sang dùng `_shared/llm.ts`.
 
