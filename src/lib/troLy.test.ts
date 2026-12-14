@@ -6,9 +6,13 @@ import { HOM, lo } from './khoTest.fixture'
 import {
   buaConLai,
   buaTrongCau,
+  cauHoiMau,
+  cauTraLoi,
+  hoiCaNgay,
   monKhopCau,
   docBoLoc,
   duongDanBoLoc,
+  boiCanhGuiAI,
   kiemTraTraLoi,
   taoBoiCanh,
   troLyGia,
@@ -49,6 +53,96 @@ describe('taoBoiCanh', () => {
   it('còn lại = mục tiêu − đã ăn; đồ hết hạn trong 3 ngày vào kho_can_dung', () => {
     expect(b.conLai).toEqual({ kcal: 2000, protein_g: 70 })
     expect(b.khoCanDung).toEqual([{ ten: nguyenLieu.ten, con_ngay: 1 }])
+  })
+})
+
+describe('hồ sơ trong bối cảnh', () => {
+  it('chưa lưu hồ sơ: ho_so = null', () => {
+    expect(boiCanhGuiAI(taoBoiCanh(dauVao)).ho_so).toBeNull()
+  })
+  it('có hồ sơ: gửi cân nặng, mục tiêu… theo tên cột snake_case', () => {
+    const hoSo = { gioiTinh: 'nam', tuoi: 20, chieuCaoCm: 170, canNangKg: 60, mucVanDong: 'vua', mucTieu: 'tang_co', cheDoAn: 'binh_thuong' } as const
+    expect(boiCanhGuiAI(taoBoiCanh({ ...dauVao, hoSo })).ho_so).toEqual({
+      gioi_tinh: 'nam',
+      tuoi: 20,
+      chieu_cao_cm: 170,
+      can_nang_kg: 60,
+      muc_van_dong: 'vua',
+      muc_tieu: 'tang_co',
+    })
+  })
+})
+
+describe('cân cả ngày', () => {
+  const cau = 'Tôi muốn ăn gà rán vào trưa hôm nay, hãy gia giảm các meal còn lại sao cho ko lố calo và vẫn đủ đạm'
+  it('nhận câu muốn cân cả ngày', () => {
+    expect(hoiCaNgay(cau)).toBe(true)
+    expect(hoiCaNgay('trưa muốn ăn bún')).toBe(false)
+  })
+  it('lên cả bữa được hỏi lẫn các bữa còn lại; báo bữa chưa ghi', () => {
+    const b = taoBoiCanh({ ...dauVao, gio: 11, cau })
+    expect(b.caNgay).toBe(true)
+    expect(b.buaDuocHoi).toEqual(['trua'])
+    expect(b.buaChuaGhi).toEqual(['sang', 'trua', 'toi'])
+    const r = troLyGia(b, (bua) => ungVienChoBua(dauVao, bua))
+    expect(r.thucDon.map((m) => m.bua)).toEqual(['trua', 'toi'])
+  })
+  it('chỉ hỏi một bữa thì vẫn chỉ lên bữa đó', () => {
+    expect(taoBoiCanh({ ...dauVao, gio: 11, cau: 'trưa muốn ăn bún' }).caNgay).toBe(false)
+  })
+})
+
+describe('câu hỏi trắc nghiệm', () => {
+  const b = taoBoiCanh(dauVao)
+  it('giữ câu hỏi hợp lệ (≥ 2 lựa chọn), tối đa 5, bỏ lựa chọn trùng', () => {
+    const c = { hoi: 'Tự nấu hay ăn ngoài?', lua_chon: ['Tự nấu', 'Ăn ngoài', 'Tự nấu'] }
+    const r = kiemTraTraLoi(
+      { loi_nhan: 'Hỏi nhanh nhé', cau_hoi: [c, { hoi: 'Thiếu lựa chọn', lua_chon: ['Có'] }, ...Array(6).fill(c)] },
+      b.ungVien,
+    )!
+    expect(r.cauHoi[0]).toEqual({ hoi: 'Tự nấu hay ăn ngoài?', luaChon: ['Tự nấu', 'Ăn ngoài'], nhieu: false })
+    expect(r.cauHoi).toHaveLength(5)
+    expect(r.cauHoi.some((x) => x.hoi === 'Thiếu lựa chọn')).toBe(false)
+  })
+  it('chỉ có câu hỏi (không lời nhắn, không thực đơn) vẫn dùng được', () => {
+    expect(kiemTraTraLoi({ cau_hoi: [{ hoi: 'Có tập không?', lua_chon: ['Có', 'Không'], nhieu: false }] }, b.ungVien)?.cauHoi).toHaveLength(1)
+  })
+  it('gộp đáp án thành tin nhắn "Trả lời:"', () => {
+    const ch = [
+      { hoi: 'Tự nấu hay ăn ngoài?', luaChon: ['Tự nấu', 'Ăn ngoài'], nhieu: false },
+      { hoi: 'Không ăn được gì?', luaChon: ['Bò', 'Hành'], nhieu: true },
+      { hoi: 'Có tập không?', luaChon: ['Có', 'Không'], nhieu: false },
+    ]
+    expect(cauTraLoi(ch, [['Tự nấu'], ['Bò', 'nấm'], []])).toBe(
+      'Trả lời:\n- Tự nấu hay ăn ngoài? Tự nấu\n- Không ăn được gì? Bò, nấm\n- Có tập không? chưa chọn',
+    )
+  })
+  it('bản giả lập hỏi trước khi được yêu cầu, có hỏi bữa đã qua giờ chưa ghi', () => {
+    const b11 = taoBoiCanh({ ...dauVao, gio: 11 })
+    const r = troLyGia(b11, (bua) => ungVienChoBua(dauVao, bua), true)
+    expect(r.thucDon).toEqual([])
+    expect(r.cauHoi.map((c) => c.hoi)).toContain('Bạn ăn sáng chưa?')
+    expect(cauHoiMau(b11).length).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('Kho trong bối cảnh', () => {
+  const coTrung = { ...dauVao, lo: [lo('t', 'nl-trung', 4, '2026-12-20'), lo('c', 'nl-ca-chua', 3, '2026-12-09')] }
+  const b = taoBoiCanh(coTrung)
+  it('kho_dang_co: đồ còn hạn, hạn gần trước', () => {
+    const ten = (id: string) => monMau.find((m) => m.id === id)!.ten
+    expect(b.khoDangCo).toEqual([ten('nl-ca-chua'), ten('nl-trung')])
+  })
+  it('món tự nấu đủ đồ trong Kho có trong ứng viên, trước món ăn ngoài, kèm đồ lấy từ Kho', () => {
+    const i = b.ungVien.findIndex((u) => u.id === 'c:ct-trung-chien-ca-chua')
+    expect(i).toBeGreaterThanOrEqual(0)
+    expect(b.ungVien[i].thieu).toBe(0)
+    expect(i).toBeLessThan(b.ungVien.findIndex((u) => u.cach === 'an_ngoai'))
+    expect(boiCanhGuiAI(b).ung_vien[i].dung_tu_kho?.length).toBeGreaterThan(0)
+  })
+  it('bản giả lập chọn món nấu được từ Kho', () => {
+    const r = troLyGia(b, (bua) => ungVienChoBua(coTrung, bua))
+    expect(r.thucDon.some((m) => m.ungVien.cach === 'tu_nau' && m.ungVien.thieu === 0)).toBe(true)
   })
 })
 

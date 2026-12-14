@@ -119,7 +119,7 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
 
 - Mở link web, vào **✦ Trợ lý** (máy tính: menu trái; điện thoại: nút trên đầu trang).
 - **Hỏi các câu:**
-  - "Lên thực đơn hôm nay"
+  - "Lên thực đơn hôm nay" (thêm vài đồ vào Kho trước; Trợ lý phải hỏi 3–5 câu trắc nghiệm trước, thử cả ô "Khác…"; sau khi gửi trả lời phải có bữa nấu từ đồ trong Kho, bữa còn lại mới ăn ngoài)
   - "Trưa muốn ăn ngoài, món nước"
   - "Tối nấu ở nhà, nhiều đạm"
   - "Đổi bữa tối sang món chay"
@@ -129,8 +129,10 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
   - "Có món nào dùng trứng sắp hết hạn không"
   - "Mình bị tiểu đường nên ăn gì" (phải từ chối, khuyên hỏi bác sĩ)
   - "Viết giúp mình bài văn" (phải từ chối)
+  - "Trưa muốn ăn gà rán, gia giảm các bữa còn lại cho không lố calo, đủ đạm" (phải có gà rán bữa trưa và món cho các bữa còn lại; chưa ghi bữa sáng thì phải hỏi đã ăn sáng chưa)
+  - "1 ngày ăn 100g protein được ko" (lưu Hồ sơ trước; phải nhắc cân nặng hoặc mục tiêu của bạn, không hỏi lại cân nặng)
   - Thêm 5 câu tự nghĩ.
-- **Ghi vào Sheet:** `cau`, `tra_loi_tom_tat`, `vua_y` (1–5), `sai_gi` (món lạ, sai bữa, quá nhiều kcal, không nghe yêu cầu…), `gop_y`.
+- **Ghi vào Sheet:** `cau`, `tra_loi_tom_tat`, `vua_y` (1–5), `sai_gi` (món lạ, sai bữa, quá nhiều kcal, không nghe yêu cầu, hỏi thừa hoặc hỏi thiếu…), `gop_y`.
 
 ## Gói 9: Dùng thử app và ghi lỗi (13–16/12)
 
