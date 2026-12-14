@@ -60,7 +60,8 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
 - **Để làm gì:** thử hàm nhập Kho bằng ảnh (`scan-kho`).
 - 10 ảnh hóa đơn siêu thị hoặc cửa hàng tiện lợi. Ghi từng dòng hàng: tên, số lượng, đơn vị.
 - 10 ảnh đồ mới mua bày trên bàn. Ghi tên, số lượng thật.
-- 10 ảnh tủ lạnh hoặc kệ bếp. Ghi nguyên liệu nhìn thấy và số lượng.
+- 10 ảnh tủ lạnh hoặc kệ bếp **tự chụp, để nguyên như thật** (không dọn, không lấy ảnh mạng), có cả thịt, cá trong túi hoặc hộp. Ghi nguyên liệu nhìn thấy và số lượng.
+- Thử luôn trên web (Kho → 📷 Nhập bằng ảnh → Tủ lạnh). Ghi thêm: AI đúng bao nhiêu món / tổng số món, nhầm gì, sót gì, sửa tay mất bao lâu.
 - Ghi tên nguyên liệu giống tên trong bảng món nếu có (ví dụ Trứng gà, Cà chua).
 - **Ảnh từng nguyên liệu dễ nhầm** (đồ sống, để trên bàn bếp hoặc trong tủ lạnh, mỗi loại khoảng 5–10 ảnh):
   - rau lá: Cải ngọt, Rau bina, Rau muống, Xà lách, Hành lá;

@@ -9,7 +9,9 @@ import type { MonAn } from '../types'
 
 const t = vi.pages.nhapKhoAnh
 
-type Dong = { monId: string; tenGoc: string; soLuong: string; hanDung: string; giu: boolean; canhBao: boolean }
+/** monId '' = chưa chọn nguyên liệu (dòng tự thêm hoặc đồ AI thấy mà không khớp danh sách). */
+type Dong = { id: number; monId: string; tenGoc: string; soLuong: string; hanDung: string; giu: boolean; canhBao: boolean }
+let soDong = 0
 
 export function NhapKhoAnh() {
   const ngay = homNay()
@@ -30,6 +32,11 @@ export function NhapKhoAnh() {
       .catch(() => setLoi(vi.pages.goiYMon.loiTai))
   }, [])
   const monTheoId = useMemo(() => new Map(mon.map((m) => [m.id, m])), [mon])
+  // Nguyên liệu chọn được khi sửa tay: không gồm đồ luôn có (gạo, gia vị).
+  const nguyenLieu = useMemo(
+    () => mon.filter((m) => m.loai === 'nguyen_lieu' && m.nhom !== 'co_san').sort((a, b) => a.ten.localeCompare(b.ten, 'vi')),
+    [mon],
+  )
 
   async function doc() {
     if (!anh) return
@@ -41,6 +48,7 @@ export function NhapKhoAnh() {
     if (!kq.ok) return setLoi(kq.thongBao)
     setDs(
       kq.duLieu.dong.map((d) => ({
+        id: ++soDong,
         monId: d.monId,
         tenGoc: d.tenGoc,
         soLuong: String(d.soLuong).replace('.', ','),
@@ -54,8 +62,18 @@ export function NhapKhoAnh() {
   }
 
   const doi = (i: number, x: Partial<Dong>) => setDs((d) => d && d.map((y, j) => (j === i ? { ...y, ...x } : y)))
+  // Đổi nguyên liệu: hạn dùng tính lại theo nguyên liệu mới; AI không chắc nữa vì người dùng đã chọn.
+  const doiMon = (i: number, monId: string) =>
+    doi(i, { monId, hanDung: hanDungMacDinh(ngay, monTheoId.get(monId)?.soNgayBaoQuan), canhBao: false, giu: monId !== '' })
+  const themDong = (tenGoc: string) => {
+    setDs((d) => [
+      ...(d ?? []),
+      { id: ++soDong, monId: '', tenGoc, soLuong: '1', hanDung: ngay, giu: false, canhBao: false },
+    ])
+    setKhongKhop((k) => k.filter((x) => x !== tenGoc))
+  }
   const chon = (ds ?? []).filter((d) => d.giu)
-  const hopLe = chon.length > 0 && chon.every((d) => docSoLuong(d.soLuong) !== null && d.hanDung >= ngay)
+  const hopLe = chon.length > 0 && chon.every((d) => d.monId && docSoLuong(d.soLuong) !== null && d.hanDung >= ngay)
 
   async function nhap() {
     if (!hopLe) return
@@ -151,27 +169,44 @@ export function NhapKhoAnh() {
         <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm lg:max-w-3xl lg:p-6">
           <h2 className="font-bold">{t.xacNhan}</h2>
           {ds.length === 0 && <p className="text-sm text-muted">{t.khongCoDong}</p>}
+          {cheDo === 'kiem_ke' && <p className="text-xs text-muted">{t.kiemKeThuNghiem}</p>}
           <ul className="divide-y divide-line border-y border-line">
             {ds.map((d, i) => {
               const m = monTheoId.get(d.monId)
               const soSai = d.giu && docSoLuong(d.soLuong) === null
               return (
-                <li key={d.monId} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
-                  <label className="flex min-w-0 flex-1 basis-48 items-center gap-2">
+                <li key={d.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
+                  <label className="flex items-center">
                     <input
                       type="checkbox"
                       checked={d.giu}
+                      disabled={!d.monId}
                       onChange={(e) => doi(i, { giu: e.target.checked })}
+                      aria-label={t.chonDong(m?.ten ?? d.tenGoc)}
                       className="size-4 accent-brand"
                     />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">
-                        {m?.ten ?? d.monId}
-                        {d.canhBao && <span className="ml-2 text-xs font-medium text-[#9A3B25]">⚠ {t.khongChac}</span>}
-                      </span>
-                      <span className="block truncate text-xs text-muted">{d.tenGoc}</span>
-                    </span>
                   </label>
+                  <span className="flex min-w-0 flex-1 basis-48 flex-col">
+                    <select
+                      value={d.monId}
+                      onChange={(e) => doiMon(i, e.target.value)}
+                      aria-label={t.nguyenLieuCua(d.tenGoc)}
+                      className={`w-full max-w-64 rounded-lg border bg-cream px-2 py-1 text-sm font-semibold outline-none focus:border-brand ${
+                        d.monId ? 'border-line' : 'border-[#C9703E]'
+                      }`}
+                    >
+                      {!d.monId && <option value="">{t.chonNguyenLieu}</option>}
+                      {nguyenLieu.map((n) => (
+                        <option key={n.id} value={n.id}>
+                          {n.ten}
+                        </option>
+                      ))}
+                    </select>
+                    <span className="mt-0.5 block truncate text-xs text-muted">
+                      {d.tenGoc}
+                      {d.canhBao && <span className="ml-2 font-medium text-[#9A3B25]">⚠ {t.khongChac}</span>}
+                    </span>
+                  </span>
                   <span className="flex items-center gap-1 text-sm">
                     <input
                       type="text"
@@ -184,7 +219,7 @@ export function NhapKhoAnh() {
                         soSai ? 'border-red-500' : 'border-line'
                       }`}
                     />
-                    × {m?.khauPhan.replace(/^1\s+/, '')}
+                    × {m?.khauPhan.replace(/^1\s+/, '') ?? '…'}
                   </span>
                   <input
                     type="date"
@@ -198,7 +233,29 @@ export function NhapKhoAnh() {
               )
             })}
           </ul>
-          {khongKhop.length > 0 && <p className="text-xs text-muted">{t.khongKhop(khongKhop.join(', '))}</p>}
+          <button
+            type="button"
+            onClick={() => themDong(t.tuThem)}
+            className="self-start rounded-lg border border-line px-3 py-1.5 text-sm font-semibold hover:border-brand"
+          >
+            {t.themMon}
+          </button>
+          {khongKhop.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+              <span>{t.khongKhop}</span>
+              {khongKhop.map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => themDong(k)}
+                  title={t.themTuAI}
+                  className="rounded-full border border-line bg-white px-2.5 py-1 text-xs hover:border-brand"
+                >
+                  + {k}
+                </button>
+              ))}
+            </div>
+          )}
           <button
             type="button"
             onClick={nhap}
