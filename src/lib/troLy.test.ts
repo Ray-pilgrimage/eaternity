@@ -6,6 +6,7 @@ import { HOM, lo } from './khoTest.fixture'
 import {
   buaConLai,
   buaTrongCau,
+  hoiCaNgay,
   monKhopCau,
   docBoLoc,
   duongDanBoLoc,
@@ -67,6 +68,25 @@ describe('hồ sơ trong bối cảnh', () => {
       muc_van_dong: 'vua',
       muc_tieu: 'tang_co',
     })
+  })
+})
+
+describe('cân cả ngày', () => {
+  const cau = 'Tôi muốn ăn gà rán vào trưa hôm nay, hãy gia giảm các meal còn lại sao cho ko lố calo và vẫn đủ đạm'
+  it('nhận câu muốn cân cả ngày', () => {
+    expect(hoiCaNgay(cau)).toBe(true)
+    expect(hoiCaNgay('trưa muốn ăn bún')).toBe(false)
+  })
+  it('lên cả bữa được hỏi lẫn các bữa còn lại; báo bữa chưa ghi', () => {
+    const b = taoBoiCanh({ ...dauVao, gio: 11, cau })
+    expect(b.caNgay).toBe(true)
+    expect(b.buaDuocHoi).toEqual(['trua'])
+    expect(b.buaChuaGhi).toEqual(['sang', 'trua', 'toi'])
+    const r = troLyGia(b, (bua) => ungVienChoBua(dauVao, bua))
+    expect(r.thucDon.map((m) => m.bua)).toEqual(['trua', 'toi'])
+  })
+  it('chỉ hỏi một bữa thì vẫn chỉ lên bữa đó', () => {
+    expect(taoBoiCanh({ ...dauVao, gio: 11, cau: 'trưa muốn ăn bún' }).caNgay).toBe(false)
   })
 })
 
