@@ -99,7 +99,7 @@ Mỗi prompt lưu vào `supabase/functions/<tên hàm>/prompt.md` kèm `vi-du.js
 
 ## Việc 6 (phần C, 12–16/12): Đo AI, sửa prompt, số liệu cho pitch
 
-- Người phụ giúp thử prompt (gói 4–6, 8) và ghi vào Sheet kết quả.
+- Người phụ giúp thử prompt (gói 4, 5, 8; gói 6 đã gộp vào gói 4) và ghi vào Sheet kết quả.
 - Mỗi tối, đọc bảng tổng hợp (gói 12). Sai lặp lại thì sửa `prompt.md`: tăng số phiên bản ở dòng đầu, mở PR.
 - Chạy lại đúng bộ thử cũ để so sánh công bằng.
 - Ghi kết quả vào bảng "Đo" trong từng `prompt.md`.

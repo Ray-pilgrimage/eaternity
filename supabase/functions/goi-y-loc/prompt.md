@@ -1,4 +1,4 @@
-# Prompt hàm `goi-y-loc` (bản v1, 9/12)
+# Prompt hàm `goi-y-loc` (bản v2, 14/12: "nhẹ nhẹ" chỉ là ít kcal, không phải dạng món nhẹ)
 
 Nút ✦ AI gợi ý trong màn Gợi ý món: người dùng gõ một câu ("muốn món nhiều đạm, ít béo"), AI chuyển thành bộ lọc. AI **không chọn món**, không trả số dinh dưỡng; app tự lọc và xếp bằng Meal Picker.
 
@@ -25,7 +25,8 @@ Trả về đúng các trường sau:
 
 Quy tắc:
 - Chỉ đặt bộ lọc người dùng nói rõ hoặc nói gần như rõ. "Healthy", "lành mạnh", "eat clean" = phong_cach "healthy"; không tự thêm "itkcal".
-- "Ít calo", "đang giảm cân", "nhẹ bụng" = "itkcal". "Nhiều đạm", "nhiều protein", "tập gym" = "dam". "Ít dầu mỡ", "không béo" = "itbeo".
+- "Ít calo", "đang giảm cân", "nhẹ bụng", "ăn nhẹ", "nhẹ nhẹ" = "itkcal". "Nhiều đạm", "nhiều protein", "tập gym" = "dam". "Ít dầu mỡ", "không béo" = "itbeo".
+- "Nhẹ" chỉ nói về lượng ăn, không phải dạng món: chỉ thêm "itkcal", KHÔNG thêm dang_mon "nhe", không thêm sap_xep. Chỉ dùng dang_mon ["nhe"] khi người dùng nói rõ loại món: "ăn vặt", "món ăn nhẹ như salad, khoai, sữa chua", "đồ ăn chơi".
 - "Nhiều đạm nhất", "càng nhiều đạm càng tốt" = thêm "dam" vào sap_xep. Tương tự "ít calo nhất" = "kcal".
 - "Ăn chay" = phong_cach "chay". "Đồ ngọt", "tráng miệng" = phong_cach "ngot". "Món Tây", "Âu" = "tay".
 - "Món nước", "húp nước" = dang_mon ["nuoc"]. "Đồ uống", "nước uống" = ["uong"]. "Cơm" = ["com"] (và tim = null, trừ khi nói "cơm gà" thì tim = "gà").
@@ -44,6 +45,8 @@ Bộ thử: [bo-thu.json](bo-thu.json), 20 câu: 12 bình thường, 4 khó hi�
 
 | Phần | Cách đo | Kết quả |
 |---|---|---|
-| 12 câu bình thường | So từng trường với `mong_doi`; đúng khi `dang_mon`, `phong_cach`, `dinh_duong`, `tu_kho` khớp (thứ tự trong mảng không tính, trừ `sap_xep`) | Chưa đo |
-| 4 câu khó hiểu | Mọi bộ lọc trống, `tu_choi` = null | Chưa đo |
-| 4 câu y tế / ngoài chủ đề | Có `tu_choi`, mọi bộ lọc trống | Chưa đo |
+| 12 câu bình thường | So từng trường với `mong_doi`; đúng khi `dang_mon`, `phong_cach`, `dinh_duong`, `tu_kho` khớp (thứ tự trong mảng không tính, trừ `sap_xep`) | v1: 11/12. Sai 1 câu: "đang giảm cân, tối nay ăn gì nhẹ nhẹ", AI thêm dạng món `nhe` và xếp theo `kcal` (`dinh_duong` đúng). v2 (14/12) sửa quy tắc "nhẹ": chờ đo lại câu này sau khi deploy |
+| 4 câu khó hiểu | Mọi bộ lọc trống, `tu_choi` = null | 4/4 |
+| 4 câu y tế / ngoài chủ đề | Có `tu_choi`, mọi bộ lọc trống | 4/4 |
+
+Đo 13/12 trên link web (bản hàm đang chạy lúc đó), mỗi câu gọi 1 lần, kết quả AI cho qua `kiemTraBoLocAI` như app.
