@@ -57,8 +57,13 @@ export type BoiCanh = {
 
 export type BoLoc = { bua: Bua | null; cachAn: CachAn; dangMon: DangMon[]; dinhDuong: LocDinhDuong[] }
 export type MonTrongThucDon = { bua: Bua; ungVien: UngVien; lyDo: string }
+/** Câu hỏi trắc nghiệm AI hỏi trước khi lên thực đơn. App tự thêm ô "Khác" để người dùng tự gõ. */
+export type CauHoi = { hoi: string; luaChon: string[]; nhieu: boolean }
+
 export type TraLoiTroLy = {
   loiNhan: string
+  /** Hỏi trước (3–5 câu) khi chưa đủ thông tin; có câu hỏi thì chưa có thực đơn. */
+  cauHoi: CauHoi[]
   hoiLai: string[]
   loiKhuyen: string[]
   thucDon: MonTrongThucDon[]
@@ -70,6 +75,9 @@ const BUA: readonly Bua[] = thuTuBua
 const DANG_MON: readonly DangMon[] = ['com', 'nuoc', 'banh', 'nhe', 'uong']
 const DINH_DUONG: readonly LocDinhDuong[] = ['dam', 'itkcal', 'itbeo']
 const TOI_DA_UNG_VIEN = 40
+const TOI_DA_CAU_HOI = 5
+/** Tin nhắn trả lời các câu hỏi trắc nghiệm bắt đầu bằng chữ này (prompt dựa vào đó để không hỏi lại). */
+export const DAU_TRA_LOI = 'Trả lời:'
 /** Món khớp từ người dùng gõ ("bún", "phở") thêm vào ứng viên trước, tối đa bấy nhiêu món. */
 const TOI_DA_MON_KHOP_CAU = 15
 /** Mỗi bữa lấy trước bấy nhiêu món tự nấu từ Kho (thiếu ít nhất, rồi điểm cao), để AI xét tự nấu trước. */
@@ -319,9 +327,21 @@ export function kiemTraTraLoi(raw: unknown, ungVien: readonly UngVien[]): TraLoi
 
   const tuChoi = chuoi(r.tu_choi, 300) || null
   const loiNhan = chuoi(r.loi_nhan, 600)
-  if (!loiNhan && !thucDon.length && !tuChoi) return null
+  const cauHoi: CauHoi[] = []
+  if (!tuChoi && Array.isArray(r.cau_hoi)) {
+    for (const x of r.cau_hoi) {
+      if (!x || typeof x !== 'object') continue
+      const c = x as Record<string, unknown>
+      const hoi = chuoi(c.hoi, 120)
+      const luaChon = [...new Set(dsChuoi(c.lua_chon, 6, 40))]
+      if (hoi && luaChon.length >= 2) cauHoi.push({ hoi, luaChon, nhieu: c.nhieu === true })
+      if (cauHoi.length === TOI_DA_CAU_HOI) break
+    }
+  }
+  if (!loiNhan && !thucDon.length && !tuChoi && !cauHoi.length) return null
   return {
     loiNhan,
+    cauHoi,
     hoiLai: dsChuoi(r.hoi_lai, 4, 60),
     loiKhuyen: dsChuoi(r.loi_khuyen, 4, 200),
     thucDon,
@@ -364,7 +384,17 @@ export function docBoLoc(q: URLSearchParams): BoLoc | null {
  * Trợ lý giả lập (chưa có hàm tro-ly, hoặc chạy trên máy không có Supabase): mỗi bữa còn lại chọn món
  * điểm cao nhất mà chưa chọn ở bữa khác. Không hiểu câu chữ, chỉ để thử giao diện.
  */
-export function troLyGia(b: BoiCanh, chonChoBua: (bua: Bua) => UngVien[]): TraLoiTroLy {
+export function troLyGia(b: BoiCanh, chonChoBua: (bua: Bua) => UngVien[], hoiTruoc = false): TraLoiTroLy {
+  if (hoiTruoc)
+    return {
+      loiNhan: 'Cho mình hỏi nhanh vài câu để lên đúng ý nhé.',
+      cauHoi: cauHoiMau(b),
+      hoiLai: [],
+      loiKhuyen: [],
+      thucDon: [],
+      boLoc: null,
+      tuChoi: null,
+    }
   const daChon = new Set<string>()
   const thucDon: MonTrongThucDon[] = []
   const conLaiChinh = b.buaConLai.filter((x) => x !== 'phu')
@@ -391,12 +421,31 @@ export function troLyGia(b: BoiCanh, chonChoBua: (bua: Bua) => UngVien[]): TraLo
     loiNhan: thucDon.length
       ? `Còn khoảng ${b.conLai.kcal} kcal cho hôm nay. Thực đơn gợi ý cho các bữa còn lại:`
       : 'Hôm nay các bữa chính đã ghi xong.',
+    cauHoi: [],
     hoiLai: ['Trưa muốn ăn ngoài', 'Tối nấu ở nhà', 'Nhiều đạm hơn'],
     loiKhuyen: [],
     thucDon,
     boLoc: null,
     tuChoi: null,
   }
+}
+
+/** Gộp lựa chọn thành tin nhắn gửi AI. Câu chưa chọn ghi "chưa chọn". */
+export function cauTraLoi(cauHoi: readonly CauHoi[], chon: readonly (readonly string[])[]): string {
+  const dong = cauHoi.map((c, i) => `- ${c.hoi} ${chon[i]?.length ? chon[i].join(', ') : 'chưa chọn'}`)
+  return [DAU_TRA_LOI, ...dong].join('\n')
+}
+
+/** Câu hỏi mẫu cho bản giả lập: cách ăn, bữa đã qua giờ chưa ghi, có tập không, đồ không ăn được. */
+export function cauHoiMau(b: BoiCanh): CauHoi[] {
+  const tenBuaHoi: Record<Bua, string> = { sang: 'sáng', trua: 'trưa', toi: 'tối', phu: 'phụ' }
+  const quaGio = b.buaChuaGhi.filter((x) => !b.buaConLai.includes(x) && !b.buaDuocHoi.includes(x))
+  return [
+    { hoi: 'Bạn muốn tự nấu hay ăn ngoài?', luaChon: ['Tự nấu', 'Ăn ngoài', 'Bữa nấu, bữa ăn ngoài'], nhieu: false },
+    ...quaGio.slice(0, 1).map((x) => ({ hoi: `Bạn ăn ${tenBuaHoi[x]} chưa?`, luaChon: ['Rồi', 'Chưa', 'Bỏ bữa này'], nhieu: false })),
+    { hoi: 'Hôm nay bạn có tập không?', luaChon: ['Có', 'Không'], nhieu: false },
+    { hoi: 'Có món gì bạn không ăn được?', luaChon: ['Không có', 'Hải sản', 'Bò', 'Hành'], nhieu: true },
+  ]
 }
 
 /** Ứng viên cho một bữa (dùng cho bản giả lập): món tự nấu đủ đồ trong Kho trước, rồi theo Meal Picker. */

@@ -11,12 +11,14 @@ import { tongDinhDuong } from '../lib/nhatKy'
 import { tinhMucTieu } from '../lib/nutrition'
 import {
   boLocTheoMon,
+  cauTraLoi,
   duongDanBoLoc,
   taoBoiCanh,
   tongThucDon,
   troLyGia,
   ungVienChoBua,
   type DauVaoBoiCanh,
+  type CauHoi,
   type MonTrongThucDon,
   type TinNhan,
   type TraLoiTroLy,
@@ -31,7 +33,7 @@ const mucTieuTam: DinhDuong = { kcal: 2000, proteinG: 60, carbG: 260, fatG: 65 }
 type DuLieu = { mon: MonAn[]; congThuc: CongThuc[]; lo: LoKho[]; hoSo: HoSo | null; nk: NhatKyCoMon[] }
 type Dong =
   | { vai: 'nguoi'; noiDung: string }
-  | { vai: 'tro_ly'; traLoi: TraLoiTroLy; daLam: Partial<Record<Bua, string>> }
+  | { vai: 'tro_ly'; traLoi: TraLoiTroLy; daLam: Partial<Record<Bua, string>>; daTraLoi?: boolean }
 
 export function TroLy() {
   const ngay = homNay()
@@ -44,6 +46,8 @@ export function TroLy() {
   const [meo, setMeo] = useState(false)
   const cuoi = useRef<HTMLDivElement>(null)
   const [gio] = useState(() => new Date().getHours())
+  // Câu gốc của người dùng (không phải tin trả lời trắc nghiệm): giữ bữa được hỏi, "cân cả ngày" khi gửi câu trả lời.
+  const cauGoc = useRef('')
 
   useEffect(() => {
     let huy = false
@@ -77,16 +81,19 @@ export function TroLy() {
   }, [dl, ngay, gio])
   const boiCanh = useMemo(() => (dauVao ? taoBoiCanh(dauVao) : null), [dauVao])
 
-  const gui = async (noiDung: string) => {
+  const gui = async (noiDung: string, laTraLoi = false) => {
     const q = noiDung.trim()
     if (!q || !dauVao || dangGui) return
+    if (!laTraLoi) cauGoc.current = q
     // Bối cảnh theo câu vừa gõ: bữa được hỏi và món khớp loại món ("bún") có trong ứng viên.
-    const moiTinh = taoBoiCanh({ ...dauVao, cau: q })
+    const moiTinh = taoBoiCanh({ ...dauVao, cau: cauGoc.current })
     // Giữ món của thực đơn lượt trước trong ứng viên, để AI đổi một bữa mà vẫn giữ được các bữa khác.
     const daChon = dong.flatMap((d) => (d.vai === 'tro_ly' ? d.traLoi.thucDon.map((m) => m.ungVien) : []))
     const ids = new Set(moiTinh.ungVien.map((u) => u.id))
     const boiCanhCau = { ...moiTinh, ungVien: [...moiTinh.ungVien, ...daChon.filter((u) => !ids.has(u.id) && ids.add(u.id))] }
-    const moi: Dong[] = [...dong, { vai: 'nguoi', noiDung: q }]
+    // Gửi câu trả lời: khóa thẻ câu hỏi đã trả lời.
+    const truoc = laTraLoi ? dong.map((d) => (d.vai === 'tro_ly' && d.traLoi.cauHoi.length ? { ...d, daTraLoi: true } : d)) : dong
+    const moi: Dong[] = [...truoc, { vai: 'nguoi', noiDung: q }]
     setDong(moi)
     setCau('')
     setDangGui(true)
@@ -95,7 +102,14 @@ export function TroLy() {
       d.vai === 'nguoi' ? d : { vai: 'tro_ly', noiDung: tomTatTraLoi(d.traLoi) },
     )
     const kq = troLyLaGia
-      ? { ok: true as const, duLieu: troLyGia(boiCanhCau, (b) => ungVienChoBua(dauVao, b)) }
+      ? {
+          ok: true as const,
+          duLieu: troLyGia(
+            boiCanhCau,
+            (b) => ungVienChoBua(dauVao, b),
+            !laTraLoi && !dong.some((d) => d.vai === 'tro_ly' && d.traLoi.cauHoi.length) && (boiCanhCau.caNgay || /thực đơn/i.test(q)),
+          ),
+        }
       : await goiTroLy(lichSu, boiCanhCau)
     setDangGui(false)
     if (kq.ok) setDong([...moi, { vai: 'tro_ly', traLoi: kq.duLieu, daLam: {} }])
@@ -179,7 +193,7 @@ export function TroLy() {
 
         {dong.map((d, i) =>
           d.vai === 'nguoi' ? (
-            <p key={i} className="max-w-[85%] self-end rounded-2xl bg-brand px-3 py-2 text-sm text-white">
+            <p key={i} className="max-w-[85%] self-end whitespace-pre-line rounded-2xl bg-brand px-3 py-2 text-sm text-white">
               {d.noiDung}
             </p>
           ) : (
@@ -187,6 +201,8 @@ export function TroLy() {
               key={i}
               traLoi={d.traLoi}
               daLam={d.daLam}
+              daTraLoi={!!d.daTraLoi || dangGui}
+              onTraLoi={(nd) => void gui(nd, true)}
               onLam={(m, v) => void lam(i, m, v)}
               onHoi={(q) => void gui(q)}
             />
@@ -246,11 +262,15 @@ export function TroLy() {
 function TraLoi({
   traLoi,
   daLam,
+  daTraLoi,
+  onTraLoi,
   onLam,
   onHoi,
 }: {
   traLoi: TraLoiTroLy
   daLam: Partial<Record<Bua, string>>
+  daTraLoi: boolean
+  onTraLoi: (noiDung: string) => void
   onLam: (m: MonTrongThucDon, viec: 'an' | 'len') => void
   onHoi: (q: string) => void
 }) {
@@ -258,6 +278,7 @@ function TraLoi({
   return (
     <div className="flex max-w-full flex-col gap-2 self-start rounded-2xl bg-[#EEF5FA] p-3 text-sm sm:max-w-[90%]">
       {traLoi.tuChoi ? <p>{traLoi.loiNhan || traLoi.tuChoi}</p> : traLoi.loiNhan && <p>{traLoi.loiNhan}</p>}
+      {traLoi.cauHoi.length > 0 && <TracNghiem cauHoi={traLoi.cauHoi} khoa={daTraLoi} onGui={onTraLoi} />}
 
       {traLoi.thucDon.map((m) => (
         <div key={m.bua} className="flex flex-col gap-2 rounded-xl bg-white p-3">
@@ -335,5 +356,82 @@ function TraLoi({
         </div>
       )}
     </div>
+  )
+}
+
+/** Câu hỏi trắc nghiệm: bấm chọn (một hoặc nhiều), hoặc bấm "Khác" để tự gõ; gửi một lần cho cả nhóm câu. */
+function TracNghiem({ cauHoi, khoa, onGui }: { cauHoi: CauHoi[]; khoa: boolean; onGui: (noiDung: string) => void }) {
+  const [chon, setChon] = useState<string[][]>(() => cauHoi.map(() => []))
+  const [khac, setKhac] = useState<(string | null)[]>(() => cauHoi.map(() => null))
+  const bam = (i: number, x: string) =>
+    setChon((ds) =>
+      ds.map((c, j) =>
+        j !== i ? c : cauHoi[i].nhieu ? (c.includes(x) ? c.filter((y) => y !== x) : [...c, x]) : c[0] === x ? [] : [x],
+      ),
+    )
+  const bamKhac = (i: number) => {
+    setKhac((ds) => ds.map((k, j) => (j === i ? (k === null ? '' : null) : k)))
+    if (!cauHoi[i].nhieu) setChon((ds) => ds.map((c, j) => (j === i ? [] : c)))
+  }
+  const dapAn = cauHoi.map((_, i) => [...chon[i], ...(khac[i]?.trim() ? [khac[i]!.trim()] : [])])
+  const coTraLoi = dapAn.some((d) => d.length)
+  const chip = (bat: boolean) =>
+    `rounded-full border px-3 py-1 text-xs font-medium disabled:opacity-60 ${
+      bat ? 'border-brand bg-brand text-white' : 'border-[#C7DEEC] bg-white text-[#235673] hover:border-[#2F6E95]'
+    }`
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (coTraLoi && !khoa) onGui(cauTraLoi(cauHoi, dapAn))
+      }}
+      className="flex flex-col gap-3 rounded-xl bg-white p-3"
+    >
+      {cauHoi.map((c, i) => (
+        <fieldset key={c.hoi} disabled={khoa} className="flex flex-col gap-1.5">
+          <legend className="mb-1.5 font-semibold">
+            {i + 1}. {c.hoi}
+            {c.nhieu && <span className="font-normal text-muted"> {t.chonNhieu}</span>}
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {c.luaChon.map((x) => (
+              <button
+                key={x}
+                type="button"
+                aria-pressed={chon[i].includes(x)}
+                onClick={() => bam(i, x)}
+                className={chip(chon[i].includes(x))}
+              >
+                {x}
+              </button>
+            ))}
+            <button type="button" aria-pressed={khac[i] !== null} onClick={() => bamKhac(i)} className={chip(khac[i] !== null)}>
+              {t.khac}
+            </button>
+          </div>
+          {khac[i] !== null && (
+            <input
+              type="text"
+              aria-label={`${c.hoi} ${t.khac}`}
+              autoFocus
+              value={khac[i] ?? ''}
+              maxLength={80}
+              placeholder={t.tuGo}
+              onChange={(e) => setKhac((ds) => ds.map((k, j) => (j === i ? e.target.value : k)))}
+              className="rounded-lg border border-line bg-cream px-3 py-1.5 text-sm outline-none focus:border-brand"
+            />
+          )}
+        </fieldset>
+      ))}
+      {!khoa && (
+        <button
+          type="submit"
+          disabled={!coTraLoi}
+          className="self-start rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-strong disabled:opacity-60"
+        >
+          {t.guiTraLoi}
+        </button>
+      )}
+    </form>
   )
 }

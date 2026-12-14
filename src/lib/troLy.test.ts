@@ -6,6 +6,8 @@ import { HOM, lo } from './khoTest.fixture'
 import {
   buaConLai,
   buaTrongCau,
+  cauHoiMau,
+  cauTraLoi,
   hoiCaNgay,
   monKhopCau,
   docBoLoc,
@@ -87,6 +89,40 @@ describe('cân cả ngày', () => {
   })
   it('chỉ hỏi một bữa thì vẫn chỉ lên bữa đó', () => {
     expect(taoBoiCanh({ ...dauVao, gio: 11, cau: 'trưa muốn ăn bún' }).caNgay).toBe(false)
+  })
+})
+
+describe('câu hỏi trắc nghiệm', () => {
+  const b = taoBoiCanh(dauVao)
+  it('giữ câu hỏi hợp lệ (≥ 2 lựa chọn), tối đa 5, bỏ lựa chọn trùng', () => {
+    const c = { hoi: 'Tự nấu hay ăn ngoài?', lua_chon: ['Tự nấu', 'Ăn ngoài', 'Tự nấu'] }
+    const r = kiemTraTraLoi(
+      { loi_nhan: 'Hỏi nhanh nhé', cau_hoi: [c, { hoi: 'Thiếu lựa chọn', lua_chon: ['Có'] }, ...Array(6).fill(c)] },
+      b.ungVien,
+    )!
+    expect(r.cauHoi[0]).toEqual({ hoi: 'Tự nấu hay ăn ngoài?', luaChon: ['Tự nấu', 'Ăn ngoài'], nhieu: false })
+    expect(r.cauHoi).toHaveLength(5)
+    expect(r.cauHoi.some((x) => x.hoi === 'Thiếu lựa chọn')).toBe(false)
+  })
+  it('chỉ có câu hỏi (không lời nhắn, không thực đơn) vẫn dùng được', () => {
+    expect(kiemTraTraLoi({ cau_hoi: [{ hoi: 'Có tập không?', lua_chon: ['Có', 'Không'], nhieu: false }] }, b.ungVien)?.cauHoi).toHaveLength(1)
+  })
+  it('gộp đáp án thành tin nhắn "Trả lời:"', () => {
+    const ch = [
+      { hoi: 'Tự nấu hay ăn ngoài?', luaChon: ['Tự nấu', 'Ăn ngoài'], nhieu: false },
+      { hoi: 'Không ăn được gì?', luaChon: ['Bò', 'Hành'], nhieu: true },
+      { hoi: 'Có tập không?', luaChon: ['Có', 'Không'], nhieu: false },
+    ]
+    expect(cauTraLoi(ch, [['Tự nấu'], ['Bò', 'nấm'], []])).toBe(
+      'Trả lời:\n- Tự nấu hay ăn ngoài? Tự nấu\n- Không ăn được gì? Bò, nấm\n- Có tập không? chưa chọn',
+    )
+  })
+  it('bản giả lập hỏi trước khi được yêu cầu, có hỏi bữa đã qua giờ chưa ghi', () => {
+    const b11 = taoBoiCanh({ ...dauVao, gio: 11 })
+    const r = troLyGia(b11, (bua) => ungVienChoBua(dauVao, bua), true)
+    expect(r.thucDon).toEqual([])
+    expect(r.cauHoi.map((c) => c.hoi)).toContain('Bạn ăn sáng chưa?')
+    expect(cauHoiMau(b11).length).toBeGreaterThanOrEqual(3)
   })
 })
 

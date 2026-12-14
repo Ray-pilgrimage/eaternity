@@ -9,7 +9,13 @@ export const troLyLaGia = !isSupabaseConfigured
 
 /** Tin nhắn cũ của trợ lý gửi lại cho AI: lời nhắn kèm thực đơn đã chọn (có id), để AI giữ các bữa không đổi. */
 export const tomTatTraLoi = (r: TraLoiTroLy) =>
-  [r.loiNhan, ...r.thucDon.map((m) => `${m.bua}: ${m.ungVien.ten} (${m.ungVien.id})`)].filter(Boolean).join('\n')
+  [
+    r.loiNhan,
+    ...r.cauHoi.map((c) => `Hỏi: ${c.hoi} (${c.luaChon.join(' / ')})`),
+    ...r.thucDon.map((m) => `${m.bua}: ${m.ungVien.ten} (${m.ungVien.id})`),
+  ]
+    .filter(Boolean)
+    .join('\n')
 
 export async function goiTroLy(tinNhan: TinNhan[], boiCanh: BoiCanh): Promise<KetQuaAI<TraLoiTroLy>> {
   if (!supabase) return { ok: false, thongBao: 'Chưa nối Supabase.' }
