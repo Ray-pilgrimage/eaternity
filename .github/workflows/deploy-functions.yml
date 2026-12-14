@@ -42,7 +42,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -103,7 +103,7 @@ jobs:
           fi
           for h in $HAM; do
             echo "::group::$h → $TARGET"
-            supabase functions deploy "$h" --project-ref "$REF" --use-api
+            supabase functions deploy "$h" --remote="$REF" --use-api --yes
             echo "::endgroup::"
           done
           echo "### Đã deploy lên $TARGET" >> "$GITHUB_STEP_SUMMARY"
