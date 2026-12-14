@@ -20,12 +20,16 @@
     ]
   },
   "kiem_ke": {
-    "_ghi_chu": "CHE_DO = kiem_ke. Hộp kín không thấy bên trong thì bỏ.",
+    "_ghi_chu": "CHE_DO = kiem_ke. Ghi đủ mọi ngăn, kể cả đồ đóng gói không có trong danh sách (null). Củ cải trắng không có trong danh sách thì null, không đổi thành Khoai lang. Hộp kín không thấy bên trong thì bỏ.",
     "co_thuc_pham": true,
     "dong": [
       { "ten_goc": "4 quả trứng ở cánh tủ", "ten_trong_danh_sach": "Trứng gà", "so_phan": 4, "do_tu_tin": 0.9 },
       { "ten_goc": "1 bìa đậu hũ", "ten_trong_danh_sach": "Đậu hũ trắng", "so_phan": 1, "do_tu_tin": 0.8 },
-      { "ten_goc": "hộp sữa tươi 1 lít", "ten_trong_danh_sach": "Sữa tươi không đường", "so_phan": 5, "do_tu_tin": 0.55 }
+      { "ten_goc": "hộp sữa tươi 1 lít", "ten_trong_danh_sach": "Sữa tươi không đường", "so_phan": 5, "do_tu_tin": 0.55 },
+      { "ten_goc": "1 bắp cải ở ngăn rau", "ten_trong_danh_sach": "Bắp cải", "so_phan": 8, "do_tu_tin": 0.7 },
+      { "ten_goc": "1 củ cải trắng ở ngăn rau", "ten_trong_danh_sach": null, "so_phan": 1, "do_tu_tin": 0.7 },
+      { "ten_goc": "lon bia Tiger", "ten_trong_danh_sach": null, "so_phan": 1, "do_tu_tin": 0.9 },
+      { "ten_goc": "dĩa chôm chôm, nho", "ten_trong_danh_sach": null, "so_phan": 1, "do_tu_tin": 0.6 }
     ]
   },
   "khong_co_thuc_pham": {
