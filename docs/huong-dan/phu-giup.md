@@ -70,14 +70,15 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
   - củ: Hành tây, Hành tỏi.
 - Không cần chụp riêng: Trứng gà, Cà chua, Cà rốt, Dưa leo, Chuối, Khoai lang, Bông cải xanh, Bắp cải (dễ nhận). Hàng đóng gói (sữa, sữa chua, bánh mì gói): chụp mặt có tên sản phẩm.
 
-## Gói 4: Thử prompt AI gợi ý bộ lọc (hạn 13/12)
+## Gói 4: Thử AI gõ chữ trên web (gộp gói 4 và 6, 14–16/12)
 
-- **Để làm gì:** nút ✦ AI gợi ý biến câu như "muốn món nhiều đạm, ít béo" thành bộ lọc. Kiểm tra AI hiểu đúng không.
-- **Prompt:** [goi-y-loc/prompt.md](https://github.com/npunnie/eaternity/blob/main/supabase/functions/goi-y-loc/prompt.md).
-- **Câu thử và đáp án:** [goi-y-loc/bo-thu.json](https://github.com/npunnie/eaternity/blob/main/supabase/functions/goi-y-loc/bo-thu.json).
-- Gửi từng câu dưới dạng `{"cau": "...", "bua": "trua"}`.
-- **Chạy 20 câu có sẵn.** Mỗi người tự nghĩ thêm 5 câu kiểu sinh viên hay gõ (viết tắt, không dấu, lẫn tiếng Anh).
-- **Ghi vào Sheet:** `cau`, `dang_mon`, `dinh_duong`, `phong_cach`, `tu_kho`, `tu_choi` (AI trả gì), `dung_khong` (co/khong so với đáp án), `vua_y` (1–5: bộ lọc đó có đúng ý người gõ không), `gop_y`.
+- **Để làm gì:** xem AI có hiểu câu sinh viên hay gõ không. 30 câu có sẵn đã đo trên web ngày 13/12 (gợi ý bộ lọc 19/20, What-if 9/10), nên chỉ cần **tự nghĩ câu mới**.
+- **Mỗi người 10 câu**, gõ như nhắn tin thật: viết tắt, không dấu, lẫn tiếng Anh, sai chính tả. Chia đều 3 chỗ:
+  - **Gợi ý món → ✦ AI gợi ý:** ví dụ "tối nay muốn ăn gì nhẹ nhẹ", "an chay ma nhieu dam", "đồ trong tủ nấu được gì", "món nước ko béo".
+  - **What-if:** ví dụ "bỏ trà sữa 5 ly 1 tuần", "đổi cơm tấm sang bánh mì mỗi sáng", "ko ăn khuya mì gói nữa".
+  - **Món lạ (Nhật ký, ghi bằng chữ, món không có trong danh sách):** ví dụ "bánh tráng nướng", "cơm cháy chà bông", "trà mãng cầu". Tra kcal thật (Bảng thành phần thực phẩm Việt Nam hoặc USDA FoodData Central) rồi so.
+- **Ghi vào Sheet (tab Gói 4):** `cho_thu` (goi_y / what_if / mon_la), `cau`, `ai_tra_gi` (tóm tắt), `vua_y` (1–5), `kcal_tra_duoc` + `nguon` (chỉ món lạ), `gop_y`.
+- Câu nào AI hiểu sai rõ ràng: chụp màn hình, ghi thêm vào tab Lỗi.
 
 ## Gói 5: Thử prompt nhận diện món bằng ảnh (13–14/12)
 
@@ -87,18 +88,7 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
 - **Ghi vào Sheet:** `anh`, `mon_thuc_te`, `ai_doan_1`, `dung_top1` (co/khong), `dung_top3` (co/khong), `dung_nhom_dam` (co/khong), `kcal_ai` (chỉ món ngoài bảng), `ghi_chu`.
 - **Cách tính đúng:** món ưu tiên 1 phải đúng tên món; món ưu tiên 2 chỉ cần đúng nhóm đạm. Tính riêng tỉ lệ đúng trên ảnh `giu_rieng` = co.
 
-## Gói 6: Thử prompt ước tính món gõ tay (hạn 13/12)
-
-- **Để làm gì:** người dùng gõ món không có trong bảng, AI ước tính kcal; hoặc gõ câu What-if.
-- **Prompt:** [uoc-tinh/prompt.md](https://github.com/npunnie/eaternity/blob/main/supabase/functions/uoc-tinh/prompt.md).
-- **Câu thử:** [uoc-tinh/bo-thu.json](https://github.com/npunnie/eaternity/blob/main/supabase/functions/uoc-tinh/bo-thu.json) (mục `mon_la`, `what_if`).
-- **20 món lạ:**
-  - Gửi `{"che_do": "phan", "cac_phan": [{"ten": "<tên món>", "don_vi": null}]}`.
-  - Tra kcal thật (Bảng thành phần thực phẩm Việt Nam hoặc USDA FoodData Central), ghi nguồn.
-  - Ghi `kcal_ai`, `kcal_tra_duoc`, `nguon`, `% lech`.
-- **10 câu What-if:**
-  - Gửi `{"che_do": "what_if", "cau": "<câu>"}`.
-  - Ghi `mon_cu`, `mon_moi`, `so_lan_moi_tuan` AI trả về, `dung_khong`.
+## Gói 6: đã gộp vào gói 4
 
 ## Gói 7: Công thức nấu (hạn 13/12, cần sớm)
 
@@ -163,7 +153,7 @@ Gói miễn phí của AI Studio có thể được Google dùng để cải thi
 
 ## Gói 12: Tổng hợp góp ý (mỗi tối 12–16/12)
 
-- **1 người làm:** đọc các tab của gói 4–10, viết tab Tổng hợp:
+- **1 người làm:** đọc các tab của gói 4, 5, 8, 9, 10, viết tab Tổng hợp:
   - tỉ lệ đúng của từng gói;
   - 5 lỗi hoặc góp ý lặp lại nhiều nhất;
   - câu hoặc ảnh AI sai.

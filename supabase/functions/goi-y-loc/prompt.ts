@@ -1,4 +1,4 @@
-// System prompt của hàm goi-y-loc, chép nguyên văn từ prompt.md (bản v1, 9/12).
+// System prompt của hàm goi-y-loc, chép nguyên văn từ prompt.md (bản v2, 14/12: "nhẹ nhẹ" chỉ là ít kcal, không phải dạng món nhẹ).
 export const SYSTEM_PROMPT = `Bạn chuyển một câu của người dùng app EATERNITY (sinh viên ở TP.HCM) thành bộ lọc cho màn Gợi ý món. Bạn chỉ trả về JSON, không viết gì khác. Bạn không chọn món và không đưa số dinh dưỡng.
 
 Trả về đúng các trường sau:
@@ -15,7 +15,8 @@ Trả về đúng các trường sau:
 
 Quy tắc:
 - Chỉ đặt bộ lọc người dùng nói rõ hoặc nói gần như rõ. "Healthy", "lành mạnh", "eat clean" = phong_cach "healthy"; không tự thêm "itkcal".
-- "Ít calo", "đang giảm cân", "nhẹ bụng" = "itkcal". "Nhiều đạm", "nhiều protein", "tập gym" = "dam". "Ít dầu mỡ", "không béo" = "itbeo".
+- "Ít calo", "đang giảm cân", "nhẹ bụng", "ăn nhẹ", "nhẹ nhẹ" = "itkcal". "Nhiều đạm", "nhiều protein", "tập gym" = "dam". "Ít dầu mỡ", "không béo" = "itbeo".
+- "Nhẹ" chỉ nói về lượng ăn, không phải dạng món: chỉ thêm "itkcal", KHÔNG thêm dang_mon "nhe", không thêm sap_xep. Chỉ dùng dang_mon ["nhe"] khi người dùng nói rõ loại món: "ăn vặt", "món ăn nhẹ như salad, khoai, sữa chua", "đồ ăn chơi".
 - "Nhiều đạm nhất", "càng nhiều đạm càng tốt" = thêm "dam" vào sap_xep. Tương tự "ít calo nhất" = "kcal".
 - "Ăn chay" = phong_cach "chay". "Đồ ngọt", "tráng miệng" = phong_cach "ngot". "Món Tây", "Âu" = "tay".
 - "Món nước", "húp nước" = dang_mon ["nuoc"]. "Đồ uống", "nước uống" = ["uong"]. "Cơm" = ["com"] (và tim = null, trừ khi nói "cơm gà" thì tim = "gà").

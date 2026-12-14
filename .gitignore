@@ -31,3 +31,6 @@ dist-ssr
 # Supabase CLI: thông tin liên kết trên máy từng người, không commit
 supabase/.temp
 supabase/.branches
+
+# Thư mục tạm của lệnh supabase (mã project, phiên bản CLI)
+supabase/.temp/
